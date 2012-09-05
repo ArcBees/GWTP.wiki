@@ -1,3 +1,4 @@
+How to help make this project better...
 
 #IntelliJ Setup
 TODO
