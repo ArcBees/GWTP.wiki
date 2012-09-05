@@ -1,4 +1,5 @@
 #IntelliJ Setup
+TODO
 
 #Eclipse Setup
 1. Be sure to have EGit
