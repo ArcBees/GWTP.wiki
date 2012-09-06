@@ -9,6 +9,7 @@ TODO
 3. On working directory import existing maven projects
 4. Install CheckStyle - http://eclipse-cs.sourceforge.net/downloads.html
 5. Use CheckStyle by following these directions - http://eclipse-cs.sourceforge.net/basic_setup_project.html
+6. Activate checkstyle on the projects your working on by right clicking on project then properties then CheckStyle
 
 ##Eclipse Notes
 1. Don't run mvn eclipse:eclipse
