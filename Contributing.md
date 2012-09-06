@@ -14,3 +14,6 @@ TODO
 ##Eclipse Notes
 1. Don't run mvn eclipse:eclipse
 2. If you do run mvn eclipse:eclipse, run eclipse:clean, and then close projects and import them as maven projects. 
+
+##Build Notes
+1. mvn generate-sources gets the style working
