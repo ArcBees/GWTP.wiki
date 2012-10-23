@@ -21,9 +21,9 @@ Since version 0.5 GWTP is published to Maven Central. Simply add one or more of 
    <dependency>
      <groupId>com.gwtplatform</groupId>
      <artifactId>gwtp-dispatch-server-guice</artifactId>
-<!-- Or, if you use spring:
+     <!-- Or, if you use spring:
      <artifactId>gwtp-dispatch-server-spring</artifactId> -->
-<!-- For GWTP 0.5.1 and earlier:
+     <!-- For GWTP 0.5.1 and earlier:
      <artifactId>gwtp-dispatch-server</artifactId> -->
      <version>${gwtp.version}</version>
    </dependency>
