@@ -68,3 +68,39 @@ Snapshots of the current version are regularly deployed. If you want to use it t
       </repository>
   </repositories>
 ```
+and make sure you depend on the snapshot:
+```xml
+  <properties>
+      <gwtp.version>0.6-SNAPSHOT</gwtp.version>
+  </properties>
+```
+You can also visit the snapshot repository from your browser.
+
+##Excluding Spring dependencies
+If you're using gwtp-all (or gwtp-dispatch-server in GWTP 0.5.1 or earlier) you will get all the spring transitive dependencies automatically. If you don't need them (because, say, you're using Guice) then you can modify your POM as follows:
+```xml
+<dependency>
+  <groupId>com.gwtplatform</groupId>
+  <artifactId>gwtp-all</artifactId>
+  <version>0.5</version>
+  <exclusions>
+    <exclusion>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-core</artifactId>
+    </exclusion>
+    <exclusion>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+    </exclusion>
+    <exclusion>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-beans</artifactId>
+    </exclusion>
+    <exclusion>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-web</artifactId>
+    </exclusion>
+  </exclusions> 
+</dependency>
+```
+
