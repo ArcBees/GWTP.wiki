@@ -2,7 +2,7 @@
 Since version 0.5 GWTP is published to Maven Central. Simply add one or more of the following sections to your POM dependencies:
 
 ```xml
- <!-- MVP component -->
+   <!-- MVP component -->
    <dependency>
      <groupId>com.gwtplatform</groupId>
      <artifactId>gwtp-mvp-client</artifactId>
@@ -50,4 +50,21 @@ Since version 0.5 GWTP is published to Maven Central. Simply add one or more of 
      <version>${gwtp.version}</version>
      <scope>test</scope>
    </dependency>
+```
+You can remove any GWTP component you don't use, for more information on the different components see LibraryOverview.
+
+You can define ${gwtp.version} in your POM <properties> or replace it directly with the version number you want to use. You should use the latest version (see the home page). In particular, you need version 0.5.1 or later if you're using GWT 2.2+.
+
+##Snapshots
+Snapshots of the current version are regularly deployed. If you want to use it then add the sonatype snapshot repository to your project:
+
+```xml
+  <repositories>
+      <repository>
+          <id>sonatype.snapshots</id>
+          <name>Sonatype snapshot repository</name>
+          <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+          <layout>default</layout>
+      </repository>
+  </repositories>
 ```
