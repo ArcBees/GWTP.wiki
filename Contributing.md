@@ -1,7 +1,10 @@
 How to help make this project better...
 
-#Unit Testing
+##Unit Testing
 When you build new features please add build unit tests for it. If you have a problem with building unit tests reach out to one of the other contributors for help in the forum. 
+
+##IDE Setup
+We are using maven to setup the project for both eclipse and IntelliJ. 
 
 #IntelliJ Setup
 TODO
