@@ -1,7 +1,7 @@
 How to help make this project better...
 
-#Tests
-When you build new code please add unit tests to it. If you have a problem with building unit tests reach out to one of the other contributors. 
+#Unit Testing
+When you build new features please add build unit tests for it. If you have a problem with building unit tests reach out to one of the other contributors for help in the forum. 
 
 #IntelliJ Setup
 TODO
