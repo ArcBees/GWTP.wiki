@@ -3,10 +3,10 @@ How to help make this project better...
 ##IDE Setup
 We are using maven to setup the project for both eclipse and IntelliJ. 
 
-#IntelliJ Setup
+#IntelliJ
 TODO
 
-#Eclipse Setup
+#Eclipse
 1. Be sure to have EGit
 2. Clone project using egit
 3. On working directory import existing maven projects
