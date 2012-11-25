@@ -1,8 +1,5 @@
 How to help make this project better...
 
-##Unit Testing
-When you build new features please add build unit tests for it. If you have a problem with building unit tests reach out to one of the other contributors for help in the forum. 
-
 ##IDE Setup
 We are using maven to setup the project for both eclipse and IntelliJ. 
 
@@ -17,11 +14,14 @@ TODO
 5. Use CheckStyle by following these directions - http://eclipse-cs.sourceforge.net/basic_setup_project.html
 6. Activate checkstyle on the projects your working on by right clicking on project then properties then CheckStyle. Or right click then CheckStyle then activate CheckStyle
 
-##Eclipse Notes
+#Eclipse Notes
 1. Don't run mvn eclipse:eclipse
 2. If you do run mvn eclipse:eclipse, run eclipse:clean, and then close projects and import them as maven projects. 
 
-##Testing
+##Unit Testing
+When you build new features please add build unit tests for it. If you have a problem with building unit tests reach out to one of the other contributors for help in the forum. 
+
+#Testing
 Be sure to test the project before pulling your code on github.
 
 run 'mvn clean test' and 'mvn clean integration-test' to be sure all tests are passing. 
