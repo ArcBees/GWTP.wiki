@@ -74,8 +74,4 @@ In addition, GWTP offers components that let you:
 See the GettingStarted page for details. You can also get plenty of support from developers and fellow users 
 in the Forum, cheer for us on ohloh, or follow us on Twitter @PhilBeaudoin and @ArcBees!
 
-GWTP is a fork of gwt-dispatch and gwt-presenter, many thanks to the original authors of these packages. If you're 
-used to gwt-presenter, you might like to see how it compares to GWTP or read what Andreas Borglin says about switching.
-GWTP is actively used in various projects, including the open source PuzzleBazar and large-scale commercial products.
-If you like this project and would like to contribute, send an email to philippe.beaudoin@gmail.com. You can also take 
-a look at good starting issues for new contributors. In all cases, join the discussion.
+GWTP is a fork of gwt-dispatch and gwt-presenter, many thanks to the original authors of these packages. If you're used to gwt-presenter, you might like to see how it compares to GWTP. GWTP is actively used in various projects, including the open source PuzzleBazar and large-scale commercial products. If you like this project and would like to contribute, send an email to philippe.beaudoin@gmail.com or christian.goudreau@arcbees.com. You can also take a look at good starting issues for new contributors. In all cases, join the discussion.
