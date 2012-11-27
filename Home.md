@@ -1,4 +1,3 @@
-##New Home for GWTP
 While we move, you can find the documentation here:
 http://gwt-platform.googlecode.com
 
