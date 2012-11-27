@@ -1,2 +1,2 @@
-[[Overview of the library]]
+[[Overview of the library]]<br/>
 [[Getting started]]
