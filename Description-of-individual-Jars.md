@@ -8,18 +8,21 @@ However, if you want to minimize the size of your server-side classes (for examp
 
 **MVP component**<br/>
 * `gwtp-mvp-client`
-* `gwtp-clients-common`<br/>
+* `gwtp-clients-common`
+
 **Dispatch component**<br/>
 * `gwtp-dispatch-client`
 * `gwtp-clients-common`
 * `gwtp-dispatch-shared` (server-side)
 * `gwtp-dispatch-server` (server-side)
 * `gwtp-dispatch-server-guice` (server-side, for Guice, GWTP 0.6+)
-* `gwtp-dispatch-server-spring` (server-side, for Spring, GWTP 0.6+)<br/>
+* `gwtp-dispatch-server-spring` (server-side, for Spring, GWTP 0.6+)
+
 **Crawler component**<br/>
 * `gwtp-crawler` (server-side)
 * `gwtp-crawler-service` (server-side, on the crawler service app)
-* TODO (See [http://code.google.com/p/gwt-platform/issues/detail?id=298 Issue 298])<br/>
+* TODO (See [http://code.google.com/p/gwt-platform/issues/detail?id=298 Issue 298])
+
 **Annotation component**<br/>
 * `gwtp-processors`
 
