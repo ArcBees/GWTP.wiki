@@ -18,7 +18,7 @@ The MVP component is the core of GWTP. It contains a collection of client-side J
 
 # Dispatch
 
-The dispatch component allows your application to communicate with the server via the well-known Command design pattern. This let's you easily address cross-cutting concerns like [IntroductionActionValidator action validation] or undo stacks. For the moment, this module's documentation is minimal. However, since it is a fork from the excellent [GWT Dispatch](http://code.google.com/p/gwt-dispatch/), you will find a lot of information over there. Don't hesitate to ask in our [Google Group](http://groups.google.com/group/gwt-platform) if you have questions related to GWTP's new features.
+The dispatch component allows your application to communicate with the server via the well-known Command design pattern. This let's you easily address cross-cutting concerns like [[Introduction to action validator]] or undo stacks. For the moment, this module's documentation is minimal. However, since it is a fork from the excellent [GWT Dispatch](http://code.google.com/p/gwt-dispatch/), you will find a lot of information over there. Don't hesitate to ask in our [Google Group](http://groups.google.com/group/gwt-platform) if you have questions related to GWTP's new features.
 
 # Crawler
 
