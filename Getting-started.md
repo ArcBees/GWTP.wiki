@@ -1,4 +1,4 @@
-<wiki:toc max_depth="2" />
+[[_TOC_]]
 
 # Introduction
 
