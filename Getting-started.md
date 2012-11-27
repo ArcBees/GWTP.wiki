@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 # Introduction
 
 The goal of this page is to help you get your first project started using GWTP's Model-View-Presenter architecture. Although it focuses on how to use GWTP in Eclipse, it should be easy to adapt within your own development environment.
