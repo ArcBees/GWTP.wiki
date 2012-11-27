@@ -23,7 +23,7 @@ The dispatch component allows your application to communicate with the server vi
 
 # Crawler
 
-The goal of the crawler module is to make your AJAX application crawlable from any search engines supporting [Google's proposed approach](http://code.google.com/web/ajaxcrawling/docs/learn-more.html). It uses a simple filter to access the crawler service described below. The crawler filter can be used on AppEngine or with any other servlet container.
+The goal of the crawler module is to make your AJAX application crawlable from any search engines supporting [Google's proposed approach](https://developers.google.com/webmasters/ajax-crawling/docs/learn-more?hl=fr). It uses a simple filter to access the crawler service described below. The crawler filter can be used on AppEngine or with any other servlet container.
 
 # Crawler Service
 
