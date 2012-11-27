@@ -1,1 +1,1 @@
-[[Overview of the Library|Overview-of-the-library]]
+[[Overview of the library]]
