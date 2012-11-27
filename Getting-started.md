@@ -2,9 +2,9 @@
 
 The goal of this page is to help you get your first project started using GWTP's Model-View-Presenter architecture. Although it focuses on how to use GWTP in Eclipse, it should be easy to adapt within your own development environment.
 
-After reading this guide you should have a better idea whether or not GWTP is the tool you need for your next project. If you used gwt-presenter before, you might first want to take a look at how it [http://code.google.com/p/gwt-platform/wiki/ComparisonWithGwtPresenter compares to GWTP]. Andreas Borglin has also written about his experience switching from gwt-presenter to GWTP, you might want to [http://borglin.net/gwt-project/?page_id=817 read it]. 
+After reading this guide you should have a better idea whether or not GWTP is the tool you need for your next project. If you used gwt-presenter before, you might first want to take a look at how it [compares to GWTP](http://code.google.com/p/gwt-platform/wiki/ComparisonWithGwtPresenter).
 
-For more information about the Model-View-Presenter architecture, check out Ray Ryan's [http://code.google.com/events/io/2009/sessions/GoogleWebToolkitBestPractices.html Google IO talk] or [http://development.lombardi.com/?p=1397 this video] from Lombardi's Alex Moffat.
+For more information about the Model-View-Presenter architecture, check out Ray Ryan's [Google IO talk](http://code.google.com/events/io/2009/sessions/GoogleWebToolkitBestPractices.html) or [this video](http://development.lombardi.com/?p=1397) from Lombardi's Alex Moffat.
 
 ## Starting with the GWTP Eclipse Plugin
 
@@ -18,7 +18,7 @@ A good way to learn advanced GWTP features is to look at the included sample app
 
 The [http://code.google.com/p/puzzlebazar/wiki/GettingStarted PuzzleBazar project] is a more complete example that can be worth a look. This project relies on some advanced GWTP features and can be an invaluable source of information, although it tends to trail behind and sometimes use an earlier release of GWTP.
 
-Another example of a web-page-like application built with GWTP is ArcBees website, which is [http://code.google.com/p/arcbees-hive/ open-sourced here].
+Another example of a web-page-like application built with GWTP is ArcBees website, which is [open-sourced here](https://github.com/ArcBees/arcbees-website).
 
 # Set-up
 
