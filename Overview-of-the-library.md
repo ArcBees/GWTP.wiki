@@ -1,6 +1,6 @@
 # Introduction
 
-This document will give you a high-level tour of the major components. To jump right in, read the [[Getting started]] page or the javadoc. For more details on the jars related to these different components see [DescriptionOfIndividualJars].
+This document will give you a high-level tour of the major components. To jump right in, read the [[Getting started]] page or the javadoc. For more details on the jars related to these different components see [[Description of individual jars]].
 
 ## Components
 
