@@ -1,5 +1,3 @@
-<!-- --- title: Using Gwtp with Maven -->
-
 ##Introduction
 Since version 0.5 GWTP is published to Maven Central. Simply add one or more of the following sections to your POM dependencies:
 
