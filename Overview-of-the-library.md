@@ -1,6 +1,6 @@
 # Introduction
 
-This document will give you a high-level tour of the major components. To jump right in, read the [GettingStarted Getting Started] page or the javadoc. For more details on the jars related to these different components see [DescriptionOfIndividualJars].
+This document will give you a high-level tour of the major components. To jump right in, read the [[Getting started]] page or the javadoc. For more details on the jars related to these different components see [DescriptionOfIndividualJars].
 
 ## Components
 
@@ -15,7 +15,7 @@ GWTP offers the following components:
 
 # MVP
 
-The MVP component is the core of GWTP. It contains a collection of client-side Java classes that lets you organize your application into a loosely connected collection of Presenter-View pairs, following [Google's recommended approach](http://code.google.com/events/io/2009/sessions/GoogleWebToolkitBestPractices.html). For more information on this, follow the [GettingStarted Getting Started] tutorial.
+The MVP component is the core of GWTP. It contains a collection of client-side Java classes that lets you organize your application into a loosely connected collection of Presenter-View pairs, following [Google's recommended approach](http://code.google.com/events/io/2009/sessions/GoogleWebToolkitBestPractices.html). For more information on this, follow the [[Getting started]] tutorial.
 
 # Dispatch
 
