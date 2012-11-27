@@ -1,5 +1,3 @@
-{:toc}
-
 # Introduction
 
 The goal of this page is to help you get your first project started using GWTP's Model-View-Presenter architecture. Although it focuses on how to use GWTP in Eclipse, it should be easy to adapt within your own development environment.
@@ -47,8 +45,8 @@ Any GWTP project depends on a couple of libraries. The rest of this section list
 GWTP makes heavy use of dependency injection through [google-guice](http://code.google.com/p/google-guice/) and [google-gin](http://code.google.com/p/google-gin/). You will therefore need to add these libraries to your project.
 
 Add the jars to your build path by doing the following:
-  * First, copy these jars to the `war/WEB-INF/lib` directory of your project ;
-  * Then, from Eclipse, right-click on each of these files and select `Build Path > Add to Build Path`.
+* First, copy these jars to the `war/WEB-INF/lib` directory of your project ;
+* Then, from Eclipse, right-click on each of these files and select `Build Path > Add to Build Path`.
 
 ### GWTP
 
@@ -68,7 +66,7 @@ If you take a look at !PuzzleBazar views (i.e. `UserSettingsGeneralView`) you wi
 
 Once you have created your widgets, you will need to place them in a panel so that there is a single widget containing your entire view. Your `MainPageView` class needs to implement the method `asWidget`, which is responsible for returning the widget corresponding to that view. Here is a sample view class:
 
-{{{
+```java
 public class MainPageView extends ViewImpl
 implements MainPagePresenter.MyView {
 
@@ -111,22 +109,22 @@ implements MainPagePresenter.MyView {
     return panel;
   }
 }
-}}}
+```
 
 ## Your first Presenter
 
 Now that you have a View, you can start working on an associated Presenter. Create `MainPagePresenter` with `Presenter<MainPagePresenter.MyView, MainPagePresenter.MyProxy>` as a superclass. This means you have to define the inner interfaces `MyView` and `MyProxy`. We'll look at the proxy in more details later, but for now just add this to your class:
-{{{
+```java
   public interface MyView extends View {}
   public interface MyProxy extends ProxyPlace<MainPagePresenter> {}
-}}}
+```
 
 Again, add an injectable constructor (with the `@Inject` annotation) that simply forward its parameters to the superclass. 
 
 You will also need to define the `revealInParent()` method. This is where a presenter performs the operations required to become visible. The reason this is called revealIn _Parent_ is due to the hierarchical nature of presenters, which is [http://code.google.com/p/gwt-platform/wiki/GettingStarted#Nested_presenters explained below]. For now, our presenter will simply notify the top-level parent (a special Presenter built in GWTP) that it wants to be revealed. This is done by firing a `RevealRootContentEvent`.
 
 The presenter class should now look like this:
-{{{
+```java
 public class MainPagePresenter extends 
 Presenter<MainPagePresenter.MyView, MainPagePresenter.MyProxy> {
 
@@ -144,7 +142,7 @@ Presenter<MainPagePresenter.MyView, MainPagePresenter.MyProxy> {
     RevealRootContentEvent.fire( this, this );
   }
 }
-}}}
+```
 
 ## Your first Proxy
 
