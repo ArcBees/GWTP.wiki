@@ -11,7 +11,6 @@ GWTP offers the following components:
   * `crawler-service` is the implementation of a simple service that uses HTML unit to render AJAX pages, and is the complement to `crawler`.
   * `localizer` is a collection of scripts and classes to help localization
   * `annotation` is a collection of annotation processing tools that can generate boilerplate for events, actions and DTOs.
-  * `tester` is a set of utility classes that make testing your MVP app simpler, especially when using dependency injection with GIN and Guice.
 
 # MVP
 
