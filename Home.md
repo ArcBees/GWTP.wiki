@@ -16,7 +16,7 @@ Get it from the download section or Maven central. See the Release Notes and the
 the ones for my GWT & GWTP dojo are here, and you can get the accompanying project.
 
 ##Downloads
-[Using Maven with GWTP](Using-Gwtp-with-Maven)
+[Using Gwtp with Maven](Using Gwtp with Maven)
 
 ##Plugins
 [Eclipse Plugin source](https://github.com/ArcBees/gwtp-eclipse-plugin)
