@@ -154,13 +154,13 @@ The second annotation you might want to use is the `@NameToken( "MyPlaceName" )`
 
 In the end, this is how the `MyProxy` interface should be defined in your presenter:
 
-{{{
+```java
 ...
   @ProxyCodeSplit
   @NameToken("main")
   public interface MyProxy extends ProxyPlace<MainPagePresenter> {}
 ...
-}}}
+```
 Make sure your name token doesn't contain the following characters: "`;`", "`=`" or "`/`".
 
 Congratulations! You've written your first Presenter-Proxy-View triplet! If the available annotations and automatic proxies are not enough for your needs, read the CustomProxyClass page.
@@ -168,7 +168,7 @@ Congratulations! You've written your first Presenter-Proxy-View triplet! If the 
 ## Default page
 
 Your application needs to know which page to show when the URL has no name token. This is done by creating your own `PlaceManager`:
-{{{
+```java
 public class MyPlaceManager extends PlaceManagerImpl {
 
   @Inject
@@ -186,7 +186,7 @@ public class MyPlaceManager extends PlaceManagerImpl {
     revealPlace( new PlaceRequest("main"), false );
   }
 }
-}}}
+```
 
 To explain that last comment a bit more, a situation that could occur if `revealDefaultPlace` redirected the user and changed the URL would be to make it impossible for the user to go back to where he was before using the _back_ button of his browser. That is, if you're at `#!invalid` and get redirected to `#!valid` then hitting back gets you back to `#!invalid` which redirects you again to `#!valid`. To make sure this doesn't happen we use the two parameter variant of revealPlace and pass `false` as a second parameter so that you get redirected to the _page_ corresponding to `#!valid` but the browser's history is not updated and the URL stays at `#!invalid`.
 
@@ -195,7 +195,7 @@ To explain that last comment a bit more, a situation that could occur if `reveal
 Notice how the presenter knows nothing about its view's implementation. This is deliberate as it promotes a loosely coupled architecture. It also means that you have to bind things together. This is achieved via dependency injection using google-gin.
 
 Your bindings need to appear in a class inheriting from `AbstractPresenterModule`. Here are the bindings you will need for our example:
-{{{
+```java
 public class MyModule extends AbstractPresenterModule {
 
   @Override
@@ -210,35 +210,35 @@ public class MyModule extends AbstractPresenterModule {
 
   }
 }
-}}}
+```
 
 Installing `DefaultModule` saves you from having to perform all the following bindings:
-{{{
+```java
     bind(EventBus.class).to(SimpleEventBus.class).in(Singleton.class);
     bind(TokenFormatter.class).to(ParameterTokenFormatter.class).in(Singleton.class);
     bind(RootPresenter.class).asEagerSingleton();
     bind(PlaceManager.class).to(MyPlaceManager.class).in(Singleton.class);
     bind(GoogleAnalytics.class).to(GoogleAnalyticsImpl.class).in(Singleton.class);
-}}}
+```
 
 However, if you want to replace some of the above by your own custom implementations, feel free to remove the call to `install` and bind everything manually.
 
 You also need a ginjector:
-{{{
+```java
 @GinModules({ MyModule.class })
 public interface MyGinjector extends Ginjector {
   PlaceManager getPlaceManager();
   EventBus getEventBus();
   AsyncProvider<MainPagePresenter> getMainPagePresenter();
 }
-}}}
+```
 
 Notice that you will have to add any future presenters in your ginjector with the right return value: `Provider<>` if you're using `@ProxyStandard` or `AsyncProvider<>` if you're using `@ProxyCodeSplit`. This is due to some limitation when using google-gin with GWT generators (feel free to star [http://code.google.com/p/google-gin/issues/detail?id=95 this issue] if you'd like the process to be simplified). You could also start [http://code.google.com/p/gwt-platform/issues/detail?id=207 this issue] unrelated to Gin that will simplify greatly your Ginjector class. 
 
 ## Setting the entry point
 
 You now need to configure your project's entry point. In it you simply need to create your ginjector, ensure everything is bound correctly, and reveal the place from the URL. Say your entry point class is `Gwtpsample`, it should look like that:
-{{{
+```java
 public class Gwtpsample implements EntryPoint {
   public final MyGinjector ginjector = GWT.create(MyGinjector.class);
 
@@ -249,19 +249,18 @@ public class Gwtpsample implements EntryPoint {
     ginjector.getPlaceManager().revealCurrentPlace();    
   }
 }
-}}}
-
+```
 
 ## Configuring your GWT module
 
 The final step is to have your GWT module inherit the GWTP module. You also have to work around the google-gin issue mentioned above by defining the location of your ginjector. To do so, simply add these lines to your project's `.gwt.xml` file:
-{{{
+```xml
   <inherits name='com.gwtplatform.mvp.Mvp' />
 
   <define-configuration-property name="gin.ginjector" is-multi-valued="false" />
   <set-configuration-property name="gin.ginjector"
        value="com.gwtplatform.samples.basic.client.MyGinjector" />
-}}}
+```
 Make sure you replace that last string with the fully qualified name of your ginjector class.
 
 ## Going further
@@ -285,15 +284,12 @@ Sometimes you will need to do various maintenance operations at key moments of a
 
 ## Using URL parameters
 
-It's often useful to register part of the state of a presenter in the URL, so that a bookmark or navigation can return to the presenter in that given state. GWTP offers native support for such parameters which, by default, will lead to URLs looking like this:
-{{{
-http://phone.com#!search;q=iphone
-}}}
+It's often useful to register part of the state of a presenter in the URL, so that a bookmark or navigation can return to the presenter in that given state. GWTP offers native support for such parameters which, by default, will lead to URLs looking like this: `http://phone.com#!search;q=iphone`
 
 To support such URL parameters, simply override the `prepareFromRequest()` method. 
 
 Here is an example that should give you a better idea on how to do this:
-{{{
+```java
   @Override
   public void prepareFromRequest(PlaceRequest placeRequest) {
     super.prepareFromRequest(placeRequest);
@@ -322,7 +318,7 @@ Here is an example that should give you a better idea on how to do this:
     }
 
   }
-}}}
+```
 
 The first thing that method do is to call its parent's equivalent method. Make sure you do this, since your parent class might be expecting some parameters.
 
@@ -345,18 +341,15 @@ If you need to build a complex history token, for example when you use parameter
 Sometimes, however, using an `Hyperlink` is not possible and you will need to reveal a proxy manually, within your code. For example, this is what you need to do if you want to reveal a presenter when the user clicks a button.
 
 You do this by calling the `revealPlace` or one of the `revealRelativePlace` method of `PlaceManager`. To do this you need to build a `PlaceRequest` with the desired name token:
-{{{
+```java
 PlaceRequest myRequest = new PlaceRequest("desiredNameToken");
 // If needed, add URL parameters in this way:
 myRequest = myRequest.with( "key1", "param1" ).with( "key2", "param2" );
 placeManager.revealPlace( myRequest ); 
-}}}
+```
 For an example of this, see `MainPagePresenter.sendNameToServer()` in the sample application.
 
-Revealing a place in this way will update the browser's URL, inserting a new element in its history which lets the user click "back" to go back to the previous page, or bookmark the current page. In cases where you don't want such a behavior you can pass `false` as the second parameter:
-{{{
-placeManager.revealPlace( myRequest, false ); 
-}}}
+Revealing a place in this way will update the browser's URL, inserting a new element in its history which lets the user click "back" to go back to the previous page, or bookmark the current page. In cases where you don't want such a behavior you can pass `false` as the second parameter:`placeManager.revealPlace( myRequest, false );` 
 
 ## Nested presenters
 
@@ -376,17 +369,17 @@ GWTP makes it easy to implement such presenters while maintaining a loosely coup
 
 Sometimes you will need a graphical object that can be instantiated multiple times (like a Widget) but that contain a lot of logic (like a Presenter). Implementing such an object as a Widget would force you to mix logic and UI code in the same class. Implementing it as a Presenter-Proxy-View triplet is not possible because a Presenter is a singleton: it's instantiated only once.
 
-In this case, what you need is !PresenterWidget-View pair. !PresenterWidgets are simplified Presenters: they have no proxy and they don't need to implement the `revealInParent()` method. As a result, the parent presenter of a !PresenterWidget is responsible for creating it and adding it to its view. 
+In this case, what you need is PresenterWidget-View pair. PresenterWidgets are simplified Presenters: they have no proxy and they don't need to implement the `revealInParent()` method. As a result, the parent presenter of a PresenterWidget is responsible for creating it and adding it to its view. 
 
-You can also use a !PresenterWidget instead for a graphical object you do not plan to instantiate multiple times, but that it complex enough to justify a new class. For example, in a IDE-like application, you might want to have a main presenter responsible of the entire screen, but fill the different panes with various !PresenterWidgets. 
+You can also use a PresenterWidget instead for a graphical object you do not plan to instantiate multiple times, but that it complex enough to justify a new class. For example, in a IDE-like application, you might want to have a main presenter responsible of the entire screen, but fill the different panes with various PresenterWidgets. 
 
-Instantiating a !PresenterWidget is the responsibility of its parent. One way to proceed is simple to inject the desired !PresenterWidget in its parent presenter's constructor. Then, when this parent is revealed (see [#Hooking_up_to_your_Presenter onReveal]), you can call `setInSlot` passing this !PresenterWidget and the slot you want to place it in. Calling `setInSlot` will make sure that this presenter widget's lifecycle methods are correctly called.
+Instantiating a PresenterWidget is the responsibility of its parent. One way to proceed is simple to inject the desired PresenterWidget in its parent presenter's constructor. Then, when this parent is revealed (see [#Hooking_up_to_your_Presenter onReveal]), you can call `setInSlot` passing this PresenterWidget and the slot you want to place it in. Calling `setInSlot` will make sure that this presenter widget's lifecycle methods are correctly called.
 
 ## Dialog box and popup panels
 
-GWTP has native support for dialog boxes and popup panels that follows an MVP architecture. Simply create a !PresenterWidget and a View for your dialog box then you can use the `addToPopupSlot` method of !PresenterWidget to create a local popup, or fire the `RevealRootPopupContentEvent` to create an application wide popup. The first version will be hidden and redisplayed whenever it's parent presenter is. The second one will be displayed even after navigation. For more examples, look at `tabsample`.
+GWTP has native support for dialog boxes and popup panels that follows an MVP architecture. Simply create a PresenterWidget and a View for your dialog box then you can use the `addToPopupSlot` method of PresenterWidget to create a local popup, or fire the `RevealRootPopupContentEvent` to create an application wide popup. The first version will be hidden and redisplayed whenever it's parent presenter is. The second one will be displayed even after navigation. For more examples, look at `tabsample`.
 
-Popup !PresenterWidgets receive all the standard lifecycle calls (although they usually won't receive the call to `onReset()` when they are first added, as documented in `addToPopupSlot`). Moreover, dialog boxes are automatically hidden if the user navigates away from the page. You can decide to close them permanently or show them automatically when the user comes back.
+Popup PresenterWidgets receive all the standard lifecycle calls (although they usually won't receive the call to `onReset()` when they are first added, as documented in `addToPopupSlot`). Moreover, dialog boxes are automatically hidden if the user navigates away from the page. You can decide to close them permanently or show them automatically when the user comes back.
 
 ## Navigation confirmation
 
@@ -399,7 +392,7 @@ When a navigation confirmation message is set, a pop-up dialog will be shown whe
 ## Blocking some presenters
 
 Although security should always be enforced server-side, you probably don't want regular users to take a peek at your administration pages. In GWTP, you can prevent some presenters from revealing themselves by creating your custom `Gatekeeper` classes. For example, if you want some presenters to be accessible only when the user is logged in you could write the following class:
-{{{
+```java
 @Singleton
 public class LoggedInGatekeeper implements Gatekeeper {  
   
@@ -416,15 +409,15 @@ public class LoggedInGatekeeper implements Gatekeeper {
     return currentUser.isLoggedIn();
   }
 }
-}}}
+```
 
 Then you simply need to add the `@UseGatekeeper` annotation to the proxy of each presenter you want to protect:
-{{{
+```java
   @ProxyCodeSplit
   @NameToken("userSettings")
   @UseGatekeeper( LoggedInGatekeeper.class )
   public interface MyProxy extends ProxyPlace<MainPagePresenter> {}
-}}}
+```
 
 You must make sure that your custom `ginjector` has a `getLoggedInGatekeeper` method. In your `ginjector` you can also use the `@DefaultGatekeeper` method to annotate the `get` method returning the `Gatekeeper` class you want to use for any proxy that is not annotated with `@UseGatekeeper`. If you use a `@DefaultGatekeeper` and would like to specify that a proxy shouldn't use any gatekeeper, then use the `@NoGatekeeper` annotation on that proxy.
 
@@ -433,18 +426,18 @@ You must make sure that the presenter handling errors is not using a `Gatekeeper
 ## Using layout panels
 
 GWT 2.0 offers new and very interesting [http://code.google.com/webtoolkit/doc/latest/DevGuideUiPanels.html#LayoutPanels layout panels] that makes it easy to design web applications using the entire browser window, just like desktop applications. If you have a top-level presenter that behaves as a layout panel, then its `revealInParent()` method should look like this:
-{{{
+```java
 @Override
 protected void revealInParent() {
   RevealRootLayoutContentEvent.fire( eventBus, this );
 }
-}}}
+```
 Better yet, your application can contain both pages that behave as layout panels and others that behave like standard web pages (i.e. [http://code.google.com/webtoolkit/doc/latest/DevGuideUiPanels.html#BasicPanels basic panels]). The latter simply have to fire a `RevealRootContentEvent`.
 
 ## Attaching events to proxies
 
 It is often useful to let a presenter respond to custom events even before it has been initialized. To do this it is necessary for the proxy to listen to the events. Then, whenever the proxy receives the event, it should initialize its presenter and forward the call. To make this entire process simple, GWTP provides the `@ProxyEvent` annotation. To use this feature, first define your custom `GwtEvent` class, for example:
-{{{
+```java
 public class RevealDefaultLinkColumnEvent extends GwtEvent<RevealDefaultLinkColumnHandler> {
 
   private static final Type<RevealDefaultLinkColumnHandler> TYPE = new Type<RevealDefaultLinkColumnHandler>();
@@ -470,22 +463,22 @@ public class RevealDefaultLinkColumnEvent extends GwtEvent<RevealDefaultLinkColu
     return getType();
   }
 }
-}}}
+```
 You will need to provide a static `getType` method in order for the `@ProxyEvent` to work. Once you have the event class, you should provide the handler interface:
-{{{
+```java
 public interface RevealDefaultLinkColumnHandler extends EventHandler {
   void onRevealDefaultLinkColumn( RevealDefaultLinkColumnEvent event );
 }
-}}}
+```
 Make sure that this interface has a single method and that the method accepts only one parameter: the event. Armed with these classes, you can have your presenter handle the event simply by having it implement the `RevealDefaultLinkColumnEvent` interface and by defining the handler method in this way:
-{{{
+```java
   @ProxyEvent
   @Override
   public void onRevealDefaultLinkColumn(RevealDefaultLinkColumnEvent event) {
     // Do anything you want in there. If you want to reveal the presenter:
     forceReveal();
   }
-}}}
+```
 Calling `forceReveal()` in this way should only be done for leaf presenters that do not have a name token. In the case where the presenter is associated to a place, use a method from the `PlaceManager` instead.
 
 ## Using manual reveal
@@ -493,8 +486,7 @@ Calling `forceReveal()` in this way should only be done for leaf presenters that
 It is frequent that a presenter requires to fetch information from the server before it can be used efficiently. The standard behavior of GWTP is to display the presenter right away, which will cause information received via RPC to appear with a delay. Sometimes, however, this does not lead to a pleasant user experience. For example, it is not natural to see an empty user information form being filled after some delay. In such situations you might want to use GWTP's manual reveal feature.
 
 Manual reveal gives you greater control over the precise moment at which your presenter is revealed. It can be enabled on any `Presenter` that uses a `ProxyPlace`. Simply override the `useManualReveal()` method to return `true`. Once enabled you will need to make sure you manually reveal your presenter withing it's `prepareFromRequest` method. There are two ways to do this. First, using `ManualRevealCallback`:
-{{{
-
+```java
   @Override
   public void prepareFromRequest(PlaceRequest request) {
     super.prepareFromRequest(request);
@@ -510,9 +502,9 @@ Manual reveal gives you greater control over the precise moment at which your pr
           }
         } ) );
   }
-}}}
+```
 Alternatively, you can directly call `ProxyPlace.manualReveal()` or `ProxyPlace.manualRevealFailed`. Remember that you *must* call one of these two methods, otherwise your application will remain locked and become unusable. An example of using these methods:
-{{{
+```java
   @Override
   public void prepareFromRequest(PlaceRequest request) {
     super.prepareFromRequest(request);
@@ -530,12 +522,12 @@ Alternatively, you can directly call `ProxyPlace.manualReveal()` or `ProxyPlace.
           }
         } );
   }
-}}}
+```
 
 ## Setting the source on fireEvent with your own objects
 Since we already implemented that way of working with our presenter, place manger and proxy, here's how to implement this feature on any other objects.
 
-{{{
+```java
 public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventBus {
   @Inject
   private static EventBus eventBus;
@@ -550,7 +542,7 @@ public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventB
       eventBus.fireEvent(this, event);
   }
 }
-}}}
+```
 
 `HasEventBus` here is important and also the static injection of the eventBus on your custom object.
 
@@ -562,15 +554,15 @@ http://4.bp.blogspot.com/_lUDLhPj-dyg/SYsogEymUWI/AAAAAAAAAB0/CSSLkHiRTMo/s1600/
 This has also been [http://code.google.com/webtoolkit/articles/mvp-architecture-2.html#complex_ui advocated by Google] as a good way to benefit from the nice `@UiHandler` annotation at your disposal when you use !UiBinder. The main difference with the original presenter pattern is that the view keeps a link back to the presenter in order to invoke some of its methods, instead of the presenter registering callbacks towards the view.
 
 The "supervising controller" pattern can easily be implemented using the tools provided by GWTP. First you need to create an interface that extends `UiHandlers` and add all the methods your view needs to call. For example:
-{{{
+```java
 public interface UserProfileUiHandlers extends UiHandlers{
   void onSave();
 }
-}}}
+```
 It would be nice to define this class directly within `UserProfileView` and call it `MyUiHandlers`. Unfortunately, this introduces a dependency cycle according to the [http://java.sun.com/docs/books/jls/third_edition/html/classes.html Java Language Specification 8.1.4]. (We have advocated such an inner declaration in the past as it often works, but it seems due to a bug in Eclipse batch builder and [http://bugs.sun.com/view_bug.do?bug_id=6695838 javac]. It is therefore better to avoid the cycle.) 
 
 Your presenter then needs to implement this interface:
-{{{
+```java
 public class UserProfilePresenter extends Presenter<UserProfilePresenter.MyView, UserProfilePresenter.MyProxy>
     implements UserProfileUiHandlers {
   ...
@@ -580,10 +572,10 @@ public class UserProfilePresenter extends Presenter<UserProfilePresenter.MyView,
   }
   ...
 }
-}}}
+```
 
 Then you have to connect these methods to your view. This is done by letting `MyView` extend `HasUiHandlers` and by calling `setUiHandlers()` within your presenter’s constructor to finalize the connection:
-{{{
+```java
 public class UserProfilePresenter extends Presenter<UserProfilePresenter.MyView, UserProfilePresenter.MyProxy>
     implements UserProfileUiHandlers{
 
@@ -597,12 +589,12 @@ public class UserProfilePresenter extends Presenter<UserProfilePresenter.MyView,
   }
   ...
 }
-}}}
+```
 
 Be careful: since the view is instantiated before the presenter, the `setUiHandlers()` method will be called after the view’s constructor has executed. This means you cannot refer to the presenter within your view’s constructor. Also, it’s important to call `setUiHandlers()` early, otherwise you might run into situations where your view needs to access a ui handler method before it even has a reference to it. Just to be on the safe side, you should probably check for `null` before invoking any ui handler method.
 
 The last step is to let your view extends `ViewWithUiHandlers` or `PopupViewWithUiHandlers` instead of `ViewImpl` or `PopupViewImpl`. Then you’re ready to use your controls via `getUiHandlers()`. As a result, using the great `@UiHandler` annotation is now very easy:
-{{{
+```java
 public class ExampleView extends ViewWithUiHandlers<UserProfileUiHandlers> implements MyView {
   ...
 
@@ -612,14 +604,14 @@ public class ExampleView extends ViewWithUiHandlers<UserProfileUiHandlers> imple
       getUiHandlers().onSave();
     }
   }
-}}}
+```
 
 For more details, an article can be found on our blog: [http://arcbees.wordpress.com/2010/09/03/reversing-the-mvp-pattern-and-using-uihandler/ Reversing the MVP pattern and using @UiHandler]
 
 ## Embedding a GWTP app in a webpage
 
 Say you have a standard HTML page and want the GWTP to appear within the `mainContent` element on that page. To do this, simply write your custom `RootPresenter` in this way:
-{{{
+```java
 public class MyRootPresenter extends RootPresenter {
 
   public static final class MyRootView extends RootView {
@@ -634,25 +626,19 @@ public class MyRootPresenter extends RootPresenter {
     super( eventBus, myRootView );
   }
 }
-}}}
+```
 
-Then, in your gin module, replace the following line:
-{{{
-    bind(RootPresenter.class).asEagerSingleton();
-}}}
-by:
-{{{
-    bind(RootPresenter.class).to(MyRootPresenter.class).asEagerSingleton();
-}}}
+Then, in your gin module, replace the following line: `bind(RootPresenter.class).asEagerSingleton();`
+by: `bind(RootPresenter.class).to(MyRootPresenter.class).asEagerSingleton();`
 
 ## Notifying the user of code split requests
 
 If you'd like to notify the user when an asynchronous request is performed by GWTP as a result of code splitting, you can do so easily simply by listening to the following events:
-{{{
+```java
   AsyncCallStartEvent
   AsyncCallSuccessEvent
   AsyncCallFailEvent
-}}}
+```
 For example, you can display a `Loading...` message when the first event is handled, and clear it when one of the other two is received. Check out the events javadoc for details.
 
 ## Why Proxies?
@@ -661,7 +647,7 @@ Proxies are light-weight classes whose size doesn't depend on the complexity of 
 
 ## Provider bundles
 
-Provider bundles are an advanced way to optimize code splitting in your application. It is used by !PuzzleBazar in `AdminTabPresenter` and `UserSettingsTabPresenter`.
+Provider bundles are an advanced way to optimize code splitting in your application. It is used by PuzzleBazar in `AdminTabPresenter` and `UserSettingsTabPresenter`.
 
 ## Automatic boilerplate generation
 
