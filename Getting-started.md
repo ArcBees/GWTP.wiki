@@ -16,7 +16,7 @@ A good way to learn advanced GWTP features is to look at the included sample app
 
 ### External examples
 
-A great enterprise level project named [Kiahu CX](http://kiahu.com/) done using GWTP. You can have the [source code](https://code.google.com/p/gwt-cx/) and can read the [http://uptick.com.au/blog](blog).
+A great enterprise level project named [Kiahu CX](http://kiahu.com/) done using GWTP. You can have the [source code](https://code.google.com/p/gwt-cx/) and can read the [blog](http://uptick.com.au/blog).
 
 Another example of a web-page-like application built with GWTP is ArcBees website, which is [open-sourced here](https://github.com/ArcBees/arcbees-website).
 
@@ -42,7 +42,7 @@ Any GWTP project depends on a couple of libraries. The rest of this section list
 
 ### Gin and Guice
 
-GWTP makes heavy use of dependency injection through [http://code.google.com/p/google-guice/ google-guice] and [http://code.google.com/p/google-gin/ google-gin]. You will therefore need to add these libraries to your project. You will need release 137 or above of gin, which you can get from gwt-platform's [http://code.google.com/p/gwt-platform/downloads/list download section].
+GWTP makes heavy use of dependency injection through [google-guice](http://code.google.com/p/google-guice/) and [google-gin](http://code.google.com/p/google-gin/). You will therefore need to add these libraries to your project.
 
 Add the jars to your build path by doing the following:
   * First, copy these jars to the `war/WEB-INF/lib` directory of your project ;
@@ -50,9 +50,9 @@ Add the jars to your build path by doing the following:
 
 ### GWTP
 
-Naturally, you will need GWTP itself. Simply copy GWTP's compound jar `gwtp-all-0.5.jar` into your project's `war/WEB-INF/lib` directory and add it to your build path, as explained above.
+Naturally, you will need GWTP itself. Simply copy GWTP's compound jar `gwtp-all-0.7.jar` into your project's `war/WEB-INF/lib` directory and add it to your build path, as explained above.
 
-If you want to minimize the size of your jars it's possible to cherry-pick the components you want from GWTP. See the DescriptionOfIndividualJars for details. This comes in handy when using !AppEngine, to keep cold start-up time to a minimum.
+If you want to minimize the size of your jars it's possible to cherry-pick the components you want from GWTP. See the DescriptionOfIndividualJars for details. This comes in handy when using AppEngine, to keep cold start-up time to a minimum.
 
 # Using GWTP
 
