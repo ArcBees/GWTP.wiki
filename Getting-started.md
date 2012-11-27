@@ -16,7 +16,7 @@ A good way to learn advanced GWTP features is to look at the included sample app
 
 ### External examples
 
-The [http://code.google.com/p/puzzlebazar/wiki/GettingStarted PuzzleBazar project] is a more complete example that can be worth a look. This project relies on some advanced GWTP features and can be an invaluable source of information, although it tends to trail behind and sometimes use an earlier release of GWTP.
+A great enterprise level project named [Kiahu CX](http://kiahu.com/) done using GWTP. You can have the [source code](https://code.google.com/p/gwt-cx/) and can read the [http://uptick.com.au/blog](blog).
 
 Another example of a web-page-like application built with GWTP is ArcBees website, which is [open-sourced here](https://github.com/ArcBees/arcbees-website).
 
@@ -26,7 +26,7 @@ This section explains how to setup your first GWTP project within Eclipse. If yo
 
 ## Creating a GWT Eclipse project
 
-The first step is to start a new Eclipse project from scratch by following the steps given [http://code.google.com/webtoolkit/usingeclipse.html here]. This will load your project with the sample GWT project, which you can then start migrating to GWTP. This section will give you all the information you need to do this.
+The first step is to start a new Eclipse project from scratch by following the steps given [here](https://developers.google.com/web-toolkit/usingeclipse?hl=fr). This will load your project with the sample GWT project, which you can then start migrating to GWTP. This section will give you all the information you need to do this.
 
 ## Getting GWTP
 
