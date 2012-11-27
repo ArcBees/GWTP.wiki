@@ -1,4 +1,6 @@
-##Introduction
+# Using Gwtp with Maven
+
+## Introduction
 Since version 0.5 GWTP is published to Maven Central. Simply add one or more of the following sections to your POM dependencies:
 
 ```xml
@@ -103,4 +105,3 @@ If you're using gwtp-all (or gwtp-dispatch-server in GWTP 0.5.1 or earlier) you 
   </exclusions> 
 </dependency>
 ```
-
