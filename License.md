@@ -1,3 +1,3 @@
-GWTP use an APACHE 2 license, you can find more information about it [here](http://www.apache.org/licenses/LICENSE-2.0). This license is business friendly and won't propagate into your application. You can modify the classes at your own risk and you won't have to contribute the changes back to the community.
+GWTP use an APACHE 2 license, you can find more information about it [here](http://www.apache.org/licenses/LICENSE-2.0). This license is business friendly and won't propagate into your application. You can modify the classes at your own risk and you won't have to contribute the changes back to the community, although it'll be greatly appreciated from everyone and you'll get the chance to have your name named in the contributors list.
 
 We live by the great comments our users gives us, don't hesitate to connect with us.
