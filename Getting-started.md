@@ -53,7 +53,7 @@ The first step is to start a new Eclipse project from scratch by following the s
 
 ## <a id="gettingGWTP"></a>Getting GWTP
 
-You can get the current release of GWTP from the [download section](https://github.com/ArcBees/GWTP/tree/master/distribution/downloads), the latest snapshot is available on our [continuous integration server](http://teamcity.codebetter.com/viewType.html?buildTypeId=bt225&tab=buildTypeStatusDiv), simply create an account and get it from the artifact column. You can also get the latest release or snapshot with [[Maven|Using Gwtp with Maven]],  or you can elect to [[clone out mercurial repository|RunningGwtpSamples#Downloading_GWTP_sources]].
+You can get the current release of GWTP from the [download section](https://github.com/ArcBees/GWTP/tree/master/distribution/downloads), the latest snapshot is available on our [continuous integration server](http://teamcity.codebetter.com/viewType.html?buildTypeId=bt225&tab=buildTypeStatusDiv), simply create an account and get it from the artifact column. You can also get the latest release or snapshot with [[Maven|Using Gwtp with Maven]],  or you can elect to [clone out git repository](https://github.com/ArcBees/GWTP).
 
 [Back to top](#top)
 
