@@ -1,10 +1,15 @@
+<a id="top"></a>
 * [Introduction](#introduction)
-  * [Starting with the GWTP Eclipse Plugin](#startingWithGWTP)
-  * [Getting the sample applications](#gettingSample)
-  * [External examples](#externalExamples)
+ * [Starting with the GWTP Eclipse Plugin](#startingWithGWTP)
+ * [Getting the sample applications](#gettingSample)
+ * [External examples](#externalExamples)
 * [Set-up](#setup)
-  * [Creating a GWT Eclipse project](#createGWTEclipse)
-  * [Getting GWTP](#gettingGWTP)
+ * [Creating a GWT Eclipse project](#createGWTEclipse)
+ * [Getting GWTP](#gettingGWTP)
+ * [Browsing the Javadoc](#browsingJavadoc)
+ * [Required libraries](#requiredLibraries)
+  * [Gin and Guice](#ginAndGuice)
+  * [GWTP](#GWTP)
 
 # <a id="introduction"></a>Introduction
 
@@ -14,13 +19,19 @@ After reading this guide you should have a better idea whether or not GWTP is th
 
 For more information about the Model-View-Presenter architecture, check out Ray Ryan's [Google IO talk](http://code.google.com/events/io/2009/sessions/GoogleWebToolkitBestPractices.html).
 
+[Back to top](#top)
+
 ## <a id="startingWithGWTP"></a> Starting with the GWTP Eclipse Plugin
 
 The rest of this document describes how to create a GWTP project manually step-by-step and will give you a deep knowledge of GWTP's fundamental principles. To get started quickly however, head over to the [GWTP Eclipse Plugin](https://github.com/ArcBees/gwtp-eclipse-plugin/wiki) and follow the screencasts presented there.
 
+[Back to top](#top)
+
 ## <a id="gettingSample"></a>Getting the sample applications
 
 A good way to learn advanced GWTP features is to look at the included sample applications. Getting and compiling them, either from the command line or from Eclipse, is described in details in [[Running GWTP samples]]. These samples are partly meant to test GWTP so they are a bit hard to setup to run comfortably within Eclipse and their configuration files are a bit complex. Your first GWTP projects can be much simpler, and this is what this page guides you though.
+
+[Back to top](#top)
 
 ## <a id="externalExamples"></a>External examples
 
@@ -28,27 +39,39 @@ You can take a look to this great enterprise level project named [Kiahu CX](http
 
 Another example of web-page-like applications built with GWTP is [ArcBees website](https://github.com/ArcBees/arcbees-website), [GWTP website](https://github.com/ArcBees/gwtp-website), [Jukito website](https://github.com/ArcBees/jukito-website) and [GAE-Studio website](https://github.com/ArcBees/gaestudiowebsite). 
 
+[Back to top](#top)
+
 # <a id="setup"></a>Set-up
 
 This section explains how to setup your first GWTP project within Eclipse. If you're only interested in browsing the sample source code, [http://code.google.com/p/gwt-platform/wiki/GettingStarted#Using_GWTP skip right to the next section] where we take you on a step-by-step journey through the basic features of GWTP. 
+
+[Back to top](#top)
 
 ## <a id="createGWTEclipse"></a>Creating a GWT Eclipse project
 
 The first step is to start a new Eclipse project from scratch by following the steps given [here](https://developers.google.com/web-toolkit/usingeclipse?hl=fr). This will load your project with the sample GWT project, which you can then start migrating to GWTP. This section will give you all the information you need to do this.
 
+[Back to top](#top)
+
 ## <a id="gettingGWTP"></a>Getting GWTP
 
-You can get the current release of GWTP from the [download section](http://code.google.com/p/gwt-platform/downloads/list), the latest snapshot is available on our [continuous integration server](http://teamcity.codebetter.com/viewType.html?buildTypeId=bt225&tab=buildTypeStatusDiv), simply create an account and get it from the artifact column. You can also get the latest release or snapshot with [[Maven|Using Gwtp with Maven]],  or you can elect to [[clone out mercurial repository|RunningGwtpSamples#Downloading_GWTP_sources]].
+You can get the current release of GWTP from the [download section](https://github.com/ArcBees/GWTP/tree/master/distribution/downloads), the latest snapshot is available on our [continuous integration server](http://teamcity.codebetter.com/viewType.html?buildTypeId=bt225&tab=buildTypeStatusDiv), simply create an account and get it from the artifact column. You can also get the latest release or snapshot with [[Maven|Using Gwtp with Maven]],  or you can elect to [[clone out mercurial repository|RunningGwtpSamples#Downloading_GWTP_sources]].
 
-## Browsing the Javadoc
+[Back to top](#top)
 
-The javadoc of GWTP is fairly complete. You can browse the one for [http://javadoc.gwt-platform.googlecode.com/hg/0.5/index.html release 0.5], or if you're using GWTP from trunk you can browse it from the [http://teamcity.codebetter.com/repository/download/bt225/.lastSuccessful/gwtp-core/gwtp-all/target/apidocs/index.html continuous integration server].
+## <a id="browsingJavadoc"></a>Browsing the Javadoc
 
-## Required libraries
+TODO.
 
-Any GWTP project depends on a couple of libraries. The rest of this section lists these and explains how to obtain them. If your project is using Maven then all the dependencies will be taken care of automatically. See [UsingGwtpWithMaven Using Gwtp With Maven] for more details. For the complete dependency hierarchy take a look at DependencyHierarchy.
+[Back to top](#top)
 
-### Gin and Guice
+## <a id="requiredLibraries"></a>Required libraries
+
+Any GWTP project depends on a couple of libraries. The rest of this section lists these and explains how to obtain them. If your project is using Maven then all the dependencies will be taken care of automatically. See [[Using Gwtp with Maven]] for more details. For the complete dependency hierarchy take a look at DependencyHierarchy.
+
+[Back to top](#top)
+
+### <a id="ginAndGuice"></a>Gin and Guice
 
 GWTP makes heavy use of dependency injection through [google-guice](http://code.google.com/p/google-guice/) and [google-gin](http://code.google.com/p/google-gin/). You will therefore need to add these libraries to your project.
 
@@ -56,11 +79,15 @@ Add the jars to your build path by doing the following:
 * First, copy these jars to the `war/WEB-INF/lib` directory of your project ;
 * Then, from Eclipse, right-click on each of these files and select `Build Path > Add to Build Path`.
 
-### GWTP
+[Back to top](#top)
 
-Naturally, you will need GWTP itself. Simply copy GWTP's compound jar `gwtp-all-0.7.jar` into your project's `war/WEB-INF/lib` directory and add it to your build path, as explained above.
+### <a id="GWTP"></a>GWTP
 
-If you want to minimize the size of your jars it's possible to cherry-pick the components you want from GWTP. See the DescriptionOfIndividualJars for details. This comes in handy when using AppEngine, to keep cold start-up time to a minimum.
+Naturally, you will need GWTP itself. Simply copy GWTP's compound jar `gwtp-all-1.0.jar` into your project's `war/WEB-INF/lib` directory and add it to your build path, as explained above.
+
+If you want to minimize the size of your jars it's possible to cherry-pick the components you want from GWTP. See the [[Description of individual Jars]] for details. This comes in handy when using AppEngine, to keep cold start-up time to a minimum.
+
+[Back to top](#top)
 
 # Using GWTP
 
