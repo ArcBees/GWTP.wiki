@@ -21,7 +21,6 @@ However, if you want to minimize the size of your server-side classes (for examp
 **Crawler component**<br/>
 * `gwtp-crawler` (server-side)
 * `gwtp-crawler-service` (server-side, on the crawler service app)
-* TODO (See [http://code.google.com/p/gwt-platform/issues/detail?id=298 Issue 298])
 
 **Annotation component**<br/>
 * `gwtp-processors`
