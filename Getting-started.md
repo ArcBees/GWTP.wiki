@@ -8,8 +8,8 @@
  * [Getting GWTP](#gettingGWTP)
  * [Browsing the Javadoc](#browsingJavadoc)
  * [Required libraries](#requiredLibraries)
-  * [Gin and Guice](#ginAndGuice)
-  * [GWTP](#GWTP)
+   * [Gin and Guice](#ginAndGuice)
+   * [GWTP](#GWTP)
 
 # <a id="introduction"></a>Introduction
 
