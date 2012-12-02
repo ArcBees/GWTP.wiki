@@ -1,4 +1,12 @@
-# Introduction
+* [Introduction](#introduction)
+  * [Starting with the GWTP Eclipse Plugin](#startingWithGWTP)
+  * [Getting the sample applications](#gettingSample)
+  * [External examples](#externalExamples)
+* [Set-up](#setup)
+  * [Creating a GWT Eclipse project](#createGWTEclipse)
+  * [Getting GWTP](#gettingGWTP)
+
+# <a id="introduction"></a>Introduction
 
 The goal of this page is to help you get your first project started using GWTP's Model-View-Presenter architecture. Although it focuses on how to use GWTP in Eclipse, it should be easy to adapt within your own development environment.
 
@@ -6,31 +14,31 @@ After reading this guide you should have a better idea whether or not GWTP is th
 
 For more information about the Model-View-Presenter architecture, check out Ray Ryan's [Google IO talk](http://code.google.com/events/io/2009/sessions/GoogleWebToolkitBestPractices.html).
 
-## Starting with the GWTP Eclipse Plugin
+## <a id="startingWithGWTP"></a> Starting with the GWTP Eclipse Plugin
 
-The rest of this document describes how to create a GWTP project manually step-by-step and will give you a deep knowledge of GWTP's fundamental principles. To get started quickly however, head over to the [EclipsePlugin GWTP Eclipse Plugin] and follow the screencasts presented there.
+The rest of this document describes how to create a GWTP project manually step-by-step and will give you a deep knowledge of GWTP's fundamental principles. To get started quickly however, head over to the [GWTP Eclipse Plugin](https://github.com/ArcBees/gwtp-eclipse-plugin/wiki) and follow the screencasts presented there.
 
-## Getting the sample applications
+## <a id="gettingSample"></a>Getting the sample applications
 
-A good way to learn advanced GWTP features is to look at the included sample applications. Getting and compiling them, either from the command line or from Eclipse, is described in details [RunningGwtpSamples here]. These samples are partly meant to test GWTP so they are a bit hard to setup to run comfortably within Eclipse and their configuration files are a bit complex. Your first GWTP projects can be much simpler, and this is what this page guides you though.
+A good way to learn advanced GWTP features is to look at the included sample applications. Getting and compiling them, either from the command line or from Eclipse, is described in details in [[Running GWTP samples]]. These samples are partly meant to test GWTP so they are a bit hard to setup to run comfortably within Eclipse and their configuration files are a bit complex. Your first GWTP projects can be much simpler, and this is what this page guides you though.
 
-### External examples
+## <a id="externalExamples"></a>External examples
 
-A great enterprise level project named [Kiahu CX](http://kiahu.com/) done using GWTP. You can have the [source code](https://code.google.com/p/gwt-cx/) and can read the [blog](http://uptick.com.au/blog).
+You can take a look to this great enterprise level project named [Kiahu CX](http://kiahu.com/) done using GWTP. You can have the [source code](https://code.google.com/p/gwt-cx/) and can read the [blog](http://uptick.com.au/blog).
 
-Another example of a web-page-like application built with GWTP is ArcBees website, which is [open-sourced here](https://github.com/ArcBees/arcbees-website).
+Another example of web-page-like applications built with GWTP is [ArcBees website](https://github.com/ArcBees/arcbees-website), [GWTP website](https://github.com/ArcBees/gwtp-website), [Jukito website](https://github.com/ArcBees/jukito-website) and [GAE-Studio website](https://github.com/ArcBees/gaestudiowebsite). 
 
-# Set-up
+# <a id="setup"></a>Set-up
 
 This section explains how to setup your first GWTP project within Eclipse. If you're only interested in browsing the sample source code, [http://code.google.com/p/gwt-platform/wiki/GettingStarted#Using_GWTP skip right to the next section] where we take you on a step-by-step journey through the basic features of GWTP. 
 
-## Creating a GWT Eclipse project
+## <a id="createGWTEclipse"></a>Creating a GWT Eclipse project
 
 The first step is to start a new Eclipse project from scratch by following the steps given [here](https://developers.google.com/web-toolkit/usingeclipse?hl=fr). This will load your project with the sample GWT project, which you can then start migrating to GWTP. This section will give you all the information you need to do this.
 
-## Getting GWTP
+## <a id="gettingGWTP"></a>Getting GWTP
 
-You can get the current release of GWTP from the [http://code.google.com/p/gwt-platform/downloads/list download section], the latest snapshot is available on our [http://teamcity.codebetter.com/viewType.html?buildTypeId=bt225&tab=buildTypeStatusDiv continuous integration server], simply create an account and get it from the `artifact` column. You can also get the latest release or snapshot with [UsingGwtpWithMaven Maven],  or you can elect to [RunningGwtpSamples#Downloading_GWTP_sources clone out mercurial repository].
+You can get the current release of GWTP from the [download section](http://code.google.com/p/gwt-platform/downloads/list), the latest snapshot is available on our [continuous integration server](http://teamcity.codebetter.com/viewType.html?buildTypeId=bt225&tab=buildTypeStatusDiv), simply create an account and get it from the artifact column. You can also get the latest release or snapshot with [[Maven|Using Gwtp with Maven]],  or you can elect to [[clone out mercurial repository|RunningGwtpSamples#Downloading_GWTP_sources]].
 
 ## Browsing the Javadoc
 
