@@ -8,8 +8,6 @@
  * [Getting GWTP](#gettingGWTP)
  * [Browsing the Javadoc](#browsingJavadoc)
  * [Required libraries](#requiredLibraries)
-   * [Gin and Guice](#ginAndGuice)
-   * [GWTP](#GWTP)
 
 # <a id="introduction"></a>Introduction
 
@@ -71,7 +69,7 @@ Any GWTP project depends on a couple of libraries. The rest of this section list
 
 [Back to top](#top)
 
-### <a id="ginAndGuice"></a>Gin and Guice
+### Gin and Guice
 
 GWTP makes heavy use of dependency injection through [google-guice](http://code.google.com/p/google-guice/) and [google-gin](http://code.google.com/p/google-gin/). You will therefore need to add these libraries to your project.
 
@@ -81,7 +79,7 @@ Add the jars to your build path by doing the following:
 
 [Back to top](#top)
 
-### <a id="GWTP"></a>GWTP
+### GWTP
 
 Naturally, you will need GWTP itself. Simply copy GWTP's compound jar `gwtp-all-1.0.jar` into your project's `war/WEB-INF/lib` directory and add it to your build path, as explained above.
 
