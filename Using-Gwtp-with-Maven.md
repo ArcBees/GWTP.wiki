@@ -1,5 +1,5 @@
-##Introduction
-Since version 0.5 GWTP is published to Maven Central. Simply add one or more of the following sections to your POM dependencies:
+## Introduction
+Simply add one or more of the following sections to your POM dependencies:
 
 ```xml
    <!-- MVP component -->
@@ -55,7 +55,7 @@ You can remove any GWTP component you don't use, for more information on the dif
 
 You can define ${gwtp.version} in your POM <properties> or replace it directly with the version number you want to use. You should use the latest version (see the home page). In particular, you need version 0.5.1 or later if you're using GWT 2.2+.
 
-##Snapshots
+## Snapshots
 Snapshots of the current version are regularly deployed. If you want to use it then add the sonatype snapshot repository to your project:
 
 ```xml
@@ -71,12 +71,12 @@ Snapshots of the current version are regularly deployed. If you want to use it t
 and make sure you depend on the snapshot:
 ```xml
   <properties>
-      <gwtp.version>0.6-SNAPSHOT</gwtp.version>
+      <gwtp.version>0.8-SNAPSHOT</gwtp.version>
   </properties>
 ```
 You can also visit the snapshot repository from your browser.
 
-##Excluding Spring dependencies
+## Excluding Spring dependencies
 If you're using gwtp-all (or gwtp-dispatch-server in GWTP 0.5.1 or earlier) you will get all the spring transitive dependencies automatically. If you don't need them (because, say, you're using Guice) then you can modify your POM as follows:
 ```xml
 <dependency>
