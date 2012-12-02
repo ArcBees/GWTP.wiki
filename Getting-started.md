@@ -17,8 +17,6 @@ After reading this guide you should have a better idea whether or not GWTP is th
 
 For more information about the Model-View-Presenter architecture, check out Ray Ryan's [Google IO talk](http://code.google.com/events/io/2009/sessions/GoogleWebToolkitBestPractices.html).
 
-[Back to top](#top)
-
 ## <a id="startingWithGWTP"></a> Starting with the GWTP Eclipse Plugin
 
 The rest of this document describes how to create a GWTP project manually step-by-step and will give you a deep knowledge of GWTP's fundamental principles. To get started quickly however, head over to the [GWTP Eclipse Plugin](https://github.com/ArcBees/gwtp-eclipse-plugin/wiki) and follow the screencasts presented there.
@@ -42,8 +40,6 @@ Another example of web-page-like applications built with GWTP is [ArcBees websit
 # <a id="setup"></a>Set-up
 
 This section explains how to setup your first GWTP project within Eclipse. If you're only interested in browsing the sample source code, [http://code.google.com/p/gwt-platform/wiki/GettingStarted#Using_GWTP skip right to the next section] where we take you on a step-by-step journey through the basic features of GWTP. 
-
-[Back to top](#top)
 
 ## <a id="createGWTEclipse"></a>Creating a GWT Eclipse project
 
