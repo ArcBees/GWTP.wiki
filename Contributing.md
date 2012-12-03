@@ -72,5 +72,11 @@ To see the release, go to Sonatype's Nexus at http://oss.sonatype.org/ and navig
 * [Mavne Repo Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide)
 * [Closing a Release Sonatype Directions](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8a.ReleaseIt)
 
-##Notes
+###Notes
 * Important to close eclipse before releasing
+
+##Manual Release
+* run 'mvn -Prelease -DaltDeploymentRepository=release::default::file://$DISTRIBUTION/release clean deploy'
+
+##Zips Release
+* run './sh ./release-zip.sh'
