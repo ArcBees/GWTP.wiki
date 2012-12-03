@@ -1,8 +1,5 @@
 How to help make this project better...
 
-* auto-gen TOC:
-{:toc}
-
 #IDE Setup
 We are using maven to setup the project for both eclipse and IntelliJ. 
 
