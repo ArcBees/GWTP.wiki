@@ -40,3 +40,11 @@ TODO
 ##Build Server
 * [Teamcity Build Server](http://teamcity.gonevertical.org) - Snapshots and releases building here
 * [CloudBees GWTP Build](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/) - Github Notifications
+
+##Snapshot Release
+These steps build GWTP for Github downloads and release a snapshot
+
+1. clean integration-test
+2. clean test
+3. clean deploy -Prelease
+4. sh ./release-zip.sh /root/.m2/repository/com/gwtplatform
