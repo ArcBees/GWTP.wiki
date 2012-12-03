@@ -60,3 +60,7 @@ These steps build GWTP for Github downloads and release a snapshot
 
 ###Directions
 * [Close Release Sonatype Directions](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8a.ReleaseIt) - Closing the release
+* [Mavne Repo Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide)
+
+##Notes
+* Important to close eclipse before releasing
