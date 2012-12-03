@@ -56,11 +56,12 @@ These steps build GWTP for Github downloads and release a snapshot
 1. run 'mvn clean deploy'
 2. run 'mvn release:clean'
 3. run 'mvn release:prepare -Dgpg.passphrase=yourpassphrase'
-4. close release in http://oss.sonatype.org/
+4. Answer all the questions. Following that, Maven will automatically modify the POM and commit, tag and push the code a couple of times. If things go wrong at that point, you should hg revert --all --no-backup or even hg strip any automatic commits by Maven (if they have not yet been pushed), you may have to clean up any remaining .orig or .backup files. Then start back at release:clean.
+5. run 'mvn release:perform -Dgpg.passphrase=yourpassphrase'
 
 ###Directions
-* [Closing a Release Sonatype Directions](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8a.ReleaseIt)
 * [Mavne Repo Usage Guide](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide)
+* [Closing a Release Sonatype Directions](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8a.ReleaseIt)
 
 ##Notes
 * Important to close eclipse before releasing
