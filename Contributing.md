@@ -1,5 +1,7 @@
 How to help make this project better...
 
+~toc~
+
 #IDE Setup
 We are using maven to setup the project for both eclipse and IntelliJ. 
 
