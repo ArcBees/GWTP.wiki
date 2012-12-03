@@ -3,7 +3,7 @@ How to help make this project better...
 #IDE Setup
 We are using maven to setup the project for both eclipse and IntelliJ. 
 
-#After IDE Setup
+##After IDE Setup
 1. run 'mvn generate-sources' - this will get the checkstyle working
 
 ##IntelliJ
