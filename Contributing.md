@@ -47,12 +47,14 @@ TODO
 ##Snapshot Release
 These steps build GWTP for Github downloads and release a snapshot
 
-1. clean integration-test
-2. clean test
-3. clean deploy -Prelease
-4. sh ./release-zip.sh /root/.m2/repository/com/gwtplatform
+1. run 'mvn clean integration-test' 
+2. run 'mvn clean test'
+3. run 'mvn clean deploy -Prelease'
+4. run 'sh ./release-zip.sh /root/.m2/repository/com/gwtplatform'
 
 ##Sonatype Release
+To officially release the library to sonatype.org. 
+
 1. run 'mvn clean deploy'
 2. run 'mvn release:clean'
 3. run 'mvn release:prepare -Dgpg.passphrase=yourpassphrase'
