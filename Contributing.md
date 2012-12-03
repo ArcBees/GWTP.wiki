@@ -60,7 +60,7 @@ These steps build GWTP for Github downloads and release a snapshot
 5. run 'mvn release:perform -Dgpg.passphrase=yourpassphrase'
 6. goto [sonatype.org](http://oss.sonatype.org/) select gwtp stage and click close. (See directions for howto.)
 
-###Releasing
+###Releasing Notes
 * If something goes wrong and you can't Close the release, you will have to backout any change pushed by maven to the repository, including tags. To do this, update to the version before the automatic maven commit, and update with the tip indicating that you want to ignore all the changes for the branch with which you're merging.
 * Next, the artifacts should be downloaded and tested.
 * When everything works, click the Release button.
