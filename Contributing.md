@@ -38,5 +38,5 @@ TODO
 [![Build Status](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/badge/icon)](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/)
 
 ##Build Server
-[Teamcity Build Server](http://teamcity.gonevertical.org) - Snapshots and releases are being built here
-[CloudBees GWTP Build](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/) - Github Notifications are being sent from here
+* [Teamcity Build Server](http://teamcity.gonevertical.org) - Snapshots and releases building here
+* [CloudBees GWTP Build](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/) - Github Notifications
