@@ -3,6 +3,9 @@ How to help make this project better...
 #IDE Setup
 We are using maven to setup the project for both eclipse and IntelliJ. 
 
+#After IDE Setup
+1. run 'mvn generate-sources' - this will get the checkstyle working
+
 ##IntelliJ
 TODO
 
@@ -26,10 +29,6 @@ Be sure to test the project before pulling your code on github.
 
 * run 'mvn clean integration-test' - will test all the gwt client side tests
 * run 'mvn clean test' - will test all the junit tests
-
-#Build Notes
-1. mvn generate-sources gets the style working
-
 
 #Formatting
 TODO
