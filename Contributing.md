@@ -79,4 +79,4 @@ To see the release, go to Sonatype's Nexus at http://oss.sonatype.org/ and navig
 * run 'mvn -Prelease -DaltDeploymentRepository=release::default::file://$DISTRIBUTION/release clean deploy'
 
 ##Zips Release
-* run './sh ./release-zip.sh'
+* run 'sh ./release-zip.sh'
