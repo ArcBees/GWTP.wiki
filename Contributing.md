@@ -24,8 +24,8 @@ When you build new features please add build unit tests for it. If you have a pr
 ##Testing
 Be sure to test the project before pulling your code on github.
 
-run 'mvn clean test' and 'mvn clean integration-test' to be sure all tests are passing. 
-
+* run 'mvn clean integration-test' - will test all the gwt client side tests
+* run 'mvn clean test' - will test all the junit tests
 
 #Build Notes
 1. mvn generate-sources gets the style working
