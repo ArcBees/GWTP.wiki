@@ -60,7 +60,8 @@ To officially release the library to sonatype.org.
 3. run 'mvn release:prepare -Dgpg.passphrase=yourpassphrase'
 4. Answer all the questions. Following that, Maven will automatically modify the POM and commit, tag and push the code a couple of times. If things go wrong at that point, you should hg revert --all --no-backup or even hg strip any automatic commits by Maven (if they have not yet been pushed), you may have to clean up any remaining .orig or .backup files. Then start back at release:clean.
 5. run 'mvn release:perform -Dgpg.passphrase=yourpassphrase'
-6. goto [sonatype.org](http://oss.sonatype.org/) select gwtp stage and click close. (See directions for howto.)
+6. Test the staged library before releasing
+7. goto [sonatype.org](http://oss.sonatype.org/) select gwtp stage and click close. (See directions for howto.)
 
 ###Releasing Notes
 * If something goes wrong and you can't Close the release, you will have to backout any change pushed by maven to the repository, including tags. To do this, update to the version before the automatic maven commit, and update with the tip indicating that you want to ignore all the changes for the branch with which you're merging.
