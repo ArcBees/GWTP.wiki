@@ -51,3 +51,12 @@ These steps build GWTP for Github downloads and release a snapshot
 2. clean test
 3. clean deploy -Prelease
 4. sh ./release-zip.sh /root/.m2/repository/com/gwtplatform
+
+##Sonatype Release
+1. run 'mvn clean deploy'
+2. run 'mvn release:clean'
+3. run 'mvn release:prepare -Dgpg.passphrase=yourpassphrase'
+4. close release in http://oss.sonatype.org/
+
+###Directions
+* [Close Release Sonatype Directions](https://docs.sonatype.org/display/Repository/Sonatype+OSS+Maven+Repository+Usage+Guide#SonatypeOSSMavenRepositoryUsageGuide-8a.ReleaseIt) - Closing the release
