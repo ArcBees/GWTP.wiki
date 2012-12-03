@@ -26,11 +26,14 @@ Be sure to test the project before pulling your code on github.
 
 run 'mvn clean test' and 'mvn clean integration-test' to be sure all tests are passing. 
 
+
 #Build Notes
 1. mvn generate-sources gets the style working
 
+
 #Formatting
 TODO
+
 
 #Building
 
