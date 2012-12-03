@@ -31,3 +31,12 @@ run 'mvn clean test' and 'mvn clean integration-test' to be sure all tests are p
 
 #Formatting
 TODO
+
+#Building
+
+##Builds
+[![Build Status](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/badge/icon)](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/)
+
+##Build Server
+[Teamcity Build Server](http://teamcity.gonevertical.org)
+[CloudBees GWTP Build](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/)
