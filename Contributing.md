@@ -40,8 +40,9 @@ TODO
 [![Build Status](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/badge/icon)](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/)
 
 ##Build Server
-* [Teamcity Build Server](http://teamcity.gonevertical.org) - Snapshots and releases building here
+* [TeamCity Build Server](http://teamcity.gonevertical.org) - Snapshots and releases building here
 * [CloudBees GWTP Build](https://buildhive.cloudbees.com/job/ArcBees/job/GWTP/) - Github Notifications
+* [Old TeamCity Buid Server](http://teamcity.codebetter.com/project.html?projectId=project92)
 
 ##Snapshot Release
 These steps build GWTP for Github downloads and release a snapshot
