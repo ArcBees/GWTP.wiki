@@ -3,9 +3,9 @@ How to help make this project better...
 #Cloning
 Cloning will download the entire project including all the large files we have messed around in the past. There are some options to exclude the history to save on space.
 
-* run 'git clone --depth 1  git@github.com:ArcBees/GWTP.git' - exclude history
+* run 'git clone --depth 1 git@github.com:ArcBees/GWTP.git' - exclude history
 * run 'git clone --depth 30 git@github.com:ArcBees/GWTP.git' - include last 30 commits history
-* run 'git clone            git@github.com:ArcBees/GWTP.git' - include all history
+* run 'git clone git@github.com:ArcBees/GWTP.git' - include all history
 
 #IDE Setup
 We are using maven to setup the project for both eclipse and IntelliJ. 
