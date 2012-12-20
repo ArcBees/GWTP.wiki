@@ -29,8 +29,9 @@ public void onModuleLoad() {
 
 Starting with GWTP 0.8 this gets even simpler, all you need to do is initialize the `ApplicationController`:
 ```java
+private static ApplicationController controller = GWT.create(ApplicationController.class);
 public void onModuleLoad() {
-    GWT.<ApplicationController>create(ApplicationController.class).init();
+    controller.init();
 }
 ```
 
@@ -77,6 +78,16 @@ public interface Bundles {
 
 @ProxyCodeSplitBundle(Bundles.BUNDLE1)
 public interface MyProxy extends ProxyPlace<Presenter1>; {
+}
+```
+
+## Using `@TabInfo`
+Methods marked with `@TabInfo` now accept multiple parameters. Parameter types may include your Ginjector or any type that is provided by the Ginjector.
+
+```java
+@TabInfo(container = AdminPresenter.class)
+static TabData getTabLabel(MyConstants constants, IsAdminGateKeeper gateKeeper) {
+   return new TabDataExt(constants.admin(), 0, gateKeeper);
 }
 ```
 
