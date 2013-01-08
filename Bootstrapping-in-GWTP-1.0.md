@@ -111,7 +111,7 @@ public class BoostrapperImpl implements Bootstrapper {
 ```
 
 ## Important notes
-* Projects that update to GWTP 0.8 need to remove the following line from `Module.gwt.xml` files
+* Projects that update to GWTP 1.0 need to remove the following line from `Module.gwt.xml` files
 ```xml
 <define-configuration-property name="gin.ginjector" is-multi-valued="false"/>
 ```
