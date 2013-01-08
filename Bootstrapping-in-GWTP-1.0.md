@@ -5,7 +5,10 @@ The Ginjector and `ProviderBundle`'s are no longer required to be created and up
 
 All the modules that your application requires have to be declared in your `Module.gwt.xml` file.
 You do this by adding the following line:
-[https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-basic/src/main/java/com/gwtplatform/samples/basic/Gwtpsample.gwt.xml#L44-L45]
+```xml
+<set-configuration-property name="gin.ginjector.modules"
+                            value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+``
 Multiple modules may be added separated by a comma:
 ```xml
 <set-configuration-property name="gin.ginjector.modules"                               
@@ -85,6 +88,25 @@ Methods marked with `@TabInfo` now accept multiple parameters. Parameter types m
 @TabInfo(container = AdminPresenter.class)
 static TabData getTabLabel(MyConstants constants, IsAdminGateKeeper gateKeeper) {
    return new TabDataExt(constants.admin(), 0, gateKeeper);
+}
+```
+
+## Using a Bootstrapper
+Bootstrapper are really useful if you want to do anything before the PlaceManager calls revealCurrentPlace(). By default, when you don't have any Bootstrapper, that's what GWTP will try to achieve while using to application controller, if you don't want that to happen, you only have to create a class that implements Bootstrapper, then annotate it with IsTheBootstrapper. No further bindings needed. Here's a simple example:
+```java
+@IsTheBoostrapper
+public class BoostrapperImpl implements Bootstrapper {
+    private final PlaceManager placeManager;
+
+    @Inject
+    public BoostrapperImpl(PlaceManager placeManager) {
+        this.placeManager = placeManager;
+    }
+
+    @Override
+    public void init() {
+        placeManager.revealCurrentPlace();
+    }
 }
 ```
 
