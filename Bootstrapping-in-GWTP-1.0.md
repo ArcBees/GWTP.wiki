@@ -8,7 +8,7 @@ You do this by adding the following line:
 ```xml
 <set-configuration-property name="gin.ginjector.modules"
                             value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
-``
+```
 Multiple modules may be added separated by a comma:
 ```xml
 <set-configuration-property name="gin.ginjector.modules"                               
