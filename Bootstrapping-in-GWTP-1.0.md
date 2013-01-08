@@ -92,7 +92,7 @@ static TabData getTabLabel(MyConstants constants, IsAdminGateKeeper gateKeeper) 
 ```
 
 ## Using a Bootstrapper
-Bootstrapper are really useful if you want to do anything before the PlaceManager calls revealCurrentPlace(). By default, when you don't have any Bootstrapper, that's what GWTP will try to achieve while using to application controller, if you don't want that to happen, you only have to create a class that implements Bootstrapper, then annotate it with IsTheBootstrapper. No further bindings needed. Here's a simple example:
+Bootstrapper are really useful if you want to do anything before the PlaceManager calls revealCurrentPlace(). By default, when you don't have any Bootstrapper, that's what GWTP will try to achieve while using to application controller. If you don't want that to happen, you only have to create a class that implements Bootstrapper, then annotate it with IsTheBootstrapper. No further bindings needed. Here's a simple example:
 ```java
 @IsTheBoostrapper
 public class BoostrapperImpl implements Bootstrapper {
