@@ -5,10 +5,7 @@ The Ginjector and `ProviderBundle`'s are no longer required to be created and up
 
 All the modules that your application requires have to be declared in your `Module.gwt.xml` file.
 You do this by adding the following line:
-```xml
-<set-configuration-property name="gin.ginjector.modules"
-                            value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
-```
+https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-basic/src/main/java/com/gwtplatform/samples/basic/Gwtpsample.gwt.xml#L44-L45
 Multiple modules may be added separated by a comma:
 ```xml
 <set-configuration-property name="gin.ginjector.modules"                               
