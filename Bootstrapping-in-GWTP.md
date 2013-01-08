@@ -1,4 +1,4 @@
-GWTP 1.0 reduces the amount of code needed in order to get started with the MVP module.
+GWTP reduces the amount of code needed in order to get started with the MVP module.
 The Ginjector and `ProviderBundle`'s are no longer required to be created and updated by hand, all you need to do is point GWTP to your [Gin](http://code.google.com/p/google-gin/) modules.
 
 ## Defining modules
@@ -27,7 +27,7 @@ public void onModuleLoad() {
 }
 ```
 
-Starting with GWTP 1.0 this gets even simpler, all you need to do is initialize the `ApplicationController`:
+Starting with GWTP this gets even simpler, all you need to do is initialize the `ApplicationController`:
 ```java
 private static ApplicationController controller = GWT.create(ApplicationController.class);
 public void onModuleLoad() {
