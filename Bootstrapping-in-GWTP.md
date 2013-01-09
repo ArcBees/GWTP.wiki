@@ -117,4 +117,4 @@ public class BoostrapperImpl implements Bootstrapper {
 ```
 * if `GWT.create(ApplicationController.class)` is called, any value set for `gin.ginjector` is disregarded and it is assumed that the Ginjector should be generated
 * manual `ProviderBundle`'s may not be used in conjunction with the new bootstrapping process, generated `ProviderBundle`'s are mandatory
-* generated `ProviderBundle`'s imply the use of the new the new bootstrapping process, they may not be used without a call to `GWT.create(ApplicationController.class)`
+* generated `ProviderBundle`'s imply the use of the new bootstrapping process, they may not be used without a call to `GWT.create(ApplicationController.class)`
