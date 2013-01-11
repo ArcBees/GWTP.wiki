@@ -4,3 +4,4 @@
 [[Getting started]]<br/>
 [[Description of individual jars]]<br/>
 [[License]]
+[[Contributing]]
