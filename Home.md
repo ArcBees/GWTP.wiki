@@ -7,6 +7,8 @@ While we move, you can find the documentation here:
 http://gwt-platform.googlecode.com
 
 ##News
+01/08/2013- GWTP 0.8-alpha-3 was released to sonatype.
+
 11/26/2012 - GWTP source and management is being moved to [GitHub GWTP](https://github.com/ArcBees/GWTP).
 
 02/01/2012 - GWTP 0.7 released with support for fancier tab with user-controlled data. 
