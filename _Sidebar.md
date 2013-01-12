@@ -27,3 +27,4 @@ Advanced Features<br/>
 [[Google Analytics]]<br/>
 [[Custom Proxy Class]]<br/>
 [[Action Validators]]<br/>
+[[Merge Locale]]
