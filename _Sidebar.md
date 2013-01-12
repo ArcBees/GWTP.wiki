@@ -3,7 +3,7 @@ About<br/>
 [[License]]<br/>
 [[Contributing]]<br/>
 
-Using
+Download<br/>
 [[Using Gwtp with Maven]]<br/>
 [[Description of individual jars]]<br/>
 
