@@ -18,7 +18,7 @@ Comparisons<br/>
 [[Comparison with GWT MVP]]<br/>
 
 Samples<br/>
-[[[Simple-Nested-Sample]]]<br/>
+[[Simple-Nested-Sample]]<br/>
 
 Advanced Features<br/>
 [[Introduction to action validator]]<br/>
