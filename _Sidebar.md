@@ -25,4 +25,5 @@ Samples<br/>
 Advanced Features<br/>
 [[Crawler Support]]<br/>
 [[Google Analytics]]<br/>
+[[Custom Proxy Class]]<br/>
 [[Action Validators]]<br/>
