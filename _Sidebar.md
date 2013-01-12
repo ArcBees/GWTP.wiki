@@ -24,8 +24,9 @@ Samples<br/>
 [[ArcBees Website]]<br/>
 
 Advanced Features<br/>
-[[Crawler Support]]<br/>
-[[Google Analytics]]<br/>
-[[Custom Proxy Class]]<br/>
 [[Action Validators]]<br/>
+[[Boilerplate generation]]
+[[Crawler Support]]<br/>
+[[Custom Proxy Class]]<br/>
+[[Google Analytics]]<br/>
 [[Merge Locale]]
