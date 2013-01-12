@@ -24,5 +24,5 @@ Samples<br/>
 
 Advanced Features<br/>
 [[Crawler Support]]<br/>
-[[Google Analtyics]]
+[[Google Analyics]]
 [[Introduction to action validator]]<br/>
