@@ -2,7 +2,7 @@
 
 As always we try to focus to give a clear and easy MVP pattern while removing as much cumbersome manipulation as possible, but also without creating too much magic. 
 
-## 0.8 Feature Slated
+## Slated Features for 0.8
 * Move to Github
 * New and improved documentation
 * Ginjector generator
