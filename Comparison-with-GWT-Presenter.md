@@ -1,3 +1,5 @@
+#Comparison with gwt presenter
+
 #Introduction
 
 GWTP originally started by forking the excellent MVP framework [http://code.google.com/p/gwt-presenter/ gwt-presenter]. Through time, though, the two approaches have diverged significantly. To better help you decide which framework suits you best, this page discusses some the major differences.
