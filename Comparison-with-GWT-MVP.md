@@ -1,4 +1,4 @@
-#Comparison with GWT MVP
+#Comparison with GWT MVP 2.1
 
 One good place to start are Thomas Broyer's articles on 2.1 MVP classes:
   * [http://tbroyer.posterous.com/gwt-21-places Places] ;

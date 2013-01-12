@@ -15,6 +15,7 @@ Getting Started<br/>
 Comparisons<br/>
 [[Comparison with GWT Presenter]]<br/>
 [[Comparison with GWT Dispatch]]<br/>
+[[Comparison with GWT MVP]]<br/>
 
 Advanced Features<br/>
 [[Introduction to action validator]]<br/>
