@@ -1,12 +1,12 @@
-##(Home)[https://github.com/ArcBees/GWTP/wiki]
+(Home)[https://github.com/ArcBees/GWTP/wiki]<br/>
 
-About
+About<br/>
 [[Overview of the library]]<br/>
 [[Using Gwtp with Maven]]<br/>
 [[Description of individual jars]]<br/>
-[[License]]
-[[Contributing]]
+[[License]]<br/>
+[[Contributing]]<br/><br/>
 
-Getting Started
+Getting Started<br/>
 [[Getting started]]<br/>
 [[Bootstrapping in GWTP]]<br/>
