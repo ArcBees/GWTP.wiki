@@ -1,7 +1,6 @@
 About<br/>
 [[Overview of the library]]<br/>
 [[License]]<br/>
-[[Contributing]]<br/>
 [[Best Practices]]<br/>
 
 Download<br/>
@@ -39,3 +38,5 @@ Testing<br/>
 Versions<br/>
 [[Release Notes]]<br/>
 
+Contributing<br/>
+[[Contributing]]<br/>
