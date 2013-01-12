@@ -9,6 +9,7 @@
 
 #Version 0.8 Alpha 1,2,3 (01/08/2013)
  * Upgraded and compiled with GWT 2.5.0
+ * You can now set your content slot in your presenter constructor and remove revealInParent method.
  * Annotated ginjector generation
  * Separated GWTP-Samples from core
  * Dispatch handler discovery
