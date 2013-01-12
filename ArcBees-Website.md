@@ -8,7 +8,7 @@ In fact, since the very beginning we wanted to take this opportunity to give bac
 
 Well from now on, we'll give you links to every post related to Hive we do on our Developer blog and hope it'll help you with your own projects.
 
-  * [http://arcbees.wordpress.com/2010/08/12/arcbeess-website-technological-choices/ ArcBees's website technological choices]
-  * [http://arcbees.wordpress.com/2010/08/27/who-said-that-we-needed-a-designer/ Who said we needed a designer ?]
-  * [http://arcbees.wordpress.com/2010/09/23/arcbees-website-development-environment/ Development environment]
-  * [http://arcbees.wordpress.com/2010/09/28/were-going-to-use-maven/ We're going to use maven]
+  * (ArcBees's website technological choices)[http://arcbees.wordpress.com/2010/08/12/arcbeess-website-technological-choices/]
+  * (Who said we needed a designer ?)[http://arcbees.wordpress.com/2010/08/27/who-said-that-we-needed-a-designer/]
+  * (Development environment)[http://arcbees.wordpress.com/2010/09/23/arcbees-website-development-environment/]
+  * (We're going to use maven)[http://arcbees.wordpress.com/2010/09/28/were-going-to-use-maven/]
