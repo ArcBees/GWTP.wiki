@@ -11,3 +11,4 @@ Getting Started<br/>
 [[Getting started]]<br/>
 [[Bootstrapping in GWTP]]<br/>
 [[Examples-&-Source]]
+[[Introduction-to-action-validator]]
