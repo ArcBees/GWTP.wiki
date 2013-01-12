@@ -2,6 +2,8 @@
 
 #Version 0.8 Alpha 1,2,3 (01/08/2013)
  * Annotated ginjector generation
+ * Moved source to Github
+ * Release to sonatype for maven dependency integration
 
 #Version 0.7 Beta (02/01/2012)
  * Support for dynamic tabbed presenters with user data
