@@ -41,3 +41,4 @@ Versions<br/>
 Contributing<br/>
 [[Contributing]]<br/>
 [[Compiling and Debugging]]<br/>
+[[Contributing Guidelines]]<br/>
