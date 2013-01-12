@@ -2,6 +2,8 @@
 
 #Version 0.8 Alpha 4 (In Progress)
  * Annotated Bootstrapper
+ * GWTP entry point added
+ * Annotated PreBootstrapper added
  * Annotated Ginjector enhancements
  * Moved documentation from Google code repository
 
