@@ -31,6 +31,7 @@ Advanced Features<br/>
 [[Google Analytics]]<br/>
 [[Merge Locale]]<br/>
 [[Client Action Handlers]]<br/>
+[[Client Side Caching]]<br/>
 
 Testing<br/>
 [[Unit Testing]]
