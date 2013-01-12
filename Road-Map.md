@@ -3,9 +3,9 @@
 As always we try to focus to give a clear and easy MVP pattern while removing as much cumbersome manipulation as possible, but also without creating too much magic. 
 
 ## Slated Features for 0.8
-* Move to Github
+* ~~Move to Github~~
+* ~~Ginjector generator~~
 * New and improved documentation
-* Ginjector generator
 * Codesplit bundle generator
 * Ability to add the slot of your presenter right into the ctor of your presenter
 * @Gatekeepers now accepts a list of string parameters that can be used as "roles".
@@ -18,7 +18,7 @@ As always we try to focus to give a clear and easy MVP pattern while removing as
 ##In future releases
 * A more deep proxy generator that will remove the need to write and bind the interfaces
 * New rest-like dispatcher
-* Eclipse plugin -> Help welcome
+* Eclipse plugin
 * IntelliJ plugin
 * Annotation based security per action
 * Improvement to presenters so that there's even less code to write.
