@@ -1,9 +1,20 @@
 #Release Notes
 
+#Version 0.8 Alpha 4 (In Progress)
+ * Annotated Bootstrapper
+ * Annotated Ginjector enhancements
+ * Moved documentation from Google code repository
+
 #Version 0.8 Alpha 1,2,3 (01/08/2013)
+ * Upgraded and compiled with GWT 2.5.0
  * Annotated ginjector generation
+ * Separated GWTP-Samples from core
+ * Dispatch handler discovery
  * Moved source to Github
  * Release to sonatype for maven dependency integration
+ * Removed UiBinder Ginjector injection to a further release
+ * Created G+ GWTP Community
+ * Favicon created
 
 #Version 0.7 Beta (02/01/2012)
  * Support for dynamic tabbed presenters with user data
