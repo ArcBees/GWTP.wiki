@@ -7,13 +7,13 @@ All the modules that your application requires have to be declared in your `Modu
 You do this by adding the following line:
 ```xml
 <set-configuration-property name="gin.ginjector.modules"
-                            value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 ```
 Multiple modules may be added separated by a comma:
 ```xml
 <set-configuration-property name="gin.ginjector.modules"                               
-                            value="com.gwtplatform.samples.basic.client.gin.ClientModule,
-                                   com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
+     value="com.gwtplatform.samples.basic.client.gin.ClientModule,
+     com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
 
 ## Bootstrapping with the `ApplicationController`
