@@ -18,7 +18,7 @@ Comparisons<br/>
 [[Comparison with GWT MVP]]<br/>
 
 Samples<br/>
-<a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a>
+<a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 [[Simple-Nested-Sample]]<br/>
 
 Advanced Features<br/>
