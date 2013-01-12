@@ -30,6 +30,7 @@ Advanced Features<br/>
 [[Custom Proxy Class]]<br/>
 [[Google Analytics]]<br/>
 [[Merge Locale]]<br/>
+[[Client Action Handlers]]<br/>
 
 Testing<br/>
 [[Unit Testing]]
