@@ -25,7 +25,7 @@ Samples<br/>
 
 Advanced Features<br/>
 [[Action Validators]]<br/>
-[[Boilerplate generation]]
+[[Boilerplate Generation]]<br/>
 [[Crawler Support]]<br/>
 [[Custom Proxy Class]]<br/>
 [[Google Analytics]]<br/>
