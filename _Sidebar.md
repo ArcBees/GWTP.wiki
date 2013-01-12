@@ -29,4 +29,4 @@ Advanced Features<br/>
 [[Crawler Support]]<br/>
 [[Custom Proxy Class]]<br/>
 [[Google Analytics]]<br/>
-[[Merge Locale]]
+[[Merge Locale]]<br/>
