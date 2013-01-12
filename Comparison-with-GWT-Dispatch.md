@@ -11,9 +11,8 @@ Gwt-Dispatch has a security module, but it doesn't let you validate each action 
 
 #Automatic XSRF attack detection#
 
-```
-I'm almost 100% sure gwt-dispatch prevents XSRF attacks, this is where I got the idea but I changed the implementation so that it does not depend on an internal !AppEngine cookie. I changed your text here, please confirm.
-```
+> I'm almost 100% sure gwt-dispatch prevents XSRF attacks, this is where I got the idea but I changed the implementation so that it does not depend on an internal !AppEngine cookie. I changed your text here, please confirm.
+
 Both GWTP and gwt-dispatch offers the ability to automatically detect XSRF attacks (following [http://groups.google.com/group/Google-Web-Toolkit/web/security-for-gwt-applications?pli=1 this]). However, where gwt-dispatch uses an internal !AppEngine cookie and is therefore not usable on another platform, GWTP let's you customize the security cookie in any way you like. It also provides a mechanism to create your own security cookie, making it usable on any backend.
 
 Moreover, GWTP lets you configure the actions that are protected and those that aren't. This is useful if you want some actions to be accessible even before the security cookie is set.
@@ -26,7 +25,7 @@ Both gwt-dispatch and GWTP let's you configure the URL path to access your actio
 
 Both gwt-dispatch and GWTP support rollback of composite actions that fail midway through. However, GWTP goes further and uses the rollback function you provide to enable undo support. You can even undo composite actions and the system will rollback the undo if anything goes wrong.
 
-`Verify the following. I want to make a fair comparison, we should include features that are in gwt-dispatch but not in GWTP.`
+> Verify the following. I want to make a fair comparison, we should include features that are in gwt-dispatch but not in GWTP.
 
 #Automatic action batching, client-side caching and queuing
 
