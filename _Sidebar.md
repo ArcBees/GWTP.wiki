@@ -12,7 +12,7 @@ Getting Started<br/>
 [[Bootstrapping in GWTP]]<br/>
 [[Examples & Source]]<br/>
 
-Comparisons
-[[Comparison with GWT Presenter]]
+Comparisons<br/>
+[[Comparison with GWT Presenter]]<br/>
 Advanced Features<br/>
 [[Introduction to action validator]]<br/>
