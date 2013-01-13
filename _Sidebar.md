@@ -12,11 +12,6 @@ Getting Started<br/>
 [[Bootstrapping in GWTP]]<br/>
 [[Examples & Source]]<br/>
 
-Comparisons<br/>
-[[Comparison with GWT Presenter]]<br/>
-[[Comparison with GWT Dispatch]]<br/>
-[[Comparison with GWT MVP]]<br/>
-
 Samples<br/>
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 [[Simple-Nested-Sample]]<br/>
