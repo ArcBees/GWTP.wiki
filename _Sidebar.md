@@ -10,7 +10,6 @@ Download<br/>
 Getting Started<br/>
 [[Bootstrapping in GWTP]]<br/>
 [[Getting started]]<br/>
-[[Examples & Source]]<br/>
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 
 Advanced Features<br/>
