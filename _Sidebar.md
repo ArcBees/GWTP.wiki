@@ -8,14 +8,10 @@ Download<br/>
 [[Description of individual jars]]<br/>
 
 Getting Started<br/>
-[[Getting started]]<br/>
 [[Bootstrapping in GWTP]]<br/>
+[[Getting started]]<br/>
 [[Examples & Source]]<br/>
-
-Samples<br/>
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
-[[Simple-Nested-Sample]]<br/>
-[[ArcBees Website]]<br/>
 
 Advanced Features<br/>
 [[Action Validators]]<br/>
