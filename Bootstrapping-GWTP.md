@@ -9,12 +9,24 @@ You do this by adding the following line:
 <set-configuration-property name="gin.ginjector.modules"
      value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 ```
-Multiple modules may be added separated by a comma:
+Multiple modules can also be added:
 ```xml
 <set-configuration-property name="gin.ginjector.modules"                               
-     value="com.gwtplatform.samples.basic.client.gin.ClientModule,
-     com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
+     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+<extend-configuration-property name="gin.ginjector.modules" 
+     value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
+## The default GWTP `EntryPoint`
+To make the automatic bootstrapping process even easier GWTP can make use of a default GWT `EntryPoint`.
+In order to use it, you need to inherit from
+```xml
+<inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
+```
+instead of
+```xml
+<inherits name='com.gwtplatform.mvp.Mvp'/>
+```
+in your module's `*.gwt.xml` file. Now you don't need to declare an own `EntryPoint`.
 
 ## Bootstrapping with the `ApplicationController`
 A GWTP application is usually bootstrapped by creating the Ginjector with a call to `GWT.create()`. After that the `DelayedBindRegistry` is initialized and finally a call to `PlaceManager.revealCurrentPlace()` is made:
@@ -34,8 +46,52 @@ public void onModuleLoad() {
     controller.init();
 }
 ```
+This is not needed when using the default GWTP `EntryPoint`. If your `EntryPoint` only has these few lines left you should consider using GWTP's default `EntryPoint`.
 
-## Generating `ProviderBundle`'s
+## Using a `Bootstrapper`
+`Bootstrapper`'s are really useful if you want to do anything before the `PlaceManager` calls revealCurrentPlace(). By default, when you don't have any custom `Bootstrapper` defined, GWTP will simply use it's `DefaultBootstrapper` which does exactly that. If you don't want that to happen, you can provide a custom `Bootstrapper` by creating a class that implements the `Bootstrapper` interface and annotate it with `@Bootstrap`, GWTP will then substitute it's `DefaultBootstrapper` for your custom version. `Bootstrapper`'s can make use of [Gin's](http://code.google.com/p/google-gin/) dependency injection. Here's a simple example:
+```java
+@Boostrap
+public class BoostrapperImpl implements Bootstrapper {
+    private final PlaceManager placeManager;
+
+    @Inject
+    public BoostrapperImpl(PlaceManager placeManager) {
+        this.placeManager = placeManager;
+    }
+
+    @Override
+    public void onBootstrap() {
+        doSomeCustomLogic();
+        placeManager.revealCurrentPlace();
+    }
+
+    private void doSomeCustomLogic() {
+       // ...
+    }
+}
+```
+
+## Using a `PreBootstrapper`
+A `PreBootstrapper` allows you to hook into the GWTP bootstrapping process right before it starts. This is particularly useful if you need something done before GWTP starts up. In general the use of a `Bootstrapper` is adviced but there are cases where that is not enough, for example when setting up an `UncaughtExceptionHandler` for [gwt-log](http://code.google.com/p/gwt-log/wiki/GettingStarted#Setup_an_UncaughtExceptionHandler).
+**Important:** No dependency injection is provided for `PreBootstrapper`'s.
+Here is a simple example:
+```java
+@PreBoostrap
+public class PreBoostrapperImpl implements PreBootstrapper {
+    @Override
+    public void onBootstrap() {
+        GWT.setUncaughtExceptionHandler(new UncaughtExceptionHandler() {
+            @Override
+            public void onUncaughtException(final Throwable e) {
+                Window.alert(e.getMessage());
+            }
+        }
+    });
+}
+```
+
+## `ProviderBundle`'s
 `ProviderBundle`'s are an advanced way to optimize [code splitting](http://code.google.com/webtoolkit/doc/latest/DevGuideCodeSplitting.html) in your application by bundling multiple presenters together. This can reduce round-trips with the server when using asynchronous presenters and may improve application performance.
 
 If your application for example has a special interface for admins which normal user do not have access to than you can put all admin related presenters in one bundle. In turn the javascript download size for normal users is reduced and allows for a faster startup of the application, only users accessing the admin interface will download the AdminPresenterBundle.
@@ -91,30 +147,14 @@ static TabData getTabLabel(MyConstants constants, IsAdminGateKeeper gateKeeper) 
 }
 ```
 
-## Using a Bootstrapper
-Bootstrapper are really useful if you want to do anything before the PlaceManager calls revealCurrentPlace(). By default, when you don't have any Bootstrapper, that's what GWTP will try to achieve while using to application controller. If you don't want that to happen, you only have to create a class that implements Bootstrapper, then annotate it with IsTheBootstrapper. No further bindings needed. Here's a simple example:
-```java
-@IsTheBoostrapper
-public class BoostrapperImpl implements Bootstrapper {
-    private final PlaceManager placeManager;
-
-    @Inject
-    public BoostrapperImpl(PlaceManager placeManager) {
-        this.placeManager = placeManager;
-    }
-
-    @Override
-    public void init() {
-        placeManager.revealCurrentPlace();
-    }
-}
-```
+## Example
+For a simple example you should have a look at our [sample-basic](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-basic) or [sample-tab](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab).
 
 ## Important notes
 * Projects that update to GWTP 1.0 need to remove the following line from `Module.gwt.xml` files
 ```xml
 <define-configuration-property name="gin.ginjector" is-multi-valued="false"/>
 ```
-* if `GWT.create(ApplicationController.class)` is called, any value set for `gin.ginjector` is disregarded and it is assumed that the Ginjector should be generated
+* if the default `EntryPoint` is used or `GWT.create(ApplicationController.class)` is called, any value set for `gin.ginjector` is disregarded and it is assumed that the Ginjector should be generated
 * manual `ProviderBundle`'s may not be used in conjunction with the new bootstrapping process, generated `ProviderBundle`'s are mandatory
-* generated `ProviderBundle`'s imply the use of the new bootstrapping process, they may not be used without a call to `GWT.create(ApplicationController.class)`
+* generated `ProviderBundle`'s imply the use of the new bootstrapping process, they may not be used without a call to `GWT.create(ApplicationController.class)` or the default `EntryPoint`
