@@ -1,11 +1,12 @@
 #Release Notes
 
-#Version 0.8 Alpha 4 (In Progress)
+#Version 0.8.4
  * Annotated Bootstrapper
  * GWTP entry point added
  * Annotated PreBootstrapper added
  * Annotated Ginjector enhancements
  * Moved documentation from Google code repository
+ * Remove Uber Jar. Dependency links have been made to Maven Central in ReadMe
 
 #Version 0.8 Alpha 1,2,3 (01/08/2013)
  * Upgraded and compiled with GWT 2.5.0
