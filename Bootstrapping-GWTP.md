@@ -7,14 +7,14 @@ All the modules that your application requires have to be declared in your `Modu
 You do this by adding the following line:
 ```xml
 <set-configuration-property name="gin.ginjector.modules"
-     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+    value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 ```
 Multiple modules can also be added:
 ```xml
-<set-configuration-property name="gin.ginjector.modules"                               
-     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+<set-configuration-property name="gin.ginjector.modules"
+    value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 <extend-configuration-property name="gin.ginjector.modules" 
-     value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
+    value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
 ## The default GWTP `EntryPoint`
 To make the automatic bootstrapping process even easier GWTP can make use of a default GWT `EntryPoint`.
@@ -41,7 +41,9 @@ public void onModuleLoad() {
 
 Starting with GWTP this gets even simpler, all you need to do is initialize the `ApplicationController`:
 ```java
-private static ApplicationController controller = GWT.create(ApplicationController.class);
+private static final ApplicationController controller =
+        GWT.create(ApplicationController.class);
+
 public void onModuleLoad() {
     controller.init();
 }
@@ -114,7 +116,8 @@ public class MyPresenterBundle extends ProviderBundle {
 ```
 After that the bundle can be used when declaring a proxy by using `@ProxyCodeSplitBundle`:
 ```java
-@ProxyCodeSplitBundle(bundleClass = MyPresenterBundle.class, id = MyPresenterBundle.ID_PRESENTER1)
+@ProxyCodeSplitBundle(bundleClass = MyPresenterBundle.class,
+        id = MyPresenterBundle.ID_PRESENTER1)
 public interface MyProxy extends ProxyPlace<Presenter1>; {
 }
 ```
@@ -142,8 +145,9 @@ Methods marked with `@TabInfo` now accept multiple parameters. Parameter types m
 
 ```java
 @TabInfo(container = AdminPresenter.class)
-static TabData getTabLabel(MyConstants constants, IsAdminGateKeeper gateKeeper) {
-   return new TabDataExt(constants.admin(), 0, gateKeeper);
+static TabData getTabLabel(MyConstants constants,
+        IsAdminGateKeeper gateKeeper) {
+    return new TabDataExt(constants.admin(), 0, gateKeeper);
 }
 ```
 
@@ -153,7 +157,8 @@ For a simple example you should have a look at our [sample-basic](https://github
 ## Important notes
 * Projects that update to GWTP 1.0 need to remove the following line from `Module.gwt.xml` files
 ```xml
-<define-configuration-property name="gin.ginjector" is-multi-valued="false"/>
+<define-configuration-property name="gin.ginjector"
+    is-multi-valued="false"/>
 ```
 * if the default `EntryPoint` is used or `GWT.create(ApplicationController.class)` is called, any value set for `gin.ginjector` is disregarded and it is assumed that the Ginjector should be generated
 * manual `ProviderBundle`'s may not be used in conjunction with the new bootstrapping process, generated `ProviderBundle`'s are mandatory
