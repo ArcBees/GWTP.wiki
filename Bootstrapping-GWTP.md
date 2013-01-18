@@ -9,7 +9,7 @@
 * [Important notes](#importantNotes)
 
 GWTP reduces the amount of code needed in order to get started with the MVP module.
-The Ginjector and `ProviderBundle`'s are no longer required to be created and updated by hand, all you need to do is point GWTP to your [Gin](http://code.google.com/p/google-gin/) modules.
+The `Ginjector` and `ProviderBundle`'s are no longer required to be created and updated by hand, all you need to do is point GWTP to your [Gin](http://code.google.com/p/google-gin/) modules.
 
 ### Example
 For simple examples you should have a look at our [sample-basic](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-basic) and [sample-tab](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab).
