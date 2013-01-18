@@ -1,11 +1,11 @@
 <a id="top"></a>
 * [Defining modules](#definingModules)
 * [The default GWTP EntryPoint](#defaultEntryPoint)
-* [Bootstrapping with the `ApplicationController`](#bootstrapping)
-* [Using a `Bootstrapper`](#usingBootstrapper)
-* [Using a `PreBootstrapper`](#usingPreBootstrapper)
-* [`ProviderBundle`'s](#providerBundles)
-* [Using `@TabInfo`](#usingTabInfo)
+* [Bootstrapping with the ApplicationController](#bootstrapping)
+* [Using a Bootstrapper](#usingBootstrapper)
+* [Using a PreBootstrapper](#usingPreBootstrapper)
+* [ProviderBundle's](#providerBundles)
+* [Using @TabInfo](#usingTabInfo)
 * [Important notes](#importantNotes)
 
 GWTP reduces the amount of code needed in order to get started with the MVP module.
@@ -29,7 +29,7 @@ Multiple modules can also be added:
 
 [Back to top](#top)
 
-## <a id="defaultEntryPoint"></a>The default GWTP `EntryPoint`
+## <a id="defaultEntryPoint"></a>The default GWTP EntryPoint
 To make the automatic bootstrapping process even easier GWTP can make use of a default GWT `EntryPoint`.
 In order to use it, you need to inherit from
 ```xml
@@ -43,7 +43,7 @@ in your module's `*.gwt.xml` file. Now you don't need to declare an own `EntryPo
 
 [Back to top](#top)
 
-## <a id="bootstrapping"></a>Bootstrapping with the `ApplicationController`
+## <a id="bootstrapping"></a>Bootstrapping with the ApplicationController
 A GWTP application is usually bootstrapped by creating the Ginjector with a call to `GWT.create()`. After that the `DelayedBindRegistry` is initialized and finally a call to `PlaceManager.revealCurrentPlace()` is made:
  
 ```java
@@ -67,7 +67,7 @@ This is not needed when using the default GWTP `EntryPoint`. If your `EntryPoint
 
 [Back to top](#top)
 
-## <a id="usingBootstrapper"></a>Using a `Bootstrapper`
+## <a id="usingBootstrapper"></a>Using a Bootstrapper
 `Bootstrapper`'s are really useful if you want to do anything before the `PlaceManager` calls revealCurrentPlace(). By default, when you don't have any custom `Bootstrapper` defined, GWTP will simply use it's `DefaultBootstrapper` which does exactly that. If you don't want that to happen, you can provide a custom `Bootstrapper` by creating a class that implements the `Bootstrapper` interface and annotate it with `@Bootstrap`, GWTP will then substitute it's `DefaultBootstrapper` for your custom version. `Bootstrapper`'s can make use of [Gin's](http://code.google.com/p/google-gin/) dependency injection. Here's a simple example:
 ```java
 @Boostrap
@@ -93,7 +93,7 @@ public class BoostrapperImpl implements Bootstrapper {
 
 [Back to top](#top)
 
-## <a id="usingPreBootstrapper"></a>Using a `PreBootstrapper`
+## <a id="usingPreBootstrapper"></a>Using a PreBootstrapper
 A `PreBootstrapper` allows you to hook into the GWTP bootstrapping process right before it starts. This is particularly useful if you need something done before GWTP starts up. In general the use of a `Bootstrapper` is adviced but there are cases where that is not enough, for example when setting up an `UncaughtExceptionHandler` for [gwt-log](http://code.google.com/p/gwt-log/wiki/GettingStarted#Setup_an_UncaughtExceptionHandler).
 **Important:** No dependency injection is provided for `PreBootstrapper`'s.
 Here is a simple example:
@@ -114,7 +114,7 @@ public class PreBoostrapperImpl implements PreBootstrapper {
 
 [Back to top](#top)
 
-## <a id="providerBundles"></a>`ProviderBundle`'s
+## <a id="providerBundles"></a>ProviderBundle's
 `ProviderBundle`'s are an advanced way to optimize [code splitting](http://code.google.com/webtoolkit/doc/latest/DevGuideCodeSplitting.html) in your application by bundling multiple presenters together. This can reduce round-trips with the server when using asynchronous presenters and may improve application performance.
 
 If your application for example has a special interface for admins which normal user do not have access to than you can put all admin related presenters in one bundle. In turn the javascript download size for normal users is reduced and allows for a faster startup of the application, only users accessing the admin interface will download the AdminPresenterBundle.
@@ -163,7 +163,7 @@ public interface MyProxy extends ProxyPlace<Presenter1>; {
 
 [Back to top](#top)
 
-## <a id="usingTabInfo"></a>Using `@TabInfo`
+## <a id="usingTabInfo"></a>Using @TabInfo
 Methods marked with `@TabInfo` now accept multiple parameters. Parameter types may include your Ginjector or any type that is provided by the Ginjector.
 
 ```java
