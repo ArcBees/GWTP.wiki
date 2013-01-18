@@ -11,6 +11,9 @@
 GWTP reduces the amount of code needed in order to get started with the MVP module.
 The Ginjector and `ProviderBundle`'s are no longer required to be created and updated by hand, all you need to do is point GWTP to your [Gin](http://code.google.com/p/google-gin/) modules.
 
+### Example
+For a simple example you should have a look at our [sample-basic](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-basic) or [sample-tab](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab).
+
 ## <a id="definingModules"></a>Defining modules
 
 All the modules that your application requires have to be declared in your `Module.gwt.xml` file.
@@ -174,9 +177,6 @@ static TabData getTabLabel(MyConstants constants,
 }
 ```
 
-## Example
-For a simple example you should have a look at our [sample-basic](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-basic) or [sample-tab](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab).
-
 [Back to top](#top)
 
 ## <a id="importantNotes"></a>Important notes
@@ -188,3 +188,5 @@ For a simple example you should have a look at our [sample-basic](https://github
 * if the default `EntryPoint` is used or `GWT.create(ApplicationController.class)` is called, any value set for `gin.ginjector` is disregarded and it is assumed that the Ginjector should be generated
 * manual `ProviderBundle`'s may not be used in conjunction with the new bootstrapping process, generated `ProviderBundle`'s are mandatory
 * generated `ProviderBundle`'s imply the use of the new bootstrapping process, they may not be used without a call to `GWT.create(ApplicationController.class)` or the default `EntryPoint`
+
+[Back to top](#top)
