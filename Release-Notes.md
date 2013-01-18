@@ -1,5 +1,9 @@
 #Release Notes
 
+#Version 0.8-beta-1
+ * Renamed the version
+ * Enhancements to the Ginjector generation. Fixed some bugs related to this.
+
 #Version 0.8.4
  * Annotated Bootstrapper
  * GWTP entry point added
