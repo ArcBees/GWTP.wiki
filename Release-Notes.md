@@ -1,13 +1,11 @@
 #Release Notes
 
 #Version 0.8-beta-1
- * Renamed the version
- * Enhancements to the Ginjector generation. Fixed some bugs related to this.
-
-#Version 0.8.4
+ * Started beta line as we're near an official release
+ * Enhancements to the Ginjector generation
  * Annotated Bootstrapper
- * GWTP entry point added
  * Annotated PreBootstrapper added
+ * GWTP entry point added
  * Annotated Ginjector enhancements
  * Moved documentation from Google code repository
  * Remove Uber Jar. Dependency links have been made to Maven Central in ReadMe
