@@ -2,10 +2,6 @@
 
 A complete model-view-presenter framework to simplify your next GWT project.
 
-##New Home for GWTP
-While we move, you can find the documentation here:
-http://gwt-platform.googlecode.com
-
 ##News
 * 01/17/2013 - GWTP 0.8-beta-1 was released
 * 01/08/2013 - GWTP 0.8-alpha-3 was released
@@ -73,3 +69,6 @@ See the GettingStarted page for details. You can also get plenty of support from
 in the Forum, cheer for us on ohloh, or follow us on Twitter @PhilBeaudoin and @ArcBees!
 
 GWTP is a fork of gwt-dispatch and gwt-presenter, many thanks to the original authors of these packages. If you're used to gwt-presenter, you might like to see how it compares to GWTP. GWTP is actively used in various projects, including the open source PuzzleBazar and large-scale commercial products. If you like this project and would like to contribute, send an email to philippe.beaudoin@gmail.com or christian.goudreau@arcbees.com. You can also take a look at good starting issues for new contributors. In all cases, join the discussion.
+
+##Moved From
+We have moved GWTP from [here](http://gwt-platform.googlecode.com).
