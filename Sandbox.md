@@ -1,4 +1,4 @@
-#Getting Started
+##Getting Started
 This covers simple project creation from Archetype and setting up a basic MVP. 
 
 ##Project Creation
