@@ -18,7 +18,7 @@ mvn archetype:generate -DarchetypeGroupId=com.arcbees.archetypes \
 ```
 
 ##IDE Project Import
-Choose an IDE to import the project into for easy modification and debugging.
+Choose an IDE to import the Maven project for easy modification and debugging.
 
 * Import the created project into an IDE.
   * [IntelliJ IDEA Import Instructions](http://c.gwt-examples.com/home/maven/ide-import/intellij-idea)
