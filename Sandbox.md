@@ -70,7 +70,7 @@ public class HomePageView extends ViewImpl implements HomePagePresenter.MyView {
 ###Creating the Presenter
 Create the presenter in which its purpose is to display the view. 
 
-Create a basic presenter like [this](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home/HomePagePresenter.java):
+* Create a basic presenter like [this](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home/HomePagePresenter.java):
 ```
 // HomePagePresenter.java
 package com.arcbees.myproject.client.application.home;
