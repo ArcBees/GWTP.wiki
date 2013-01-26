@@ -1,6 +1,7 @@
 #Getting Started
 
 ##Project Creation
+Project creation can be started by using a Maven Archetype to generate a project from a template. 
 
 * Select a Archetype to start your project from [here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes).
 * Rename `com.projectname` to the domain of choice. 
@@ -16,6 +17,7 @@ mvn archetype:generate -DarchetypeGroupId=com.arcbees.archetypes \
 ```
 
 ##IDE Project Import
+Choose an IDE to import the project into for easy modification and debugging.
 
 * Import the created project into an IDE.
   * [IntelliJ IDEA Import Instructions](http://c.gwt-examples.com/home/maven/ide-import/intellij-idea)
