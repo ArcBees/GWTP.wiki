@@ -23,5 +23,6 @@ Choose an IDE to import the project into for easy modification and debugging.
 * Import the created project into an IDE.
   * [IntelliJ IDEA Import Instructions](http://c.gwt-examples.com/home/maven/ide-import/intellij-idea)
   * [Eclipse Import Instructions](http://c.gwt-examples.com/home/maven/ide-import/eclipse)
+* Once the project is setup, be sure to setup the Debugger and test it runs in hosted mode. 
 
 ##Setup the Debugger
