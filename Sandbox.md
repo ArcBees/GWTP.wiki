@@ -25,4 +25,3 @@ Choose an IDE to import the Maven project for easy modification and debugging.
   * [Eclipse Import Instructions](http://c.gwt-examples.com/home/maven/ide-import/eclipse)
 * Once the project is imported, be sure to setup the Debugger and test it runs in hosted mode.
 
-##Setup the Debugger
