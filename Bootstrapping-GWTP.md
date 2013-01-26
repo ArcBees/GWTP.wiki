@@ -74,8 +74,8 @@ This is not needed when using the default GWTP `EntryPoint`. If your `EntryPoint
 ## <a id="usingBootstrapper"></a>Using a Bootstrapper
 `Bootstrapper`'s are really useful if you want to do anything before the `PlaceManager` calls revealCurrentPlace(). By default, when you don't have any custom `Bootstrapper` defined, GWTP will simply use it's `DefaultBootstrapper` which does exactly that. If you don't want that to happen, you can provide a custom `Bootstrapper` by creating a class that implements the `Bootstrapper` interface and annotate it with `@Bootstrap`, GWTP will then substitute it's `DefaultBootstrapper` for your custom version. `Bootstrapper`'s can make use of [Gin's](http://code.google.com/p/google-gin/) dependency injection. Here's a simple example:
 ```java
-@Boostrap
-public class BoostrapperImpl implements Bootstrapper {
+@Bootstrap
+public class BootstrapperImpl implements Bootstrapper {
     private final PlaceManager placeManager;
 
     @Inject
