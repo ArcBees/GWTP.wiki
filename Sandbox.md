@@ -27,7 +27,7 @@ Choose an IDE to import the Maven project for easy modification and debugging.
 * Once the project is imported, be sure to setup the debugger and test it runs in hosted mode. 
 
 ##Creating an MVP
-A typical view consists around 2 classes, 1 UiBinder and maybe one gin module. 
+A typical view could consist of two classes, one UiBinder and maybe one gin module. 
 * A package might look something like [this](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home):
 ```
 // com.arcbees.myproject.client.application.home
