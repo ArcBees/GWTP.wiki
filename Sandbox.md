@@ -48,7 +48,7 @@ A view is considered to be a place or page in which a user can go in the applica
     <g:HTMLPanel>Hello World!</g:HTMLPanel>
 </ui:UiBinder>
 ```
-* Next setup the View which contains the widget and uses the UiBinder. [HomePageView.java](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home/HomePageView.java)
+* Next setup the view which contains the widget and uses the UiBinder like [this](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home/HomePageView.java):
 ```
 // HomePageView.java
 package com.arcbees.myproject.client.application.home;
