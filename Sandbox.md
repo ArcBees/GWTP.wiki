@@ -24,7 +24,7 @@ Choose an IDE to import the Maven project for easy modification and debugging.
 * Import the created project into an IDE.
   * [IntelliJ IDEA Import Instructions](http://c.gwt-examples.com/home/maven/ide-import/intellij-idea)
   * [Eclipse Import Instructions](http://c.gwt-examples.com/home/maven/ide-import/eclipse)
-* Once the project is imported, be sure to setup the debugger and test it runs in hosted mode.
+* Once the project is imported, be sure to setup the debugger and test it runs in hosted mode. 
 
 ##Creating an MVP
 A typical view consists around 2 classes, 1 UiBinder and maybe one gin module. 
