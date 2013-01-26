@@ -1,4 +1,5 @@
-#Basic Getting Started
+
+#Getting Started
 
 ##Project Creation
 Project creation can be started by using a Maven Archetype to generate a project from a template. 
