@@ -25,10 +25,21 @@ Choose an IDE to import the Maven project for easy modification and debugging.
   * [Eclipse Import Instructions](http://c.gwt-examples.com/home/maven/ide-import/eclipse)
 * Once the project is imported, be sure to setup the debugger and test it runs in hosted mode.
 
-#Creating a View
+##Creating an MVP
+A typical View consists from 2 classes 1 UiBinder and maybe one gin module. 
+* A package might look something like [this](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home):
+```
+// com.arcbees.myproject.client.application.home
+HomeModule.java
+HomePagePresenter.java
+HomePageView.java
+HomePageView.ui.xml
+```
+
+###Creating a View
 A view is considered to be a place or page in which a user can go in the application. Creating a view takes 3 parts or Presenter-Proxy-View triplet. In this example I'll reference the classes from the created Archetype. [Source Reference](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home)
 
-* Start by creating the UiBinder [HomePageView.ui.xml](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home) resource for the widget. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home/HomePageView.ui.xml)
+* Start by creating the UiBinder [HomePageView.ui.xml](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home) resource for the widget.
 ```
 <!-- HomePageView.ui.xml -->
 <ui:UiBinder xmlns:ui='urn:ui:com.google.gwt.uibinder'
@@ -36,7 +47,7 @@ A view is considered to be a place or page in which a user can go in the applica
     <g:HTMLPanel>Hello World!</g:HTMLPanel>
 </ui:UiBinder>
 ```
-* Next setup the View which contains the widget and uses the UiBinder. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home/HomePageView.java)
+* Next setup the View which contains the widget and uses the UiBinder. [HomePageView.java](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/myproject/client/application/home/HomePageView.java)
 ```
 // HomePageView.java
 package com.arcbees.myproject.client.application.home;
