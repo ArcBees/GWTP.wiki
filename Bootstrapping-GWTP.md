@@ -1,5 +1,4 @@
 <a id="top"></a>
-[[_TOC_]]
 
 * [Defining modules](#definingModules)
 * [The default GWTP EntryPoint](#defaultEntryPoint)
