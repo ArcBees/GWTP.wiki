@@ -46,7 +46,7 @@ GWTP allows for a simpler application entry point configuration. This cuts out m
 #Bootrapping Configuration Options
 
 ##Client Gin Modules
-This will initialize the gin modules. Two methods exist for initializing the client gin modules.
+Two methods exist for initializing the client gin modules.
 
 * Defining one module add this to the `Project.gwt.xml` module.
 ```xml
