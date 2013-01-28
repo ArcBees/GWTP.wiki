@@ -200,7 +200,7 @@ static TabData getTabLabel(MyConstants constants, IsAdminGateKeeper gateKeeper) 
 
 #FAQ
 
-##Previous Versions
+##Important Notes
 * Projects that update to GWTP 1.0 need to remove the following line from `Module.gwt.xml` files
 ```xml
 <define-configuration-property name="gin.ginjector"
