@@ -30,6 +30,7 @@ public abstract class AbstractAction<R extends Result> implements Action<R> {
 
     return className;
   }
+
   @Override
   public boolean isSecured() {
     return true;
