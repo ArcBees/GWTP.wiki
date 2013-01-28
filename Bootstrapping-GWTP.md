@@ -16,7 +16,26 @@ The provided options below have been available since `0.8-beta-1` release.
 * [GWTP Basic Archetype](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-basic)
 * [GWTP Basic Sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-basic)
 
-### Source Example
+#Bootrapping Configuration Options
+
+##Client Gin Modules
+Two methods exist for initializing the client gin modules.
+
+* Defining one module add this to the `Project.gwt.xml` module.
+```xml
+<set-configuration-property name="gin.ginjector.modules"
+     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+```
+
+* Defining more than one module add this the `Project.gwt.xml` module.
+```xml
+<set-configuration-property name="gin.ginjector.modules"
+     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+<extend-configuration-property name="gin.ginjector.modules" 
+     value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
+```
+
+###Project.gwt.xml Example
 GWTP allows for a simpler application entry point configuration. This cuts out more application initialization boilerplate. And it helps standardize the startup. Find this entry point use [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/Project.gwt.xml). 
 
 ```
@@ -41,25 +60,6 @@ GWTP allows for a simpler application entry point configuration. This cuts out m
 
     <set-configuration-property name="gin.ginjector.modules" value="com.arcbees.project.client.gin.ClientModule"/>
 </module>
-```
-
-#Bootrapping Configuration Options
-
-##Client Gin Modules
-Two methods exist for initializing the client gin modules.
-
-* Defining one module add this to the `Project.gwt.xml` module.
-```xml
-<set-configuration-property name="gin.ginjector.modules"
-     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
-```
-
-* Defining more than one module add this the `Project.gwt.xml` module.
-```xml
-<set-configuration-property name="gin.ginjector.modules"
-     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
-<extend-configuration-property name="gin.ginjector.modules" 
-     value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
 
 ##EntryPoint
