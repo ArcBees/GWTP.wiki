@@ -11,6 +11,9 @@ Getting Started<br/>
 [[View Creation]]<br/>
 [[Getting started]]<br/>
 
+Features<br/>
+[[Clear Slot]]<br/>
+
 Advanced Features<br/>
 [[Bootstrapping GWTP]]<br/>
 [[Action Validators]]<br/>
