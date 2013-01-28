@@ -5,7 +5,7 @@ The `Ginjector` and `ProviderBundle`'s are no longer required to be created and 
 ##Key Benefits
 * No entry point has to be created which cuts down on the entry boilerplate code.
 * Simply define the first gin module in `Project.gwt.xml` module.
-* For custom application initialization logic can be described and initialized with annotating a class with @PreBootstrap and @Bootstrap. 
+* Custom application initialization logic can be described and initialized with annotating a class with @PreBootstrap and/or @Bootstrap. 
 * Initialization standardization helps keep focus on the business logic.  
 * Using code splitting to optimize large applications load time. 
 
@@ -68,7 +68,7 @@ GWTP makes bootstrapping initialization even easier by taking care of the `Entry
 </module>
 ```
 
-* For `Project.gwt.xml` manual `EntryPoint` configuration inherit `com.gwtplatform.mvp.Mvp`, add an entry-point element and add the `EntryPoint` class. 
+* For `Project.gwt.xml` manual `EntryPoint` configuration inherit `com.gwtplatform.mvp.Mvp` add an entry-point element and add the `EntryPoint` class. 
 ```xml
 <inherits name='com.gwtplatform.mvp.Mvp'/>
 <entry-point class='tld.domain.project.client.MyApplicationEntryPoint'/>
@@ -95,7 +95,7 @@ public void onModuleLoad() {
 ```
 
 ##@Bootstrap
-`Bootstrapper`'s are really useful if you want to do anything before the `PlaceManager` calls revealCurrentPlace(). By default, when you don't have any custom `Bootstrapper` defined, GWTP will simply use it's `DefaultBootstrapper` which does exactly that. If you don't want this to happen, you can provide a custom `Bootstrapper` by creating a class that implements the `Bootstrapper` interface. By annotating it with `@Bootstrap`, GWTP will then substitute it's `DefaultBootstrapper` for your custom version. `Bootstrapper`'s can make use of [Gin's](http://code.google.com/p/google-gin/) dependency injection. Here's a simple example:
+`Bootstrapper`'s are really useful if you want to do anything before the `PlaceManager` calls revealCurrentPlace(). By default, when you don't have any custom `Bootstrapper` defined, GWTP will simply use it's `DefaultBootstrapper` which does exactly that. If you don't want this to happen, you can provide a custom `Bootstrapper` by creating a class that implements the `Bootstrapper` interface. By annotating it with `@Bootstrap`, GWTP will then substitute it's `DefaultBootstrapper` for your custom version. `Bootstrapper`'s can make use of [Gin's](http://code.google.com/p/google-gin/) dependency injection.
 
 * Example use of the @Bootstrap annotation. This will override the `DefaultBootstrapper`.
 ```java
@@ -142,7 +142,7 @@ public class PreBoostrapperImpl implements PreBootstrapper {
 ##@ProxyCodeSplitBundle
 `ProviderBundle`'s are an advanced way to optimize [code splitting](http://code.google.com/webtoolkit/doc/latest/DevGuideCodeSplitting.html) in your application by bundling multiple presenters together. This can reduce round-trips with the server when using asynchronous presenters and may improve application performance.
 
-For instance if the application has an admin section a normal user won't have access to there will be no reason to load it until it is needed. By using code splitting will allow initial javascript payload reduction and increase application load time making for a more enjoyable application. All you need to do is supply a string parameter to the `@ProxyCodeSplitBundle` annotation that identifies the bundle.
+For instance if the application has an admin section a normal user won't have access to their will be no reason to load it until it is needed. By using code splitting will allow initial javascript payload reduction and increase application load time making for a more enjoyable application. All you need to do is supply a string parameter to the `@ProxyCodeSplitBundle` annotation that identifies the bundle.
 
 * Example use of the @ProxyCodeSplitBundle annotation. Setup the bundle. 
 ```java
@@ -162,8 +162,8 @@ public interface MyProxy extends ProxyPlace<Presenter1>; {
 }
 ```
 
-###Previous Version Code Splitting
-With large bundles keeping all the id's and bundle sizes in order can be quite hard. That is why GWTP now generates bundles for you. Now the above annotations are available to help with this.
+###Previous GWTP Versions Code Splitting
+With large bundles keeping all the id's and bundle sizes in order can be quite hard. That is why GWTP now generates bundles for you with the new features above. Now the above annotations are available to help with this.
 
 * `ProviderBundle`'s is used and created like this:
 ```java
@@ -203,8 +203,7 @@ static TabData getTabLabel(MyConstants constants, IsAdminGateKeeper gateKeeper) 
 ##Important Notes
 * Projects that update to GWTP 1.0 need to remove the following line from `Module.gwt.xml` files
 ```xml
-<define-configuration-property name="gin.ginjector"
-    is-multi-valued="false"/>
+<define-configuration-property name="gin.ginjector" is-multi-valued="false"/>
 ```
 * if the default `EntryPoint` is used or `GWT.create(ApplicationController.class)` is called, any value set for `gin.ginjector` is disregarded and it is assumed that the Ginjector should be generated
 * manual `ProviderBundle`'s may not be used in conjunction with the new bootstrapping process, generated `ProviderBundle`'s are mandatory
