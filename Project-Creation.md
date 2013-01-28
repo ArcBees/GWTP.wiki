@@ -14,7 +14,7 @@ Project creation can be started by using a Maven Archetype to generate a project
 ```
 mvn archetype:generate -DarchetypeGroupId=com.arcbees.archetypes \
 -DarchetypeRepository=https://oss.sonatype.org/content/repositories/snapshots/ \
--DarchetypeArtifactId=gwtp-appengine-basic-archetype \
+-DarchetypeArtifactId=gwtp-basic-archetype \
 -DarchetypeVersion=1.0-SNAPSHOT \
 -DgroupId=com.projectname \
 -DartifactId=new-project-name
