@@ -7,7 +7,7 @@ The `Ginjector` and `ProviderBundle`'s are no longer required to be created and 
 * Simply define the first gin module in `Project.gwt.xml` module.
 * For custom application initialization logic can be described and initialized with annotating a class with @PreBootstrap and @Bootstrap. 
 * Initialization standardization helps keep focus on business logic.  
-* Code Splitting optimizes large applications load time. 
+* Code splitting optimizes large applications load time. 
 
 ### Application Examples
 * [GWTP Basic Archetype](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-basic)
