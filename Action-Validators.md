@@ -4,7 +4,7 @@
 GWTP makes it possible to link each of your `ActionHandler`s with a server-side `ActionValidator` that determines whether or not the current client can execute the action. Validation logic is up to you and is not limited to inspecting the users, for example you could use it to deny access to some actions at certain times of the day. In this document, however, we focus to the most frequent use case of session-based validation.
 
 ##Changes from gwt-dispatch
-This section details how GWTP deviates from (gwt-dispatch)[http://code.google.com/p/gwt-dispatch/]. If you never used gwt-dispatch before, feel free to skip this.
+This section details how GWTP deviates from [gwt-dispatch](http://code.google.com/p/gwt-dispatch/). If you never used gwt-dispatch before, feel free to skip this.
 
 In gwt-dispatch, you either chose a secure dispatcher or a non-secure one. It was difficult to control security on a case by case basis. In GWTP you can precisely control security settings of each of your actions independently. One of your action is open to the world and does not need protection against XSRF attacks? You can do this. One of your action should only be used by the administrator? You can package that right into the `ActionValidator`.
 
