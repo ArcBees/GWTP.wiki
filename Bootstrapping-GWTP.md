@@ -2,6 +2,9 @@
 GWTP reduces the amount of code needed in order to get started with the MVP module.
 The `Ginjector` and `ProviderBundle`'s are no longer required to be created and updated by hand, all you need to do is point GWTP to your [Gin](http://code.google.com/p/google-gin/) modules.
 
+##Availability
+The options available are to some extent available in previous versions of GWTP. The provided options have been available since `0.8-beta-1` release. 
+
 ##Key Benefits
 * No entry point has to be created which cuts down on the entry boilerplate code.
 * Simply define the first gin module in `Project.gwt.xml` module.
@@ -161,7 +164,7 @@ public interface MyProxy extends ProxyPlace<Presenter1>; {
 }
 ```
 
-###Previously Code Splitting was done like this.
+###Previous Version Code Splitting
 With large bundles keeping all the id's and bundle sizes in order can be quite hard. That is why GWTP now generates bundles for you. Now the above annotations are available to help with this.
 
 * `ProviderBundle`'s is used and created like this:
