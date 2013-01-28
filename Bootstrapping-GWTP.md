@@ -12,7 +12,7 @@ The `Ginjector` and `ProviderBundle`'s are no longer required to be created and 
 ##Feature Availability
 The provided options below have been available since `0.8-beta-1` release.
 
-### Application Examples
+## Application Examples
 * [GWTP Basic Archetype](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-basic)
 * [GWTP Basic Sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-basic)
 
