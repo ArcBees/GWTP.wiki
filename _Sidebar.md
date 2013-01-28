@@ -7,8 +7,8 @@ Download<br/>
 [[Description of individual jars]]<br/>
 
 Getting Started<br/>
-[[Bootstrapping GWTP]]<br/>
 [[Project Creation]]<br/>
+[[Bootstrapping GWTP]]<br/>
 [[View Creation]]<br/>
 [[Getting started]]<br/>
 
