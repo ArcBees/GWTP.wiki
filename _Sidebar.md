@@ -7,6 +7,7 @@ Download<br/>
 [[Description of individual jars]]<br/>
 
 Getting Started<br/>
+[[Bootstrapping GWTP]]<br/>
 [[Project Creation]]<br/>
 [[View Creation]]<br/>
 [[Getting started]]<br/>
@@ -15,7 +16,6 @@ Features<br/>
 [[Clear Slot]]<br/>
 
 Advanced Features<br/>
-[[Bootstrapping GWTP]]<br/>
 [[Action Validators]]<br/>
 [[Boilerplate Generation]]<br/>
 [[Crawler Support]]<br/>
