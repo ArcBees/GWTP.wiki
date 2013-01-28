@@ -1,3 +1,6 @@
+##Latest Version
+[Find the lastest version listed here](https://github.com/ArcBees/GWTP) 
+
 ## Introduction
 Simply add one or more of the following sections to your POM dependencies:
 
