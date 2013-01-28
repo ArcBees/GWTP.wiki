@@ -77,7 +77,7 @@ Here's the big change. `ActionValidators` are classes bound to an `ActionHandler
 That change introduced a new overload of `bindHandler` : `bindHandler(action.class, actionHandler.class, actionValidator.class)`. 
 
 An action that can be executed by all users, logged-in or not, will be bound to an `ActionValidator` of looking like this : 
-```
+```java
 public class PublicActionValidator implements ActionValidator  {
   @Override
   public boolean isValid(Action<? extends Result> action) {
@@ -89,7 +89,7 @@ public class PublicActionValidator implements ActionValidator  {
 The `isValid` method should return `true` when the user can execute the action, and `false` otherwise. The `Action` itself is also passed as a parameter so you can inspect it if needed.
 
 You never have to write such a trivial `PublicActionValidator`, however, since this is exactly what you will get by using the 2-parameter version of `bindHandler`: `bindHandler(action.class, actionHandler.class)`. Let's therefore look at a more interesting example that uses the `UserServiceFactory` of !AppEngine to determine whether the user is an admin:
-```
+```java
 public class AdminActionValidator implements ActionValidator  {
   @Override
   public boolean isValid(Action<? extends Result> action) {
@@ -105,12 +105,12 @@ Short and simple. Now only admin of your appdomain can use actions that are boun
 ##What happens when `isValid` returns false ?
 
 Dispatch will return a new service exception : 
-```
+```java
 throw new ServiceException( actionValidator.getClass().getName() + actionValidatorMessage + action.getClass().getName() );
 ```
 
 and the message : 
-```
+```java
 private final static String actionValidatorMessage = " couldn't allow access to action : ";
 ```
 
