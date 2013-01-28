@@ -34,10 +34,10 @@ Two methods exist for initializing the client gin modules.
 <extend-configuration-property name="gin.ginjector.modules" 
      value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
-
-###Project.gwt.xml Example
+###Module Example
 GWTP allows for a simpler application entry point configuration. This cuts out more application initialization boilerplate. And it helps standardize the startup. Find this entry point use [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/Project.gwt.xml). 
 
+* Project.gwt.xml example.
 ```
 <?xml version='1.0' encoding='UTF-8'?>
 <module rename-to='project'>
