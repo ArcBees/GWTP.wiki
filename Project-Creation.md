@@ -1,6 +1,9 @@
 #Project Creation
 Project creation can be started by using a Maven Archetype to generate a project from a template. 
 
+##Reference
+[Find GWTP Archetypes Here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes)
+
 ##Using Maven Archetype
 
 * Start by editing two of the Archetype creation attributes below. 
