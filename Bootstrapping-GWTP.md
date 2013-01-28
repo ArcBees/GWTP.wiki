@@ -2,15 +2,15 @@
 GWTP reduces the amount of code needed in order to get started with the MVP module.
 The `Ginjector` and `ProviderBundle`'s are no longer required to be created and updated by hand, all you need to do is point GWTP to your [Gin](http://code.google.com/p/google-gin/) modules.
 
-##Availability
-The options available are to some extent available in previous versions of GWTP. The provided options have been available since `0.8-beta-1` release. 
-
 ##Key Benefits
 * No entry point has to be created which cuts down on the entry boilerplate code.
 * Simply define the first gin module in `Project.gwt.xml` module.
 * For custom application initialization logic can be described and initialized with annotating a class with @PreBootstrap and @Bootstrap. 
 * Initialization standardization helps keep focus on business logic.  
 * Code splitting optimizes large applications load time. 
+
+##Feature Availability
+The options available are to some extent available in previous versions of GWTP. The provided options have been available since `0.8-beta-1` release. 
 
 ### Application Examples
 * [GWTP Basic Archetype](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-basic)
