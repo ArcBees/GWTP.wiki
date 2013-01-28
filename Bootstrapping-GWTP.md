@@ -80,6 +80,7 @@ public class MyApplicationEntryPoint implements EntryPoint {
     }
 }
 ```
+
 ###Previous EntryPoint Initialization
 Previously the bootstrapped process was creating by the Ginjector with a call to `GWT.create()`. After that the `DelayedBindRegistry` is initialized and finally a call to `PlaceManager.revealCurrentPlace()` is made.
 
