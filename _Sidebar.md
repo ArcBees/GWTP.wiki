@@ -7,13 +7,13 @@ Download<br/>
 [[Description of individual jars]]<br/>
 
 Getting Started<br/>
-[[Project Creation]]<font color="red"><strong><i>new</i></strong></font><br/>
-[[Bootstrapping GWTP]]<font color="red"><strong><i>new</i></strong></font><br/>
-[[View Creation]]<font color="red"><strong><i>new</i></strong></font><br/>
+[[Project Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[Bootstrapping GWTP]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[View Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Getting started]]<br/>
 
 Features<br/>
-[[Clear Slot]]<font color="red"><strong><i>new</i></strong></font><br/>
+[[Clear Slot]] <font color="red"><strong><i>new</i></strong></font><br/>
 
 Advanced Features<br/>
 [[Action Validators]]<br/>
