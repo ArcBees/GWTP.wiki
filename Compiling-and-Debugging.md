@@ -4,7 +4,7 @@
 
 This page is meant for GWTP contributors and details all the steps needed to build and debug GWTP comfortably within Eclipse. If you're only interested in running the samples, check out RunningGwtpSamples.
 
-Thanks out to [http://jgonian.wordpress.com/ Yannis Gonianakis] for his amazing work on Mavenizing GWTP.
+Thanks out to [Yannis Gonianakis](http://jgonian.wordpress.com/) for his amazing work on Mavenizing GWTP.
 
 #Downloading the GWTP sources from mercurial
 
