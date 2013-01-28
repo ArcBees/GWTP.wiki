@@ -7,7 +7,7 @@ Download<br/>
 [[Description of individual jars]]<br/>
 
 Getting Started<br/>
-[[ProjectCreation]]<br/>
+[[Project Creation]]<br/>
 [[Bootstrapping GWTP]]<br/>
 [[Getting started]]<br/>
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
