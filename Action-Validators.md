@@ -20,7 +20,7 @@ If you want a custom url for your action, simply implement the `Action` interfac
 
 Here's a little trick that will let you automatically build urls of the form `"dispatch/MY_ACTION_CLASS"`, at the cost of some java reflexion:
 
-```
+```java
 public abstract class AbstractAction<R extends Result> implements Action<R> {
   @Override
   public String getServiceName() {
@@ -39,7 +39,7 @@ public abstract class AbstractAction<R extends Result> implements Action<R> {
 
 Here's an example of an action built on this scheme, this action will use the `"dispatch/GetProducts"` url:
 
-```
+```java
 public class GetProducts extends AbstractAction<GetProductsResult> {
     private String categoryId;
 
