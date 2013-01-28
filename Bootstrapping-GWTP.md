@@ -1,22 +1,18 @@
-<a id="top"></a>
-
-* [Defining modules](#definingModules)
-* [The default GWTP EntryPoint](#defaultEntryPoint)
-* [Bootstrapping with the ApplicationController](#bootstrapping)
-* [Using a Bootstrapper](#usingBootstrapper)
-* [Using a PreBootstrapper](#usingPreBootstrapper)
-* [ProviderBundle's](#providerBundles)
-* [Using @TabInfo](#usingTabInfo)
-* [Important notes](#importantNotes)
-
+#Bootrapping or Application Initialization
 GWTP reduces the amount of code needed in order to get started with the MVP module.
 The `Ginjector` and `ProviderBundle`'s are no longer required to be created and updated by hand, all you need to do is point GWTP to your [Gin](http://code.google.com/p/google-gin/) modules.
 
-### Example
-For simple examples you should have a look at our [sample-basic](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-basic) and [sample-tab](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab).
+##Key Benefits
+* No entry point has to be created which cuts down on the entry boilerplate code.
+* Simply define the first gin module in `Project.gwt.xml` module.
+* For custom application pre-initialization logic use the annotated @PreBootstrapper. 
+
+### Application Examples
+* [GWTP Basic Archetype](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-basic)
+* [GWTP Basic Sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-basic)
 
 ### Source Example
-GWTP allows for a simpler application entry point configuration. This cuts out more application initialization boilerplate. Find this entry point use [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/Project.gwt.xml). 
+GWTP allows for a simpler application entry point configuration. This cuts out more application initialization boilerplate. And it helps standardize the startup. Find this entry point use [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/Project.gwt.xml). 
 
 ```
 <?xml version='1.0' encoding='UTF-8'?>
@@ -42,41 +38,50 @@ GWTP allows for a simpler application entry point configuration. This cuts out m
 </module>
 ```
 
-## <a id="definingModules"></a>Defining modules
+#Bootrapping Configuration Options
 
-All the modules that your application requires have to be declared in your `Module.gwt.xml` file.
-You do this by adding the following line:
+##Client Gin Modules
+This will initialize the gin modules. Two methods exist for initializing the client gin modules.
+
+* Defining one module add this to the `Project.gwt.xml` module.
 ```xml
 <set-configuration-property name="gin.ginjector.modules"
-    value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 ```
-Multiple modules can also be added:
+
+* Defining more than one module add this the `Project.gwt.xml` module.
 ```xml
 <set-configuration-property name="gin.ginjector.modules"
-    value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 <extend-configuration-property name="gin.ginjector.modules" 
-    value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
+     value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
 
-[Back to top](#top)
+##EntryPoint
+GWTP makes bootstrapping initialization even easier by taking care of the `EntryPoint`. This standardizes the application startup allowing the developer to concentrate more on the business logic.
 
-## <a id="defaultEntryPoint"></a>The default GWTP EntryPoint
-To make the automatic bootstrapping process even easier GWTP can make use of a default GWT `EntryPoint`.
-In order to use it, you need to inherit from
+* Adding GWTP's `EntryPoint` to the `Project.gwt.xml` to start the application.
 ```xml
 <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
 ```
-instead of
+
+* For `Project.gwt.xml` manual `EntryPoint` configuration inherit `com.gwtplatform.mvp.Mvp`, add an entry-point element and add the `EntryPoint` class. 
 ```xml
 <inherits name='com.gwtplatform.mvp.Mvp'/>
+<entry-point class='tld.domain.project.client.MyApplicationEntryPoint'/>
 ```
-in your module's `*.gwt.xml` file. Now you don't need to declare an own `EntryPoint`.
+```java
+public class MyApplicationEntryPoint implements EntryPoint {
+    private static final ApplicationController controller = GWT.create(ApplicationController.class);
+    public void onModuleLoad() {
+        controller.init();
+    }
+}
+```
+###Previous EntryPoint Initialization
+Previously the bootstrapped process was creating by the Ginjector with a call to `GWT.create()`. After that the `DelayedBindRegistry` is initialized and finally a call to `PlaceManager.revealCurrentPlace()` is made.
 
-[Back to top](#top)
-
-## <a id="bootstrapping"></a>Bootstrapping with the ApplicationController
-A GWTP application is usually bootstrapped by creating the Ginjector with a call to `GWT.create()`. After that the `DelayedBindRegistry` is initialized and finally a call to `PlaceManager.revealCurrentPlace()` is made:
- 
+* Previously this is how the application was initialized. This is no longer needed if the above two formats are used.
 ```java
 public void onModuleLoad() {
     ClientGinjector ginjector = GWT.create(ClientGinjector.class);
@@ -85,20 +90,7 @@ public void onModuleLoad() {
 }
 ```
 
-Starting with GWTP this gets even simpler, all you need to do is initialize the `ApplicationController`:
-```java
-private static final ApplicationController controller =
-        GWT.create(ApplicationController.class);
-
-public void onModuleLoad() {
-    controller.init();
-}
-```
-This is not needed when using the default GWTP `EntryPoint`. If your `EntryPoint` only has these few lines left you should consider using GWTP's default `EntryPoint`.
-
-[Back to top](#top)
-
-## <a id="usingBootstrapper"></a>Using a Bootstrapper
+##Using a Bootstrapper
 `Bootstrapper`'s are really useful if you want to do anything before the `PlaceManager` calls revealCurrentPlace(). By default, when you don't have any custom `Bootstrapper` defined, GWTP will simply use it's `DefaultBootstrapper` which does exactly that. If you don't want that to happen, you can provide a custom `Bootstrapper` by creating a class that implements the `Bootstrapper` interface and annotate it with `@Bootstrap`, GWTP will then substitute it's `DefaultBootstrapper` for your custom version. `Bootstrapper`'s can make use of [Gin's](http://code.google.com/p/google-gin/) dependency injection. Here's a simple example:
 ```java
 @Bootstrap
@@ -122,9 +114,7 @@ public class BootstrapperImpl implements Bootstrapper {
 }
 ```
 
-[Back to top](#top)
-
-## <a id="usingPreBootstrapper"></a>Using a PreBootstrapper
+##Using a PreBootstrapper
 A `PreBootstrapper` allows you to hook into the GWTP bootstrapping process right before it starts. This is particularly useful if you need something done before GWTP starts up. In general the use of a `Bootstrapper` is adviced but there are cases where that is not enough, for example when setting up an `UncaughtExceptionHandler` for [gwt-log](http://code.google.com/p/gwt-log/wiki/GettingStarted#Setup_an_UncaughtExceptionHandler).
 **Important:** No dependency injection is provided for `PreBootstrapper`'s.
 Here is a simple example:
@@ -143,9 +133,7 @@ public class PreBoostrapperImpl implements PreBootstrapper {
 }
 ```
 
-[Back to top](#top)
-
-## <a id="providerBundles"></a>ProviderBundle's
+##ProviderBundle's
 `ProviderBundle`'s are an advanced way to optimize [code splitting](http://code.google.com/webtoolkit/doc/latest/DevGuideCodeSplitting.html) in your application by bundling multiple presenters together. This can reduce round-trips with the server when using asynchronous presenters and may improve application performance.
 
 If your application for example has a special interface for admins which normal user do not have access to than you can put all admin related presenters in one bundle. In turn the javascript download size for normal users is reduced and allows for a faster startup of the application, only users accessing the admin interface will download the AdminPresenterBundle.
@@ -192,9 +180,7 @@ public interface MyProxy extends ProxyPlace<Presenter1>; {
 }
 ```
 
-[Back to top](#top)
-
-## <a id="usingTabInfo"></a>Using @TabInfo
+## Using @TabInfo
 Methods marked with `@TabInfo` now accept multiple parameters. Parameter types may include your Ginjector or any type that is provided by the Ginjector.
 
 ```java
@@ -205,9 +191,7 @@ static TabData getTabLabel(MyConstants constants,
 }
 ```
 
-[Back to top](#top)
-
-## <a id="importantNotes"></a>Important notes
+##Important notes
 * Projects that update to GWTP 1.0 need to remove the following line from `Module.gwt.xml` files
 ```xml
 <define-configuration-property name="gin.ginjector"
