@@ -34,6 +34,29 @@ Two methods exist for initializing the client gin modules.
 <extend-configuration-property name="gin.ginjector.modules" 
      value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
+
+##EntryPoint
+GWTP makes bootstrapping initialization even easier by taking care of the `EntryPoint`. This standardizes the application startup allowing the developer to concentrate more on the business logic.
+
+* Adding GWTP's `EntryPoint` to the `Project.gwt.xml` to start the application.
+```xml
+<inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
+```
+
+* For `Project.gwt.xml` manual `EntryPoint` configuration inherit `com.gwtplatform.mvp.Mvp`, add an entry-point element and add the `EntryPoint` class. 
+```xml
+<inherits name='com.gwtplatform.mvp.Mvp'/>
+<entry-point class='tld.domain.project.client.MyApplicationEntryPoint'/>
+```
+```java
+public class MyApplicationEntryPoint implements EntryPoint {
+    private static final ApplicationController controller = GWT.create(ApplicationController.class);
+    public void onModuleLoad() {
+        controller.init();
+    }
+}
+```
+
 ###Module Example
 GWTP allows for a simpler application entry point configuration. This cuts out more application initialization boilerplate. And it helps standardize the startup. Find this entry point use [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/Project.gwt.xml). 
 
@@ -60,28 +83,6 @@ GWTP allows for a simpler application entry point configuration. This cuts out m
 
     <set-configuration-property name="gin.ginjector.modules" value="com.arcbees.project.client.gin.ClientModule"/>
 </module>
-```
-
-##EntryPoint
-GWTP makes bootstrapping initialization even easier by taking care of the `EntryPoint`. This standardizes the application startup allowing the developer to concentrate more on the business logic.
-
-* Adding GWTP's `EntryPoint` to the `Project.gwt.xml` to start the application.
-```xml
-<inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
-```
-
-* For `Project.gwt.xml` manual `EntryPoint` configuration inherit `com.gwtplatform.mvp.Mvp`, add an entry-point element and add the `EntryPoint` class. 
-```xml
-<inherits name='com.gwtplatform.mvp.Mvp'/>
-<entry-point class='tld.domain.project.client.MyApplicationEntryPoint'/>
-```
-```java
-public class MyApplicationEntryPoint implements EntryPoint {
-    private static final ApplicationController controller = GWT.create(ApplicationController.class);
-    public void onModuleLoad() {
-        controller.init();
-    }
-}
 ```
 
 ###Previous EntryPoint Initialization
