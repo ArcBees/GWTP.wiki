@@ -7,7 +7,7 @@ The `Ginjector` and `ProviderBundle`'s are no longer required to be created and 
 * Simply define the first gin module in `Project.gwt.xml` module.
 * For custom application initialization logic can be described and initialized with annotating a class with @PreBootstrap and @Bootstrap. 
 * Initialization standardization helps keep focus on business logic.  
-* Code splitting optimizes large applications load time. 
+* Using code splitting to optimize large applications load time. 
 
 ##Feature Availability
 The provided options below have been available since `0.8-beta-1` release.
