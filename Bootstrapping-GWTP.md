@@ -7,6 +7,7 @@ The `Ginjector` and `ProviderBundle`'s are no longer required to be created and 
 * Simply define the first gin module in `Project.gwt.xml` module.
 * For custom application initialization logic can be described and initialized with annotating a class with @PreBootstrap and @Bootstrap. 
 * Initialization standardization helps keep focus on business logic.  
+* Code Splitting optimizes large applications load time. 
 
 ### Application Examples
 * [GWTP Basic Archetype](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-basic)
@@ -136,42 +137,18 @@ public class PreBoostrapperImpl implements PreBootstrapper {
 }
 ```
 
-##Code Splitting
+##@ProxyCodeSplitBundle
 `ProviderBundle`'s are an advanced way to optimize [code splitting](http://code.google.com/webtoolkit/doc/latest/DevGuideCodeSplitting.html) in your application by bundling multiple presenters together. This can reduce round-trips with the server when using asynchronous presenters and may improve application performance.
 
-If the application for example has a special interface for admins which normal user do not have access to than you can put all admin related presenters in one bundle. In turn the javascript download size for normal users is reduced and allows for a faster startup of the application, only users accessing the admin interface will download the AdminPresenterBundle.
+For instance if the application has an admin section a normal user won't have access to there will be no reason to load it until it is needed. By using code splitting will allow initial javascript payload reduction and increase application load time making for a more enjoyable application. All you need to do is supply a string parameter to the `@ProxyCodeSplitBundle` annotation that identifies the bundle.
 
-* Traditionally `ProviderBundle`'s had to be created by hand like so:
-```java
-public class MyPresenterBundle extends ProviderBundle {
-   public final static int ID_PRESENTER1 = 0;
-   public final static int ID_PRESENTER2 = 1;
-   public final static int BUNDLE_SIZE = 2;
-
-   @Inject
-   MyPresenterBundle(Provider<Presenter1> presenter1Provider,
-                     Provider<Presenter2> presenter2Provider) {
-     super(BUNDLE_SIZE);
-     providers[ID_PRESENTER1] = presenter1Provider;
-     providers[ID_PRESENTER2] = presenter2Provider;
-   }
-}
-```
-After that the bundle can be used when declaring a proxy by using `@ProxyCodeSplitBundle`:
-```java
-@ProxyCodeSplitBundle(bundleClass = MyPresenterBundle.class,
-        id = MyPresenterBundle.ID_PRESENTER1)
-public interface MyProxy extends ProxyPlace<Presenter1>; {
-}
-```
-
-With large bundles keeping all the id's and bundle sizes in order can be quite hard. That is why GWTP now generates bundles for you. All you need to do is supply a string parameter to the `@ProxyCodeSplitBundle` annotation that identifies the bundle:
+* Example use of the @ProxyCodeSplitBundle annotation. Setup the bundle. 
 ```java
 @ProxyCodeSplitBundle("MyBundle1")
 public interface MyProxy extends ProxyPlace<Presenter1>; {
 }
 ```
-To keep your bundles in order an interface with all possible bundle id's can be created and than used with the `@ProxyCodeSplitBundle` annotation:
+* To keep your bundles in order an interface with all possible bundle id's can be created and than used with the `@ProxyCodeSplitBundle` annotation:
 ```java
 public interface Bundles {
     String BUNDLE1 = "MyBundle1";
@@ -183,18 +160,45 @@ public interface MyProxy extends ProxyPlace<Presenter1>; {
 }
 ```
 
-## Using @TabInfo
-Methods marked with `@TabInfo` now accept multiple parameters. Parameter types may include your Ginjector or any type that is provided by the Ginjector.
+###Previously Code Splitting was done like this.
+With large bundles keeping all the id's and bundle sizes in order can be quite hard. That is why GWTP now generates bundles for you. Now the above annotations are available to help with this.
 
+* `ProviderBundle`'s is used and created like this:
+```java
+public class MyPresenterBundle extends ProviderBundle {
+   public final static int ID_PRESENTER1 = 0;
+   public final static int ID_PRESENTER2 = 1;
+   public final static int BUNDLE_SIZE = 2;
+
+   @Inject
+   MyPresenterBundle(Provider<Presenter1> presenter1Provider, Provider<Presenter2> presenter2Provider) {
+     super(BUNDLE_SIZE);
+     providers[ID_PRESENTER1] = presenter1Provider;
+     providers[ID_PRESENTER2] = presenter2Provider;
+   }
+}
+```
+* After that the bundle can be used when declaring a proxy by using `@ProxyCodeSplitBundle`:
+```java
+@ProxyCodeSplitBundle(bundleClass = MyPresenterBundle.class, id = MyPresenterBundle.ID_PRESENTER1)
+public interface MyProxy extends ProxyPlace<Presenter1>; {
+}
+```
+
+##@TabInfo
+Methods marked with `@TabInfo` now accept multiple parameters. Parameter types may include the Ginjector or any type that is provided by the Ginjector.
+
+* Example use of @TabInfo annotation.
 ```java
 @TabInfo(container = AdminPresenter.class)
-static TabData getTabLabel(MyConstants constants,
-        IsAdminGateKeeper gateKeeper) {
+static TabData getTabLabel(MyConstants constants, IsAdminGateKeeper gateKeeper) {
     return new TabDataExt(constants.admin(), 0, gateKeeper);
 }
 ```
 
-##Important notes
+#FAQ
+
+##Previous Versions
 * Projects that update to GWTP 1.0 need to remove the following line from `Module.gwt.xml` files
 ```xml
 <define-configuration-property name="gin.ginjector"
