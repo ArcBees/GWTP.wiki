@@ -5,7 +5,8 @@ The `Ginjector` and `ProviderBundle`'s are no longer required to be created and 
 ##Key Benefits
 * No entry point has to be created which cuts down on the entry boilerplate code.
 * Simply define the first gin module in `Project.gwt.xml` module.
-* For custom application pre-initialization logic use the annotated @PreBootstrapper. 
+* For custom application initialization logic can be described and initialized with annotating a class with @PreBootstrapper and Bootstrapper. 
+* Initialization standardization helps keep focus on business logic.  
 
 ### Application Examples
 * [GWTP Basic Archetype](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-basic)
@@ -200,5 +201,3 @@ static TabData getTabLabel(MyConstants constants,
 * if the default `EntryPoint` is used or `GWT.create(ApplicationController.class)` is called, any value set for `gin.ginjector` is disregarded and it is assumed that the Ginjector should be generated
 * manual `ProviderBundle`'s may not be used in conjunction with the new bootstrapping process, generated `ProviderBundle`'s are mandatory
 * generated `ProviderBundle`'s imply the use of the new bootstrapping process, they may not be used without a call to `GWT.create(ApplicationController.class)` or the default `EntryPoint`
-
-[Back to top](#top)
