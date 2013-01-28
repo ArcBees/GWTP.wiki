@@ -8,11 +8,11 @@ Download<br/>
 
 Getting Started<br/>
 [[Project Creation]]<br/>
-[[Bootstrapping GWTP]]<br/>
+[[View Creation]]<br/>
 [[Getting started]]<br/>
-<a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 
 Advanced Features<br/>
+[[Bootstrapping GWTP]]<br/>
 [[Action Validators]]<br/>
 [[Boilerplate Generation]]<br/>
 [[Crawler Support]]<br/>
@@ -21,6 +21,9 @@ Advanced Features<br/>
 [[Merge Locale]]<br/>
 [[Client Action Handlers]]<br/>
 [[Client Side Caching]]<br/>
+
+Samples<br/>
+<a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 
 Testing<br/>
 [[Unit Testing]]
