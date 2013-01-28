@@ -1,13 +1,13 @@
 About<br/>
 [[Overview of the library]]<br/>
 [[License]]<br/>
-[[Best Practices]]<br/>
 
 Download<br/>
 [[Using Gwtp with Maven]]<br/>
 [[Description of individual jars]]<br/>
 
 Getting Started<br/>
+[[ProjectCreation]]<br/>
 [[Bootstrapping GWTP]]<br/>
 [[Getting started]]<br/>
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
@@ -24,6 +24,9 @@ Advanced Features<br/>
 
 Testing<br/>
 [[Unit Testing]]
+
+Articles<br/>
+[[Best Practices]]<br/>
 
 Versions<br/>
 [[Release Notes]]<br/>
