@@ -10,7 +10,7 @@ The `Ginjector` and `ProviderBundle`'s are no longer required to be created and 
 * Code splitting optimizes large applications load time. 
 
 ##Feature Availability
-The options available are to some extent available in previous versions of GWTP. The provided options have been available since `0.8-beta-1` release. 
+The provided options below have been available since `0.8-beta-1` release.
 
 ### Application Examples
 * [GWTP Basic Archetype](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-basic)
