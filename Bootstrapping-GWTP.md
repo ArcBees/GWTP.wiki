@@ -120,7 +120,7 @@ public class BootstrapperImpl implements Bootstrapper {
 ##@PreBoostrap
 A `PreBootstrapper` allows you to hook into the GWTP bootstrapping process right before it starts. This is particularly useful if you need something done before GWTP starts up. In general the use of a `Bootstrapper` is adviced but there are cases where that is not enough, for example when setting up an `UncaughtExceptionHandler` for [gwt-log](http://code.google.com/p/gwt-log/wiki/GettingStarted#Setup_an_UncaughtExceptionHandler).
 
-* Example use of the @PreBoostrap class annotation. It is important *no dependency injection* is provided for `PreBootstrapper`'s.
+* Example use of the @PreBoostrap class annotation. It is important **no dependency injection** is provided for `PreBootstrapper`'s.
 ```java
 @PreBoostrap
 public class PreBoostrapperImpl implements PreBootstrapper {
