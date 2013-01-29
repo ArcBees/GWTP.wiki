@@ -32,7 +32,7 @@ public class FooRetrieveClientActionHandler
       final AsyncCallback<FooRetrieveResult> resultCallback,
       AsyncExecute<FooRetrieveAction, FooRetrieveResult> dispatch) {
     FooRetrieveResult result = this.cache.get(getActionType(), action);
-    if(result != null) {
+    if (result != null) {
       resultCallback.onSuccess(result);
     } else {
       dispatch.execute(action, new AsyncCallback<FooRetrieveResult>() {
@@ -76,24 +76,24 @@ public interface ClientGinjector extends Ginjector {
 }
 
 public class ClientDispatchModule extends AbstractGinModule {
-	@Override
-	protected void configure() {
-		install(new DispatchAsyncModule(MyClientActionHandlerRegistry.class));		
-	}
+  @Override
+  protected void configure() {
+    install(new DispatchAsyncModule(MyClientActionHandlerRegistry.class));		
+  }
 }
 
 public class MyClientActionHandlerRegistry extends
-    DefaultClientActionHandlerRegistry {
+  DefaultClientActionHandlerRegistry {
 
-    @Inject
-    public ClientActionHandlerRegistry(
-        MyFirstClientActionHandler handler
-        Provider<MySecondClientActionHandler> handlerProvider,
-        AsyncProvider<MyThirdClientActionHandler> asyncHandlerProvider) {
+  @Inject
+  public ClientActionHandlerRegistry(
+      MyFirstClientActionHandler handler
+      Provider<MySecondClientActionHandler> handlerProvider,
+      AsyncProvider<MyThirdClientActionHandler> asyncHandlerProvider) {
 
-        register(handler);
-        register(MySecondAction.class, handlerProvider);
-        register(MyThirdAction.class, asyncHandlerProvider);
+      register(handler);
+      register(MySecondAction.class, handlerProvider);
+      register(MyThirdAction.class, asyncHandlerProvider);
     }
 }
 ```
