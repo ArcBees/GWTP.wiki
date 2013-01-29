@@ -59,3 +59,6 @@ protected void onReset() {
   //... do something in presenter
 }
 ```
+
+##Important
+Always call the superclass method on an override. Otherwise the lifecycle chain will break between presenters.
