@@ -35,7 +35,7 @@ Two methods exist for initializing the client gin modules.
      value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
 
-* If defining more than extended module use the `is-multi-valued=true`
+* If defining more than two extended modules use the `is-multi-valued=true`
 ```xml
 <define-configuration-property name="example.ginModules" 
      is-multi-valued="true" />
