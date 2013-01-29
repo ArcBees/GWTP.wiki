@@ -1,4 +1,4 @@
-This describes the Presenter's lifecycle. Five lifecycle events occur during the lifecycle of the presenter onBind(), onUnbind(), onReveal(), onHide() and onReset(). One other event occurs when the PlaceManager is directed to the presenter which is prepareFromRequest(); 
+This describes the Presenter's lifecycle. Five lifecycle events occur during the lifecycle of the presenter onBind(), onUnbind(), onReveal(), onHide() and onReset(). While the prepareFromRequest() is not a lifecycle event, it is related to the Presenter in that it is called when the Presenter navigates to it. 
 
 ##onBind
 When the presenter is bound the onBind() is called. This is a great place to register handlers and initialize anything expensive in this lifecycle.  
