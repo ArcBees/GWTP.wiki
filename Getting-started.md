@@ -4,7 +4,7 @@
  * [Getting the sample applications](#gettingSample)
  * [External examples](#externalExamples)
 * [Set-up](#setup)
- * [Creating a GWT Eclipse project](#createGWTEclipse)
+ * [Creating a GWTP Project](#create)
  * [Getting GWTP](#gettingGWTP)
  * [Required libraries](#requiredLibraries)
 
@@ -40,20 +40,17 @@ Another example of web-page-like applications built with GWTP is [ArcBees websit
 
 This section explains how to setup your first GWTP project within Eclipse. If you're only interested in browsing the sample source code, [http://code.google.com/p/gwt-platform/wiki/GettingStarted#Using_GWTP skip right to the next section] where we take you on a step-by-step journey through the basic features of GWTP. 
 
-## <a id="createGWTEclipse"></a>Creating a GWT Eclipse project
-
-The first step is to start a new Eclipse project from scratch by following the steps given [here](https://developers.google.com/web-toolkit/usingeclipse?hl=fr). This will load your project with the sample GWT project, which you can then start migrating to GWTP. This section will give you all the information you need to do this.
+## <a id="create"></a>Creating a GWTP project
+Find the [[Project Creation]] notes for both IntelliJ IDEA and Eclipse [here](https://github.com/ArcBees/GWTP/wiki/Project-Creation);
 
 [Back to top](#top)
 
 ## <a id="gettingGWTP"></a>Getting GWTP
-
 You can get the current release of GWTP from the [download section](https://github.com/ArcBees/GWTP/tree/master/distribution/downloads), the latest snapshot is available on our [continuous integration server](http://teamcity.codebetter.com/viewType.html?buildTypeId=bt225&tab=buildTypeStatusDiv), simply create an account and get it from the artifact column. You can also get the latest release or snapshot with [[Maven|Using Gwtp with Maven]],  or you can elect to [clone out git repository](https://github.com/ArcBees/GWTP).
 
 [Back to top](#top)
 
 ## <a id="requiredLibraries"></a>Required libraries
-
 Any GWTP project depends on a couple of libraries. The rest of this section lists these and explains how to obtain them. If your project is using Maven then all the dependencies will be taken care of automatically. See [[Using Gwtp with Maven]] for more details. For the complete dependency hierarchy take a look at DependencyHierarchy.
 
 [Back to top](#top)
