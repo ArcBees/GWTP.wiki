@@ -16,7 +16,7 @@ When unit testing a presenter, you want to test just the presenter and mock the 
 
 This pattern has the following characteristics: 
   * Has an interface for both the presenter and the view.  The real presenter only knows about the view interface, and the real view only knows about the presenter interface.
-  * The presenter class defines it's dependencies using [http://code.google.com/p/google-guice/wiki/Injections constructor injection].  The unit test provides mocks of the dependencies and uses mockito to stub some methods and verify calls to other methods. 
+  * The presenter class defines it's dependencies using [constructor injection](http://code.google.com/p/google-guice/wiki/Injections).  The unit test provides mocks of the dependencies and uses mockito to stub some methods and verify calls to other methods. 
 
 ## View and Presenter Interfaces
 ###!CreateEmployeeView.java
@@ -35,7 +35,7 @@ public interface CreateEmployeeView extends View {
 
 ##Presenter Unit Test
 ###!TestCreateEmployeeWizard.java
-This test case uses [http://code.google.com/p/mockito/ Mockito].
+This test case uses [Mockito](http://code.google.com/p/mockito/).
 
 !CreateEmployeePresenterImpl makes calls to !CompanyRetrieveActionHandler and !CreateEmployeeActionHandler, and also interacts with !CreateEmployeeView.  
 
@@ -60,7 +60,6 @@ public class TestCreateEmployeeWizard {
 
   @Before
   public void setUp() throws Exception {
-
     helper.setUp();
 
     Injector injector = Guice.createInjector(new DispatchHandlerModule(),
@@ -116,7 +115,7 @@ public class TestCreateEmployeeWizard {
 ```
     
 ##Avoid GWT.create() and other UI operations in your presenters
-When you are unit testing presenters, the goal is to test complex logic that is in the presenter.  If your presenter unit test is calling `GWT.create()` or other UI code (like displaying messages boxes), it is an indication of [http://en.wikipedia.org/wiki/Code_smell code smell].  Your test is no longer a presenter unit test, as either the scope of the test is probably too large or your presenter is doing the view's job.  If you are getting the following error, try refactoring your code. You should usually not try to follow the suggestion of using `GWTTestCase` - `GWTTestCase` should only be needed when testing views.
+When you are unit testing presenters, the goal is to test complex logic that is in the presenter.  If your presenter unit test is calling `GWT.create()` or other UI code (like displaying messages boxes), it is an indication of [code smell](http://en.wikipedia.org/wiki/Code_smell).  Your test is no longer a presenter unit test, as either the scope of the test is probably too large or your presenter is doing the view's job.  If you are getting the following error, try refactoring your code. You should usually not try to follow the suggestion of using `GWTTestCase` - `GWTTestCase` should only be needed when testing views.
 ```
 java.lang.RuntimeException: java.lang.UnsupportedOperationException:
 ERROR: GWT.create() is only usable in client code!  It cannot be
