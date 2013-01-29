@@ -2,11 +2,7 @@
 [Find the lastest version listed here](https://github.com/ArcBees/GWTP) 
 
 ## Introduction
-To enable GWTP in your pom.xml add the dependencies below.
-
-You can remove any GWTP component you don't use, for more information on the different components see LibraryOverview.
-
-You can define ${gwtp.version} in your POM <properties> or replace it directly with the version number you want to use. You should use the latest version (see the home page).
+To enable GWTP in your pom.xml add the dependencies below. For more information on the available components see [library overview](https://github.com/ArcBees/GWTP/wiki/Overview-of-the-library). Define the `${gwtp.version}` property in your POM `<properties>`.
 
 * Properties:
 ```xml
