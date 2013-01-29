@@ -3,7 +3,7 @@ About<br/>
 [[License]]<br/>
 
 Download<br/>
-[[Using Gwtp with Maven]]<br/>
+[[Maven Configuration]]<br/>
 [[Description of individual jars]]<br/>
 
 Getting Started<br/>
