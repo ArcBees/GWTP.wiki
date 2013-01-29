@@ -3,7 +3,7 @@ It is frequent that a presenter requires to fetch information from the server be
 ##Override useManualReveal 
 Manual reveal gives you greater control over the precise moment at which your presenter is revealed. It can be enabled on any `Presenter` that uses a `ProxyPlace`. Simply override the `useManualReveal()` method to return `true`. Once enabled you will need to make sure you manually reveal your presenter withing it's `prepareFromRequest` method. There are two ways to do this. 
 
-* First add this to the Presenter.
+* First add this to the Presenter with ProxyPlace.
 ```java
 @Override
 public boolean useManualReveal() {
