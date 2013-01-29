@@ -1,4 +1,4 @@
-This describes the Presenter's lifecycle. Five lifecycle events occur during the lifecycle of the presenter onBind(), onUnbind(), onReveal(), onHide() and onReset().
+This describes the Presenter's lifecycle. Five lifecycle events occur during the lifecycle of the presenter onBind(), onUnbind(), onReveal(), onHide() and onReset(). One other event occurs when the PlaceManager is directed to the presenter which is prepareFromRequest(); 
 
 ##onBind
 When the presenter is bound the onBind() is called. This is a great place to register handlers and initialize anything expensive in this lifecycle.  
@@ -57,5 +57,17 @@ When any Presenter with in the Presenter's hierarchy has used onReveal() the onR
 protected void onReset() {
   super.onReset();
   //... do something in presenter
+}
+```
+
+##prepareFromRequest
+When the PlaceManager navigates to the presenter the prepareFromRequest(PlaceRequest request) is called. 
+
+* Example
+```
+@Override
+public void prepareFromRequest(PlaceRequest request) {
+  super.prepareFromRequest(request);
+  String id = request.getParameter("id", "");
 }
 ```
