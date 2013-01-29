@@ -152,10 +152,10 @@ public class FireAnswerOfLife {
 # <a id="buildenvironment"></a>Configuring your build environment
 Annotation processing is an accepted Java standard – the Pluggable Annotation Processing API (JSR 269) – and is part the Java Development Kit. 
 
-## <a id="maven"></a>Maven
+##<a id="maven"></a>Maven
 Maven can easily generate the sources for the project. 
 
-* [Maven Configuration] - see maven configuration options on how to configure maven.
+* [[Maven Configuration]] - see maven configuration options on how to configure maven.
 * Then run `mvn generate-sources` to generate the sources.
 
 ## <a id="eclipseManual"></a>Eclipse Manual Annotation Processing
