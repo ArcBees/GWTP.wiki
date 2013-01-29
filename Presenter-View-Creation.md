@@ -1,4 +1,4 @@
-##Creating an MVP
+##Creating your first presenter and view
 A typical view could consist of two classes, one UiBinder and maybe one gin module. 
 
 * A package might look something like [this](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-basic/src/main/java/com/arcbees/project/client/application/home):
