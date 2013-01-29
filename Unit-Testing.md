@@ -1,7 +1,6 @@
 #Unit Testing
 
 #Concepts
-
 This article is like a cookbook, it provides a number of "recipes" (or patterns) that you can use for unit testing.  
 
 _"The driving reason to use Passive View is to enhance testability. With the view reduced to a dumb slave of the controller, you run little risk by not testing the view."_ - Martin Fowler, [http://martinfowler.com/eaaDev/PassiveScreen.html Passive Screen] (a.k.a View)
@@ -11,7 +10,6 @@ _"One of the prime reasons to use Supervising Controller is for testability. Ass
 http://4.bp.blogspot.com/_lUDLhPj-dyg/SYsogEymUWI/AAAAAAAAAB0/CSSLkHiRTMo/s1600/mvp.png
 
 #Presenter Unit Testing
-
 The samples in this article refer to requires gwt-0.4 or later. 
 
 When unit testing a presenter, you want to test just the presenter and mock the view interface and the action handler interfaces that the presenter interacts with.  
@@ -24,9 +22,8 @@ This pattern has the following characteristics:
 ###!CreateEmployeeView.java
 The file defines the interfaces for the view and the presenter's !UiHandlers.
 The view only has `set`... methods and the !UiActionHandlers only has `on`... methods.  This results in a view that only does what it is told, and if something happens, lets the presenter decide what to do.
-```
+```java
 public interface CreateEmployeeView extends View {
-
   void setCompanyName(String name)
     
   public interface CreateEmployeeUiHandlers extends UiHandlers {
@@ -46,10 +43,9 @@ To limit the scope of the test to just the presenter, a guice injector is create
 
 The view interface that is passed to !CreateEmployeePresenterImpl is also a mock.
 
-```
+```java
 @RunWith(MockitoJUnitRunner.class)
 public class TestCreateEmployeeWizard {
-
   @Mock
   private CreateEmployeeView view;
   @Mock
@@ -83,12 +79,10 @@ public class TestCreateEmployeeWizard {
     // ... pass dispatcher to wizard
     presenter = new CreateEmployeePresenterImpl(null, view,
         proxy, null, null, null, dispatcher);
-
   }
 
   @Test
   public void testCreate() throws ActionException, ServiceException {
-
     Company company = spy(new Company());
     when(company.getId()).thenReturn(1L);
     company.setName("Test Company");
