@@ -82,6 +82,15 @@ Snapshots of the current version are regularly deployed. If you want to try the 
 </repositories>
 ```
 
+##Manual Dependency Download
+For those who want to download the dependencies manually in a easy fashion this is what is suggested. 
+
+* Create a java project
+* Install maven into IDE if needed.
+* Download this [pom.xml](https://gist.github.com/4666272)
+* run 'mvn package' in the pom.xml directory.
+* copy the jars wanted from the target/project/WEB-INF/lib directory to the desired location.
+
 #Custom Pom Configuration Options
 
 ##Resources
