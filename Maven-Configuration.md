@@ -89,19 +89,21 @@ When putting files into the resources directory the resources will need to be de
 
 * Describe the resource directories something like this:
 ```
-<resources>
-    <resource>
-        <directory>src/main/resources</directory>
-    </resource>
-</resources>
+<build>
+    <resources>
+        <resource>
+            <directory>src/main/resources</directory>
+        </resource>
+    </resources>
 
-<testResources>
-    <testResource>
-        <directory>src/test/resources</directory>
-        <includes>
-            <include>**/*.properties</include>
-            <include>**/*.feature</include>
-        </includes>
-    </testResource>
-</testResources>
+    <testResources>
+        <testResource>
+            <directory>src/test/resources</directory>
+            <includes>
+                <include>**/*.properties</include>
+                <include>**/*.feature</include>
+            </includes>
+        </testResource>
+    </testResources>
+</build>
 ```
