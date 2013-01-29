@@ -68,7 +68,7 @@ GWTP makes bootstrapping initialization even easier by taking care of the `Entry
 </module>
 ```
 
-* For `Project.gwt.xml` manual `EntryPoint` configuration inherit `com.gwtplatform.mvp.Mvp` add an entry-point element and add the `EntryPoint` class. 
+* For `Project.gwt.xml` manual `EntryPoint` configuration, inherit `com.gwtplatform.mvp.Mvp` add an entry-point element and add the `EntryPoint` class. 
 ```xml
 <inherits name='com.gwtplatform.mvp.Mvp'/>
 <entry-point class='tld.domain.project.client.MyApplicationEntryPoint'/>
