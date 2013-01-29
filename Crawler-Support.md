@@ -18,8 +18,7 @@ by rendering the page `http://google.com` and returning the result as text.
 Note that the above URL works since `crawlservice.appspot.com` is the deployed version of the corresponding GWTP sample. You can try to use this particular service for debugging, but since it's a free !AppEngine application it will likely not work well. (See _Maximizing efficiency_ below.)
 
 ##Using `gwtp-crawler-service`
-
-It's easy to roll out your own personalized crawl service. Simply take a look at [http://code.google.com/p/gwt-platform/source/browse/#hg%2Fgwtp-samples%2Fgwtp-sample-crawler-service gwtp-sample-crawler-service]. In particular you want to look at `CrawlerModule.java` which simply sets-up your service's key and installs GWTP's `CrawlServiceModule`. Your version should look somewhat like this:
+It's easy to roll out your own personalized crawl service. Simply take a look at [gwtp-sample-crawler-service](http://code.google.com/p/gwt-platform/source/browse/#hg%2Fgwtp-samples%2Fgwtp-sample-crawler-service). In particular you want to look at `CrawlerModule.java` which simply sets-up your service's key and installs GWTP's `CrawlServiceModule`. Your version should look somewhat like this:
 ```
 public class MyCrawlerModule extends AbstractModule {
   @Override
@@ -79,7 +78,6 @@ Maven's transitive dependencies will do the rest. If you don't have Maven here's
 Some of these are likely included in other jars so you'll likely be able to get away with less than this entire set... But needless to say, we highly recommend using Maven, even if you're not using it for your main project. After all, the crawler service is totally independent from your main application.
 
 ##Testing the crawler service
-
 Once you've deployed your crawler service, simply test it with that request:
 ```
   http://crawlservice.appspot.com/?key=123456&url=http://myapp.myself.com
@@ -87,12 +85,11 @@ Once you've deployed your crawler service, simply test it with that request:
 using you own service key and your main application's URL. You should get as a result a text version of your page's HTML. If it doesn't work after a few tries, use `http://google.com` instead, then see _Maximizing efficiency_ below.
 
 #Crawl filter
-
 The crawl service is able to render any webpage, but you're interested in using it to render the pages of one (or more) of your GWTP applications. For that purpose, GWTP includes a simple filter that will automatically make use of the crawler service. The filter works on any servlet container, including !AppEngine.
 
 ##Setting up the filter
 
-A sample use of the crawl filter is available in [http://code.google.com/p/gwt-platform/source/browse/#hg%2Fgwtp-samples%2Fgwtp-sample-hplace gwtp-hplace-sample]. To use the filter, you simply need to bind a couple of things using Guice:
+A sample use of the crawl filter is available in [gwtp-hplace-sample](http://code.google.com/p/gwt-platform/source/browse/#hg%2Fgwtp-samples%2Fgwtp-sample-hplace). To use the filter, you simply need to bind a couple of things using Guice:
 ```
     bindConstant().annotatedWith(ServiceKey.class).to("123456");
     bindConstant().annotatedWith(ServiceUrl.class).to("http://crawlservice.appspot.com/");
@@ -101,8 +98,7 @@ A sample use of the crawl filter is available in [http://code.google.com/p/gwt-p
 Naturally, use your own service key and url. (Careful here, you need to bind `com.gwtplatform.crawler.server.ServiceKey` not `com.gwtplatform.crawlerservice.server.ServiceKey`.)
 
 ##Ensuring HTML pages are not served as static
-
-Since you're running every page through a filter that identifies those `_escaped_fragment_`, you will need to make sure your HTML pages are not served statically. If you application runs on !AppEngine this is done by adding this to your `appengine-web.xml`, at the end of the `<static-files>` section:
+Since you're running every page through a filter that identifies those `escaped_fragment`, you will need to make sure your HTML pages are not served statically. If you application runs on !AppEngine this is done by adding this to your `appengine-web.xml`, at the end of the `<static-files>` section:
 
 ```
   <static-files>
@@ -112,7 +108,6 @@ Since you're running every page through a filter that identifies those `_escaped
 ```
 
 ##Testing the crawl filter
-
 To test your crawl filter, simply deploy your application and access:
 ```
    http://myapp.myself.com?_escaped_fragment_=home
@@ -121,7 +116,7 @@ Using your real application URL and replacing `home` with the name token of a pa
 
 #Maximizing efficiency
 
-You may notice that your `_escaped_fragment_` pages don't always render correctly, something even giving completely blank pages. This is often due to !AppEngine's stringent constraints on maximal request durations and timeouts for external url fetches. GWTP filter's retry mechanism combined to caching on the crawler service usually get ride of the problem, but for complex pages it might not be enough. In this case you have a number of options:
+You may notice that your `escaped_fragment` pages don't always render correctly, something even giving completely blank pages. This is often due to !AppEngine's stringent constraints on maximal request durations and timeouts for external url fetches. GWTP filter's retry mechanism combined to caching on the crawler service usually get ride of the problem, but for complex pages it might not be enough. In this case you have a number of options:
   * Ensure !AppEngine's _always on_ feature is enabled on your crawler service and on your app (if it's using !AppEngine). *Highly recommended!*
   * Pages on the crawler service are cached for 15 minutes by default, you can increase this via `bindConstant().annotatedWith(CachedPageTimeoutSec.class).to(3600)` or more if your content changes infrequently.
   * With very long cache times, you can prime the cache by visiting the `_escaped_fragment_` versions manually, so that the robot sees a cached page when he visits.
