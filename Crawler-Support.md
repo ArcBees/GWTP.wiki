@@ -18,7 +18,7 @@ by rendering the page `http://google.com` and returning the result as text.
 Note that the above URL works since `crawlservice.appspot.com` is the deployed version of the corresponding GWTP sample. You can try to use this particular service for debugging, but since it's a free !AppEngine application it will likely not work well. (See _Maximizing efficiency_ below.)
 
 ##Using `gwtp-crawler-service`
-It's easy to roll out your own personalized crawl service. Simply take a look at [gwtp-sample-crawler-service](http://code.google.com/p/gwt-platform/source/browse/#hg%2Fgwtp-samples%2Fgwtp-sample-crawler-service). In particular you want to look at `CrawlerModule.java` which simply sets-up your service's key and installs GWTP's `CrawlServiceModule`. Your version should look somewhat like this:
+It's easy to roll out your own personalized crawl service. Simply take a look at [gwtp-sample-crawler-service](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-crawler-service). In particular you want to look at `CrawlerModule.java` which simply sets-up your service's key and installs GWTP's `CrawlServiceModule`. Your version should look somewhat like this:
 ```
 public class MyCrawlerModule extends AbstractModule {
   @Override
@@ -89,7 +89,7 @@ The crawl service is able to render any webpage, but you're interested in using 
 
 ##Setting up the filter
 
-A sample use of the crawl filter is available in [gwtp-hplace-sample](http://code.google.com/p/gwt-platform/source/browse/#hg%2Fgwtp-samples%2Fgwtp-sample-hplace). To use the filter, you simply need to bind a couple of things using Guice:
+A sample use of the crawl filter is available in [gwtp-hplace-sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-hplace). To use the filter, you simply need to bind a couple of things using Guice:
 ```
     bindConstant().annotatedWith(ServiceKey.class).to("123456");
     bindConstant().annotatedWith(ServiceUrl.class).to("http://crawlservice.appspot.com/");
@@ -115,8 +115,7 @@ To test your crawl filter, simply deploy your application and access:
 Using your real application URL and replacing `home` with the name token of a page you want to render, *without* the bang. You should see a version of the page similar to your real dynamic page. Don't worry if some images are missing, the crawler is only interested in the text. If you run into problems, see _Maximizing efficiency_ below.
 
 #Maximizing efficiency
-
 You may notice that your `escaped_fragment` pages don't always render correctly, something even giving completely blank pages. This is often due to !AppEngine's stringent constraints on maximal request durations and timeouts for external url fetches. GWTP filter's retry mechanism combined to caching on the crawler service usually get ride of the problem, but for complex pages it might not be enough. In this case you have a number of options:
   * Ensure !AppEngine's _always on_ feature is enabled on your crawler service and on your app (if it's using !AppEngine). *Highly recommended!*
   * Pages on the crawler service are cached for 15 minutes by default, you can increase this via `bindConstant().annotatedWith(CachedPageTimeoutSec.class).to(3600)` or more if your content changes infrequently.
-  * With very long cache times, you can prime the cache by visiting the `_escaped_fragment_` versions manually, so that the robot sees a cached page when he visits.
+  * With very long cache times, you can prime the cache by visiting the `escaped_fragment` versions manually, so that the robot sees a cached page when he visits.
