@@ -107,3 +107,82 @@ When putting files into the resources directory the resources will need to be de
     </testResources>
 </build>
 ```
+
+##Annotation Processor
+Configuring maven to generate the @annotated classes for the boilerplate generation.
+
+* Configure the resources:
+```
+<build>
+    <resources>
+        <resource>
+            <directory>src/main/resources</directory>
+        </resource>
+        <resource>
+            <directory>${project.build.directory}/generated-sources/apt</directory>
+        </resource>
+        <resource>
+            <directory>${project.build.directory}/generated-sources/gwt</directory>
+        </resource>
+    </resources>
+</build>
+```
+
+* Add the processor dependency:
+```
+<dependency>
+    <groupId>com.gwtplatform</groupId>
+    <artifactId>gwtp-processors</artifactId>
+    <version>${gwtp.version}</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+* Wire up the annotation processor plugin to run when `mvn clean generate-sources` is ran. Or use `mvn clean package`.
+```
+<plugins>
+     <!-- Run annotation processors on src/home/java sources -->
+    <plugin>
+        <groupId>org.bsc.maven</groupId>
+        <artifactId>maven-processor-plugin</artifactId>
+        <version>2.1.0</version>
+        <executions>
+            <execution>
+                <id>process</id>
+                <goals>
+                    <goal>process</goal>
+                </goals>
+                <phase>generate-sources</phase>
+            </execution>
+        </executions>
+        <dependencies>
+            <dependency>
+                <groupId>com.gwtplatform</groupId>
+                <artifactId>gwtp-processors</artifactId>
+                <version>${gwtp.version}</version>
+            </dependency>
+        </dependencies>
+    </plugin>
+    
+    <!-- Copy the generated classses -->
+    <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>1.5</version>
+        <executions>
+            <execution>
+                <id>add-source</id>
+                <phase>generate-sources</phase>
+                <goals>
+                    <goal>add-source</goal>
+                </goals>
+                <configuration>
+                    <sources>
+                        <source>${project.build.directory}/generated-sources/apt</source>
+                        <source>${project.build.directory}/generated-sources/gwt</source>
+                    </sources>
+                </configuration>
+            </execution>
+        </executions>
+    </plugin>
+</plugins>
