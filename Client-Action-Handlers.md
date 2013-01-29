@@ -72,9 +72,8 @@ You need to specify that gwtp should use your registry by:
 ```
 @GinModules({..., ClientDispatchModule.class})
 public interface ClientGinjector extends Ginjector {
-  ...
+  //...
 }
-
 
 public class ClientDispatchModule extends AbstractGinModule {
 	@Override
@@ -86,35 +85,32 @@ public class ClientDispatchModule extends AbstractGinModule {
 public class MyClientActionHandlerRegistry extends
     DefaultClientActionHandlerRegistry {
 
-  @Inject
-  public ClientActionHandlerRegistry(
-      MyFirstClientActionHandler handler
-      Provider<MySecondClientActionHandler> handlerProvider,
-      AsyncProvider<MyThirdClientActionHandler> asyncHandlerProvider) {
+    @Inject
+    public ClientActionHandlerRegistry(
+        MyFirstClientActionHandler handler
+        Provider<MySecondClientActionHandler> handlerProvider,
+        AsyncProvider<MyThirdClientActionHandler> asyncHandlerProvider) {
 
-    register(handler);
-    register(MySecondAction.class, handlerProvider);
-    register(MyThirdAction.class, asyncHandlerProvider);
-  }
+        register(handler);
+        register(MySecondAction.class, handlerProvider);
+        register(MyThirdAction.class, asyncHandlerProvider);
+    }
 }
 ```
 
 ##Testing Presenters that use client action handlers ==
-
 ```
 @RunWith(MockitoJUnitRunner.class)
 public class TestMyPresenter {
-
   @Mock
   private MyNonGwtRpcClientActionHandler myNonGwtRpcClientActionHandler;
 
   private MyGwtRpcClientActionHandler myGwtRpcClientActionHandler;
 
-  ...
+  //...
 
   @Before
   public void setUp() throws Exception {
-
     helper.setUp();
     
     myGwtRpcClientActionHandler = new MyGwtRpcClientActionHandler(); 
@@ -124,7 +120,6 @@ public class TestMyPresenter {
             new MockHandlerModule() {
               @Override
               protected void configureMockHandlers() {
-
                 bindMockActionHandler(
                     MyGwtRpcAction.class,
                     myGwtRpcClientActionHandler);
@@ -142,7 +137,6 @@ public class TestMyPresenter {
     presenter =
         new MyPresenterImpl(null, wizardView, proxy,
             null, placeManager, null, dispatcher);
-
   }
 
   @After
@@ -151,7 +145,6 @@ public class TestMyPresenter {
 
   @Test
   public void testPresenter() throws ActionException, ServiceException {
-
     // fake result for client action handler that doesn't call the server.
 
     final MyNonGwtRpcResult result = new MyNonGwtRpcResult(...);
@@ -192,7 +185,6 @@ public class GeocodeAddress {
   @Optional @Out(1) PlacemarkDto[] placemarks; 
 }
 
-
 @GenDto
 public class Placemark {
   String address;
@@ -212,7 +204,6 @@ public class Point {
  */
 public class GeocodeAddressClientActionHandler extends
     AbstractClientActionHandler<GeocodeAddressAction, GeocodeAddressResult> {
-
   private final AsyncProvider<Geocoder> geocoderProvider;
 
   @Inject
@@ -293,11 +284,13 @@ public class MyTest {
 
   @Mock
   private CreateEmployeeView view;
-  ...
+  
+  //...
 
   private final LocalServiceTestHelper helper = new LocalServiceTestHelper();
 
-  ...
+  //...
+
   private CreateEmployeePresenterImpl;
 
   @Mock
