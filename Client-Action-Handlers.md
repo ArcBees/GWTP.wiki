@@ -14,9 +14,8 @@ Unlike "normal" action handlers which are run on the server, and receive request
 
 ###Example Client Action Handler
 ```
-public class FooRetrieveClientActionHandler
-    extends
-    AbstractClientActionHandler<FooRetrieveAction, FooRetrieveResult> {
+public class FooRetrieveClientActionHandler extends
+  AbstractClientActionHandler<FooRetrieveAction, FooRetrieveResult> {
 
   private Cache cache;
 
@@ -134,9 +133,7 @@ public class TestMyPresenter {
 
     DispatchAsync dispatcher = injector.getInstance(DispatchAsync.class);    
 
-    presenter =
-        new MyPresenterImpl(null, wizardView, proxy,
-            null, placeManager, null, dispatcher);
+    presenter = new MyPresenterImpl(null, wizardView, proxy, null, placeManager, null, dispatcher);
   }
 
   @After
@@ -281,7 +278,6 @@ public class GeocodeAddressClientActionHandler extends
 ```
 @RunWith(MockitoJUnitRunner.class)
 public class MyTest {
-
   @Mock
   private CreateEmployeeView view;
   
