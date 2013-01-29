@@ -43,7 +43,7 @@ GWTP makes bootstrapping initialization even easier by taking care of the `Entry
 <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
 ```
 
-* Project.gwt.xml example. Find this entry point use [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/Project.gwt.xml). 
+* Project.gwt.xml example. [Here's the actual file](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/Project.gwt.xml). 
 ```
 <?xml version='1.0' encoding='UTF-8'?>
 <module rename-to='project'>
