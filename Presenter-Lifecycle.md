@@ -4,7 +4,7 @@ This describes the Presenter's lifecycle. Five lifecycle events occur during the
 When the presenter is bound the onBind() is called. This is a great place to register handlers and initialize anything expensive in this lifecycle.  
 
 * Example:
-```
+```java
 @Override
 protected void onBind() {
   super.onBind();
@@ -16,7 +16,7 @@ protected void onBind() {
 When the Presenter's unbound the onUnbind() is called. This is a good place to do some object house cleaning if needed. 
 
 * Example:
-```
+```java
 @Override
 protected void onUnbind() {
   super.onUnbind();
@@ -28,7 +28,7 @@ protected void onUnbind() {
 When the Presenter is about to be revealed the onReveal() is called. Another way to describe this is when the Presenter is about to be displayed this is called. 
 
 * Example:
-```
+```java
 @Override
 protected void onReveal() {
   super.onReveal();
@@ -40,7 +40,7 @@ protected void onReveal() {
 When the Presenter is about to be hidden the onHide() is called.
 
 * Example:
-```
+```java
 @Override
 protected void onHide() {
   super.onHide();
@@ -52,7 +52,7 @@ protected void onHide() {
 When any Presenter with in the Presenter's hierarchy has used onReveal() the onReset() is called on the entire hierarchy of the presenter. 
 
 * Example:
-```
+```java
 @Override
 protected void onReset() {
   super.onReset();
