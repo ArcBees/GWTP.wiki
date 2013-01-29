@@ -1,5 +1,5 @@
 #Clearing a Slot
-If you want to clear a child presenter call cearSlot(slot). 
+If you want to clear a child or nested presenter call cearSlot(slot). 
  
 ##Presenter
 In the presenter call clearSlot(slot). This will clear the nested presenter(s) and then call setInSlot(slot, content) but the content will be null which will allow you to detect that in the view and use it. 
