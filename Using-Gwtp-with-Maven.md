@@ -82,6 +82,8 @@ Snapshots of the current version are regularly deployed. If you want to try the 
 </repositories>
 ```
 
+#Custom Pom Configuration Options
+
 ##Resources
 When putting files into the resources directory the resources will need to be defined in the pom.xml.
 
