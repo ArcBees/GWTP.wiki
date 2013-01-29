@@ -60,7 +60,7 @@ protected void onReset() {
 }
 ```
 
-# Related
+#Related Presenter Calls
 
 ##prepareFromRequest
 When the PlaceManager navigates to the presenter the prepareFromRequest(PlaceRequest request) is called. 
