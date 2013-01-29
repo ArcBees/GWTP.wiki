@@ -4,6 +4,7 @@
 ## Introduction
 Simply add one or more of the following sections to your POM dependencies:
 
+* Dependencies:
 ```xml
    <!-- MVP component -->
    <dependency>
@@ -61,6 +62,7 @@ You can define ${gwtp.version} in your POM <properties> or replace it directly w
 ## Snapshots
 Snapshots of the current version are regularly deployed. If you want to use it then add the sonatype snapshot repository to your project:
 
+* Using snapshot dependencies:
 ```xml
   <repositories>
       <repository>
@@ -71,16 +73,18 @@ Snapshots of the current version are regularly deployed. If you want to use it t
       </repository>
   </repositories>
 ```
-and make sure you depend on the snapshot:
+
+* and make sure you depend on the GWTP snapshot version:
 ```xml
   <properties>
       <gwtp.version>0.8-SNAPSHOT</gwtp.version>
   </properties>
 ```
-You can also visit the snapshot repository from your browser.
 
 ## Excluding Spring dependencies
 If you're using gwtp-all (or gwtp-dispatch-server in GWTP 0.5.1 or earlier) you will get all the spring transitive dependencies automatically. If you don't need them (because, say, you're using Guice) then you can modify your POM as follows:
+
+* Excluding Spring dependencies:
 ```xml
 <dependency>
   <groupId>com.gwtplatform</groupId>
