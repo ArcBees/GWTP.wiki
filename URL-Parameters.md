@@ -1,13 +1,43 @@
 It's often useful to register part of the state of a presenter in the URL, so that a bookmark or navigation can return to the presenter in that given state. GWTP offers native support for such parameters which, by default, will lead to URLs looking like this: http://phone.com#!search;q=iphone
 
-##Using URL Parameters
+##Getting URL Parameters
 When the PlaceManager navigates to the presenter the prepareFromRequest(PlaceRequest request) is called. This is the time to get the url parameters.
 
-* Example
+* Example:
 ```
 @Override
 public void prepareFromRequest(PlaceRequest request) {
   super.prepareFromRequest(request);
   String id = request.getParameter("id", "");
+}
+```
+
+* Example:
+```
+@Override
+public void prepareFromRequest(PlaceRequest placeRequest) {
+  super.prepareFromRequest(placeRequest);
+
+  // In the next call, "view" is the default value,
+  // returned if "action" is not found on the URL.
+  String actionString = placeRequest.getParameter("action", "view");
+  action = INVALID_ACTION;
+  if( actionString.equals("view") )
+    action = ACTION_VIEW;
+  else if( actionString.equals("edit") )
+    action = ACTION_EDIT;
+  else if( actionString.equals("new") )
+    action = ACTION_NEW;
+
+  try {
+    id = Long.valueOf( placeRequest.getParameter("id", null) );
+  } catch( NumberFormatException e ) {
+    id = INVALID_ID;
+  }
+
+  if( action == INVALID_ACTION || id == INVALID_ID && action != ACTION_NEW ) {
+    placeManager.revealErrorPlace( placeRequest.getNameToken() );
+    return;
+  }
 }
 ```
