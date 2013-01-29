@@ -1,7 +1,6 @@
 #Client Action Handlers
 
 #Introduction
-
 Introduced in GWTP 0.5, client action handlers are a powerful way to extend the command pattern.
 
 Unlike "normal" action handlers which are run on the server, and receive requests over gwt-rpc, client action handlers are run on the client before the request is sent over the wire, and can provide a number of benefits :
@@ -13,7 +12,7 @@ Unlike "normal" action handlers which are run on the server, and receive request
 #Client action handlers
 
 ###Example Client Action Handler
-```
+```java
 public class FooRetrieveClientActionHandler extends
   AbstractClientActionHandler<FooRetrieveAction, FooRetrieveResult> {
 
@@ -68,7 +67,7 @@ You need to specify that gwtp should use your registry by:
 
 ###Source code to register client action handlers
 
-```
+```java
 @GinModules({..., ClientDispatchModule.class})
 public interface ClientGinjector extends Ginjector {
   //...
@@ -98,7 +97,7 @@ public class MyClientActionHandlerRegistry extends
 ```
 
 ##Testing Presenters that use client action handlers ==
-```
+```java
 @RunWith(MockitoJUnitRunner.class)
 public class TestMyPresenter {
   @Mock
@@ -275,7 +274,7 @@ public class GeocodeAddressClientActionHandler extends
 ```
 
 ### Testing the Geocoding Example ###
-```
+```java
 @RunWith(MockitoJUnitRunner.class)
 public class MyTest {
   @Mock
