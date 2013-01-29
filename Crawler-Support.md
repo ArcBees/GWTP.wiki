@@ -1,17 +1,14 @@
 #Crawler Support
 
 #Introduction
-
-Since version 0.6, GWTP makes it easy for your website to be crawlable by search engines that follow Google's [http://code.google.com/web/ajaxcrawling/ AJAX crawling] specification, so they can be well-indexed by search engines. This page details how you can do this.
+Since version 0.6, GWTP makes it easy for your website to be crawlable by search engines that follow Google's [AJAX crawling](http://code.google.com/web/ajaxcrawling/) specification, so they can be well-indexed by search engines. This page details how you can do this.
 
 #Before you begin...
+Before you begin, make sure you read [Google's specification](http://code.google.com/web/ajaxcrawling/). In particular, your page's name tokens should all start with a bang (i.e. `http://myapp.myself.com#!homePage` rather than `http://myapp.myself.com#homePage`). Also, you will probably need to add a `<meta name="fragment" content="!">` to your HTML page.
 
-Before you begin, make sure you read [http://code.google.com/web/ajaxcrawling/ Google's specification]. In particular, your page's name tokens should all start with a bang (i.e. `http://myapp.myself.com#!homePage` rather than `http://myapp.myself.com#homePage`). Also, you will probably need to add a `<meta name="fragment" content="!">` to your HTML page.
-
-Once you've read the documentation, take a look at http://hplacedemo.appspot.com/ and try using `_escaped_fragment_` URLs (they may not work all the time since the application is not using !AppEngine "always on"). This application is the deployed version of [http://code.google.com/p/gwt-platform/source/browse/#hg%2Fgwtp-samples%2Fgwtp-sample-hplace gwtp-hplace-sample].
+Once you've read the documentation, take a look at http://hplacedemo.appspot.com/ and try using `_escaped_fragment_` URLs (they may not work all the time since the application is not using !AppEngine "always on"). This application is the deployed version of [gwtp-hplace-sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-hplace).
 
 #Crawl service
-
 In order to make your app crawlable by a search engine you will first need a service that is able to render your page, running any javascript it contains. GWTP makes it trivial to setup such a service on !AppEngine using the `gwtp-crawler-service` project. Once the service is setup it should respond to requests of that form:
 ```
   http://crawlservice.appspot.com/?key=123456&url=http://google.com
@@ -38,7 +35,6 @@ Naturally you'll have to setup your !AppEngine application name and version in `
 (Careful: in the code snippet above you need to bind `com.gwtplatform.crawlerservice.server.ServiceKey` not `com.gwtplatform.crawler.server.ServiceKey`.)
 
 ##Crawler service dependencies
-
 Even though creating your own service is simple, a number of things go on behind the scenes, so you need a few dependencies. If you're using Maven it's really simple, just use this in your POM:
 ```
     <dependencies>
