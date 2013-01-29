@@ -13,6 +13,7 @@ Getting Started<br/>
 
 Features<br/>
 [[Clear Slot]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[Presenter Lifecycle]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[PlaceManager]]<br/>
 
 Advanced Features<br/>
