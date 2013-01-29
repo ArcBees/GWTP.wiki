@@ -109,7 +109,7 @@ When putting files into the resources directory the resources will need to be de
 ```
 
 ##Annotation Processor
-Configuring maven to generate the @annotated classes for the boilerplate generation.
+Configuring maven to generate the @annotated classes for the boilerplate generation. [[Boilerplate-Generation]] goes over this features uses.
 
 * Configure the resources:
 ```
