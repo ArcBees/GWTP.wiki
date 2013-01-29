@@ -1,5 +1,3 @@
-#Maven Pom.xml Integration
-
 ##Latest Version
 [Find the lastest version listed here](https://github.com/ArcBees/GWTP) 
 
