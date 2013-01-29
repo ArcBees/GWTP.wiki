@@ -2,42 +2,59 @@ It is frequent that a presenter requires to fetch information from the server be
 
 Manual reveal gives you greater control over the precise moment at which your presenter is revealed. It can be enabled on any `Presenter` that uses a `ProxyPlace`. Simply override the `useManualReveal()` method to return `true`. Once enabled you will need to make sure you manually reveal your presenter withing it's `prepareFromRequest` method. There are two ways to do this. 
 
-* First start by using `ManualRevealCallback`
+* First add this to the Presenter.
 ```java
-  @Override
-  public void prepareFromRequest(PlaceRequest request) {
-    super.prepareFromRequest(request);
-    dispatcher.execute( new DelayAction(), ManualRevealCallback.create(this,
-        new AsyncCallback<NoResult>() {
-          @Override
-          public void onSuccess(NoResult result) {
-            // Do something with the data
-          }
-          @Override
-          public void onFailure(Throwable caught) {
-            // Display an error message
-          }
-        } ) );
-  }
+@Override
+public boolean useManualReveal() {
+  return true;
+}
 ```
 
-* Alternatively, you can directly call `ProxyPlace.manualReveal()` or `ProxyPlace.manualRevealFailed`. Remember that you *must* call one of these two methods, otherwise your application will remain locked and become unusable. An example of using these methods:
+##Using ManualRevealCallback
+This will allow the callback to reveal the presenter when the callback happens.
+
+* Example using the `ManualRevealCallback`
 ```java
-  @Override
-  public void prepareFromRequest(PlaceRequest request) {
-    super.prepareFromRequest(request);
-    dispatcher.execute( new DelayAction(),
-        new AsyncCallback<NoResult>() {
-          @Override
-          public void onSuccess(NoResult result) {
-            // Do something with the data
-            getProxy.manualReveal(ThePresenter.this);
-          }
-          @Override
-          public void onFailure(Throwable caught) {
-            // Display an error message
-            getProxy.manualRevealFailed();
-          }
-        } );
-  }
+@Override
+public void prepareFromRequest(PlaceRequest request) {
+  super.prepareFromRequest(request);
+  dispatcher.execute( new DelayAction(), ManualRevealCallback.create(this,
+      new AsyncCallback<NoResult>() {
+        @Override
+        public void onSuccess(NoResult result) {
+          // Do something with the data
+        }
+        @Override
+        public void onFailure(Throwable caught) {
+          // Display an error message
+        }
+      } ) );
+}
 ```
+
+##Using manualReveal
+Alternatively, you can directly call `ProxyPlace.manualReveal()` or `ProxyPlace.manualRevealFailed`. 
+
+* Example using `getProxy.manualReveal(ThePresenter.this)`
+```java
+@Override
+public void prepareFromRequest(PlaceRequest request) {
+  super.prepareFromRequest(request);
+  dispatcher.execute( new DelayAction(),
+      new AsyncCallback<NoResult>() {
+        @Override
+        public void onSuccess(NoResult result) {
+          // Do something with the data
+          getProxy.manualReveal(ThePresenter.this);
+        }
+        @Override
+        public void onFailure(Throwable caught) {
+          // Display an error message
+          getProxy.manualRevealFailed();
+        }
+      } );
+}
+```
+
+#FAQ
+* Remember that you *must* call one of these two methods, otherwise your application will remain locked and become unusable. 
