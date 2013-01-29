@@ -186,3 +186,42 @@ Configuring maven to generate the @annotated classes for the boilerplate generat
         </executions>
     </plugin>
 </plugins>
+
+###Eclipse Automated Resource Building
+For the Eclipse users the lifecycle mapping plugin has to be added to the pom.xml. This will allow the Eclipse builder to automatically build the annotated resources when the project builds. Although the project may need to be refreshed so the class shows up. If this plugin is used selecting Project > Clean will update the resources directory. During the first project setup, Maven Update may need to be applied twice so the generated sources directories link up automatically. 
+
+* Include this in the pom for Eclipse workspace building to update resources. *Refresh* by right clicking on project. 
+```xml
+<build>
+    <pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.eclipse.m2e</groupId>
+                <artifactId>lifecycle-mapping</artifactId>
+                <version>1.0.0</version>
+                <configuration>
+                    <lifecycleMappingMetadata>
+                        <pluginExecutions>
+                            
+                            <pluginExecution>
+                                <pluginExecutionFilter>
+                                    <groupId>org.bsc.maven</groupId>
+                                    <artifactId>maven-processor-plugin</artifactId>
+                                    <versionRange>[2.0.5,)</versionRange>
+                                    <goals>
+                                        <goal>generate-sources</goal>
+                                    </goals>
+                                </pluginExecutionFilter>
+                                <action>
+                                    <execute />
+                                </action>
+                            </pluginExecution>
+
+                        </pluginExecutions>
+                    </lifecycleMappingMetadata>
+                </configuration>
+            </plugin>
+        </plugins>
+    </pluginManagement>
+</build>
+```
