@@ -3,9 +3,9 @@
 #Concepts
 This article is like a cookbook, it provides a number of "recipes" (or patterns) that you can use for unit testing.  
 
-_"The driving reason to use Passive View is to enhance testability. With the view reduced to a dumb slave of the controller, you run little risk by not testing the view."_ - Martin Fowler, [http://martinfowler.com/eaaDev/PassiveScreen.html Passive Screen] (a.k.a View)
+_"The driving reason to use Passive View is to enhance testability. With the view reduced to a dumb slave of the controller, you run little risk by not testing the view."_ - Martin Fowler, [Passive Screen](http://martinfowler.com/eaaDev/PassiveScreen.html) (a.k.a View)
 
-_"One of the prime reasons to use Supervising Controller is for testability. Assuming the view is hard to test, by moving any complex logic into the controller, we put the logic in a place that's easier to test."_ - Martin Fowler, [http://martinfowler.com/eaaDev/SupervisingPresenter.html Supervising Controller] (a.k.a Presenter)
+_"One of the prime reasons to use Supervising Controller is for testability. Assuming the view is hard to test, by moving any complex logic into the controller, we put the logic in a place that's easier to test."_ - Martin Fowler, [Supervising Controller](http://martinfowler.com/eaaDev/SupervisingPresenter.html) (a.k.a Presenter)
 
 ![MVP](http://4.bp.blogspot.com/_lUDLhPj-dyg/SYsogEymUWI/AAAAAAAAAB0/CSSLkHiRTMo/s1600/mvp.png")
 
