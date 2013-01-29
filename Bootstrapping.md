@@ -29,7 +29,8 @@ Two methods exist for initializing the client gin modules.
 
 * Defining more than one module add this the `Project.gwt.xml` module.
 ```xml
-<define-configuration-property name="example.ginModules" is-multi-valued="true" />
+<define-configuration-property name="example.ginModules" 
+     is-multi-valued="true" />
 <set-configuration-property name="gin.ginjector.modules"
      value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 <extend-configuration-property name="gin.ginjector.modules" 
