@@ -4,7 +4,7 @@ It's often useful to register part of the state of a presenter in the URL, so th
 When the PlaceManager navigates to the presenter the prepareFromRequest(PlaceRequest request) is called. This is the time to get the url parameters.
 
 * Example:
-```
+```java
 @Override
 public void prepareFromRequest(PlaceRequest request) {
   super.prepareFromRequest(request);
@@ -13,7 +13,7 @@ public void prepareFromRequest(PlaceRequest request) {
 ```
 
 * Example:
-```
+```java
 @Override
 public void prepareFromRequest(PlaceRequest placeRequest) {
   super.prepareFromRequest(placeRequest);
