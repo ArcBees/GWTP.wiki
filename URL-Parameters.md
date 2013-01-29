@@ -50,11 +50,12 @@ This describes how to setup a PlaceRequest with URL Parameters and then navigate
 
 * First inject the PlaceManager into the constructor and assign it to a class field.
 ```java
+private final PlaceManager placeManager;
+
 @Inject
 public HomePagePresenter(final EventBus eventBus, final MyView view, final MyProxy proxy,
         final DispatchAsync dispatcher, final PlaceManager placeManager) {
     super(eventBus, view, proxy, ApplicationPresenter.TYPE_SetMainContent);
-
     this.dispatcher = dispatcher;
     this.placeManager = placeManager;
 }
@@ -66,7 +67,6 @@ private void goSomeWhere() {
   PlaceRequest request = new PlaceRequest("nameToken")
     .with("key", "value")
     .with("key2", "value2");
-  
   placeManager.revealPlace(request);
 }
 ```
