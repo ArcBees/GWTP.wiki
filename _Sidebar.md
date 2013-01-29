@@ -1,6 +1,5 @@
 About<br/>
 [[Overview of the library]]<br/>
-[[Jar Descriptions]]<br/>
 [[License]]<br/>
 
 Download<br/>
