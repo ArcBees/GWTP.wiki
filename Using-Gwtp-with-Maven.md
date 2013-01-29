@@ -106,3 +106,25 @@ If you're using gwtp-all (or gwtp-dispatch-server in GWTP 0.5.1 or earlier) you 
   </exclusions> 
 </dependency>
 ```
+
+##Resources
+When putting files into the resources directory the resources will need to be defined in the pom.xml.
+
+* Describe the resource directories something like this:
+```
+<resources>
+    <resource>
+        <directory>src/main/resources</directory>
+    </resource>
+</resources>
+
+<testResources>
+    <testResource>
+        <directory>src/test/resources</directory>
+        <includes>
+            <include>**/*.properties</include>
+            <include>**/*.feature</include>
+        </includes>
+    </testResource>
+</testResources>
+```
