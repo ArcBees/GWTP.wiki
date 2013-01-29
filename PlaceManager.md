@@ -1,11 +1,14 @@
 About the PlaceManager...
 
-##DefaultPlace
+#Annotations
 
-##ErrorPlace
+##@DefaultPlace
 
-##UnauthorizedPlace
+##@ErrorPlace
 
+##@UnauthorizedPlace
+
+#Presenter Calls
 
 ##prepareFromRequest
 When the PlaceManager navigates to the presenter the prepareFromRequest(PlaceRequest request) is called. 
