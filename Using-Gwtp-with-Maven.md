@@ -1,7 +1,9 @@
+#Maven Pom.xml Integration
+
 ##Latest Version
 [Find the lastest version listed here](https://github.com/ArcBees/GWTP) 
 
-## Introduction
+##GWTP Dependencies
 To enable GWTP in your pom.xml add the dependencies below. For more information on the available components see [library overview](https://github.com/ArcBees/GWTP/wiki/Overview-of-the-library). Define the `${gwtp.version}` property in your POM `<properties>`.
 
 * Properties:
