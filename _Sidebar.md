@@ -1,10 +1,10 @@
 About<br/>
 [[Overview of the library]]<br/>
+[[Jar Descriptions]]<br/>
 [[License]]<br/>
 
 Download<br/>
 [[Maven Configuration]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[Description of individual jars]]<br/>
 
 Getting Started<br/>
 [[Project Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
