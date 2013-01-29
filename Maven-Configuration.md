@@ -186,6 +186,7 @@ Configuring maven to generate the @annotated classes for the boilerplate generat
         </executions>
     </plugin>
 </plugins>
+```
 
 ###Eclipse Automated Resource Building
 For the Eclipse users the lifecycle mapping plugin has to be added to the pom.xml. This will allow the Eclipse builder to automatically build the annotated resources when the project builds. Although the project may need to be refreshed so the class shows up. If this plugin is used selecting Project > Clean will update the resources directory. During the first project setup, Maven Update may need to be applied twice so the generated sources directories link up automatically. 
