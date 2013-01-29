@@ -29,13 +29,24 @@ Two methods exist for initializing the client gin modules.
 
 * Defining more than one module add this the `Project.gwt.xml` module.
 ```xml
+<set-configuration-property name="gin.ginjector.modules"
+     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
+<extend-configuration-property name="gin.ginjector.modules" 
+     value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
+```
+
+* If defining more than extended module use the `is-multi-valued=true`
+```xml
 <define-configuration-property name="example.ginModules" 
      is-multi-valued="true" />
 <set-configuration-property name="gin.ginjector.modules"
      value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 <extend-configuration-property name="gin.ginjector.modules" 
      value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
+<extend-configuration-property name="gin.ginjector.modules" 
+     value="com.gwtplatform.dispatch.client.gin.SomeOtherModule"/>
 ```
+
 
 ##EntryPoint
 GWTP makes bootstrapping initialization even easier by taking care of the `EntryPoint`. This standardizes the application startup allowing the developer to concentrate more on the business logic.
