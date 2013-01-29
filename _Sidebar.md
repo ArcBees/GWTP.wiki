@@ -8,7 +8,7 @@ Download<br/>
 Getting Started<br/>
 [[Project Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Bootstrapping]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[View Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[Presenter View Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Getting started]]<br/>
 
 Features<br/>
