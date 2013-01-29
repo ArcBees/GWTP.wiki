@@ -64,25 +64,22 @@ To enable GWTP in your pom.xml add the dependencies below. For more information 
 ```
 
 ## Snapshots
-Snapshots of the current version are regularly deployed. If you want to use it then add the sonatype snapshot repository to your project:
+Snapshots of the current version are regularly deployed. If you want to try the bleeding edge changes use the snapshot dependencies. 
 
-* Using snapshot dependencies:
+* Using snapshot dependencies looks like this. Get the lastest snapshot version from [here](https://github.com/ArcBees/GWTP).
 ```xml
-  <repositories>
-      <repository>
-          <id>sonatype.snapshots</id>
-          <name>Sonatype snapshot repository</name>
-          <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
-          <layout>default</layout>
-      </repository>
-  </repositories>
-```
+<properties>
+    <gwtp.version>0.8-beta-1-SNAPSHOT</gwtp.version>
+</properties>
 
-* and make sure you depend on the GWTP snapshot version:
-```xml
-  <properties>
-      <gwtp.version>0.8-SNAPSHOT</gwtp.version>
-  </properties>
+<repositories>
+    <repository>
+        <id>sonatype.snapshots</id>
+        <name>Sonatype snapshot repository</name>
+        <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+        <layout>default</layout>
+    </repository>
+</repositories>
 ```
 
 ##Resources
