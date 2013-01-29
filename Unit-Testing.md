@@ -7,7 +7,7 @@ _"The driving reason to use Passive View is to enhance testability. With the vie
 
 _"One of the prime reasons to use Supervising Controller is for testability. Assuming the view is hard to test, by moving any complex logic into the controller, we put the logic in a place that's easier to test."_ - Martin Fowler, [http://martinfowler.com/eaaDev/SupervisingPresenter.html Supervising Controller] (a.k.a Presenter)
 
-http://4.bp.blogspot.com/_lUDLhPj-dyg/SYsogEymUWI/AAAAAAAAAB0/CSSLkHiRTMo/s1600/mvp.png
+![MVP](http://4.bp.blogspot.com/_lUDLhPj-dyg/SYsogEymUWI/AAAAAAAAAB0/CSSLkHiRTMo/s1600/mvp.png")
 
 #Presenter Unit Testing
 The samples in this article refer to requires gwt-0.4 or later. 
