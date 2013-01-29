@@ -78,60 +78,9 @@ If you want to minimize the size of your jars it's possible to cherry-pick the c
 At this point, your application should compile without build errors and you should be able to run it. It's time to start writing code!
 
 ## Your first View
-
-In a GWTP application, all pages correspond to a Presenter-Proxy-View triplet. Your first step should therefore be to build a View. Create a new `MainPageView` class and have it inherit from `ViewImpl`. Make your class injectable by google-gin by marking its constructor with the `@Inject` annotation.
-
-If you take a look at !PuzzleBazar views (i.e. `UserSettingsGeneralView`) you will see that all the widgets are created in the view's constructor (through `UiBinder` in this case). This is a good way of creating your view's layout, and it will not slow your application since this constructor is only invoked when the view is first displayed.
-
-Once you have created your widgets, you will need to place them in a panel so that there is a single widget containing your entire view. Your `MainPageView` class needs to implement the method `asWidget`, which is responsible for returning the widget corresponding to that view. Here is a sample view class:
-
-```java
-public class MainPageView extends ViewImpl
-implements MainPagePresenter.MyView {
-
-  private static String html =
-    "<h1>Web Application Starter Project</h1>\n" +
-    "<table align=\"center\">\n" +
-    "  <tr>\n" +
-    "    <td colspan=\"2\" style=\"font-weight:bold;\">Please enter your name:</td>\n" +
-    "  </tr>\n" +
-    "  <tr>\n" +
-    "    <td id=\"nameFieldContainer\"></td>\n" +
-    "    <td id=\"sendButtonContainer\"></td>\n" +
-    "  </tr>\n" +
-    "  <tr>\n" +
-    "    <td colspan=\"2\" style=\"color:red;\" id=\"errorLabelContainer\"></td>\n" +
-    "  </tr>\n" +
-    "</table>\n";
-    
-  HTMLPanel panel = new HTMLPanel(html);
-  
-  @Inject
-  public MainPageView() {
-    final Button sendButton = new Button("Send");
-    final TextBox nameField = new TextBox();
-    nameField.setText("GWT User");
-    final Label errorLabel = new Label();
-
-    // We can add style names to widgets
-    sendButton.addStyleName("sendButton");
-
-    // Add the nameField and sendButton to the RootPanel
-    // Use RootPanel.get() to get the entire body element
-    panel.add(nameField, "nameFieldContainer");
-    panel.add(sendButton, "sendButtonContainer");
-    panel.add(errorLabel, "errorLabelContainer");
-  }
-  
-  @Override
-  public Widget asWidget() {
-    return panel;
-  }
-}
-```
+To create a the first view visit [[Presenter View Creation]].
 
 ## Your first Presenter
-
 Now that you have a View, you can start working on an associated Presenter. Create `MainPagePresenter` with `Presenter<MainPagePresenter.MyView, MainPagePresenter.MyProxy>` as a superclass. This means you have to define the inner interfaces `MyView` and `MyProxy`. We'll look at the proxy in more details later, but for now just add this to your class:
 ```java
   public interface MyView extends View {}
