@@ -27,7 +27,7 @@ Manual reveal gives you greater control over the precise moment at which your pr
   public void prepareFromRequest(PlaceRequest request) {
     super.prepareFromRequest(request);
     dispatcher.execute( new DelayAction(),
-        new AsyncCallback<NoResult>(){
+        new AsyncCallback<NoResult>() {
           @Override
           public void onSuccess(NoResult result) {
             // Do something with the data
