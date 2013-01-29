@@ -10,7 +10,7 @@
  * [Complex example](#complexexample)
 * [Configuring your build environment](#buildenvironment)
  * [Maven](#maven)
- * [Eclipse Manual](#eclipseManual)
+ * [Eclipse](#eclipse)
  * [Ant](#ant)
 
 # <a id="introduction"></a>Introduction
@@ -158,8 +158,8 @@ Maven can easily generate the sources for the project.
 * [[Maven Configuration]] - see maven configuration options on how to configure maven.
 * Then run `mvn generate-sources` to generate the sources.
 
-## <a id="eclipseManual"></a>Eclipse Manual Annotation Processing
-In Eclipse, the annotation processor kicks in as soon as you save the file you're working on and incrementally changes only the required files. 
+## <a id="eclipse"></a>Eclipse Annotation Processing
+In Eclipse, the annotation processor kicks in as soon as you save the file you're working on and incrementally changes only the required files. Another method exists by using the Eclipse lifecycle mapping. If the lifecycle mapping is used, the annotation processor doesn't have to be setup. Find out more in the [[Maven Configuration]] on how to setup the annotation processing with out touching eclipse properties. 
 
 To enable GWTP annotation processing in eclipse: 
 * Open the properties for your project
