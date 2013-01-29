@@ -3,7 +3,7 @@ About<br/>
 [[License]]<br/>
 
 Download<br/>
-[[Maven Configuration]]<br/>
+[[Maven Configuration]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Description of individual jars]]<br/>
 
 Getting Started<br/>
