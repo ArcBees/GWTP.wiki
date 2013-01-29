@@ -7,6 +7,7 @@ This describes the Presenter's lifecycle. Five lifecycle events occur during the
 @Override
 protected void onBind() {
   super.onBind();
+  //... do something in presenter
 }
 ```
 
@@ -17,6 +18,7 @@ protected void onBind() {
 @Override
 protected void onUnbind() {
   super.onUnbind();
+  //... do something in presenter
 }
 ```
 
@@ -26,8 +28,8 @@ protected void onUnbind() {
 ```
 @Override
 protected void onReveal() {
-    super.onReveal();
-    //... do something in presenter
+  super.onReveal();
+  //... do something in presenter
 }
 ```
 
@@ -38,6 +40,7 @@ protected void onReveal() {
 @Override
 protected void onHide() {
   super.onHide();
+  //... do something in presenter
 }
 ```
 
@@ -48,5 +51,6 @@ protected void onHide() {
 @Override
 protected void onReset() {
   super.onReset();
+  //... do something in presenter
 }
 ```
