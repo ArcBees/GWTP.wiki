@@ -12,7 +12,7 @@ Getting Started<br/>
 [[Getting started]]<br/>
 
 Features<br/>
-[[Clear Slot]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[Presenter Clear Slot]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Presenter Lifecycle]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Presenter Manual Reveal]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[URL Parameters]] <font color="red"><strong><i>new</i></strong></font><br/>

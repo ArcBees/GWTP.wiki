@@ -1,4 +1,4 @@
-#Clearing a Slot
+#Clearing a Presenter's Slot
 If you want to clear a child or nested presenter call cearSlot(slot). 
  
 ##Presenter
