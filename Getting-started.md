@@ -41,7 +41,7 @@ Another example of web-page-like applications built with GWTP is [ArcBees websit
 This section explains how to setup your first GWTP project within Eclipse. If you're only interested in browsing the sample source code, [http://code.google.com/p/gwt-platform/wiki/GettingStarted#Using_GWTP skip right to the next section] where we take you on a step-by-step journey through the basic features of GWTP. 
 
 ## <a id="create"></a>Creating a GWTP project
-Find the [[Project Creation]] notes for both IntelliJ IDEA and Eclipse [here](https://github.com/ArcBees/GWTP/wiki/Project-Creation);
+Find the [[Project Creation]] notes for both IntelliJ IDEA and Eclipse [here](https://github.com/ArcBees/GWTP/wiki/Project-Creation).
 
 [Back to top](#top)
 
