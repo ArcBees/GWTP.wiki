@@ -1,5 +1,13 @@
 #Release Notes
 
+#Version 1.0-RC-1
+ * Code formatting to 4 spaces
+ * Enhance Bootstrapping
+ * More documentation added to wiki
+ * @Bootstrap working great
+ * @PreBootstrap working great
+ * MVPEntryPoint working great
+
 #Version 0.8-beta-1
  * Started beta line as we're near an official release
  * Enhancements to the Ginjector generation
