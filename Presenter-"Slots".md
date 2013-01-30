@@ -1,9 +1,40 @@
 Presenters in GWTP have a concept of slots. Slots are basically placeholder where the child presenters are put and associated to that parent presenter. GWTP is using setInSlot in it's hierarchy while revealing the presenters and a recursive strategy is used to call each lifecycle methods in the nested presenters hierarchy defined.
 
-##Adding a Presenter using setInSlot(presenter)
+##addToSlot(presenter) - Adding Presenter
+To add presenter with in a presenter, define the presenter slot in the parent presenter and override the view's slot method `addToSlot(...)` so that when the slot is added. 
+
+* Example of `addToSlot(presenter)` in the presenter:
+```java
+// In the Presenter
+// Define a slot name for presenter
+private Object Type_MyPresenterSlot = new Object();
+
+//...
+
+private void displayMyPresenter() {
+  // To instantiate presenter, use a factory or inject it the through constructor
+  PresenterWidget instantiatedPresenter = //...
+  addToSlot(Type_MyPresenter, instantiatedPresenter);
+}
+```
+
+* Example of the `addToSlot(presenter)` in the view:
+```java
+// In the view
+@Override
+public void addToSlot(Object slot, Widget content) {
+  if (slot == ApplicationPresenter.TYPE_SetMainContent) {
+    main.setWidget(content);
+  } else {
+    super.addToSlot(slot, content);
+  }
+}
+```
+
+##setInSlot(presenter) - Adding Presenter
 `setInSlot()` is a method used by GWTP in it's lifecycle to set the widget hierarchy that has to be shown to the user. Each time setInSlot is called, it will replace the previous presenter that was assigned to that slot. When a presenter is "replaced", it means that it's removed from the presenter child hierarchy and no lifecycle methods will be called on this removed presenter.
 
-* Example of `setInSlot(...)`:
+* Example of `setInSlot(presenter)`:
 ```java
 @Override
 public void setInSlot(Object slot, Widget content) {
@@ -15,21 +46,35 @@ public void setInSlot(Object slot, Widget content) {
 }
 ```
 
-##Clearing a Presenter's Slot using clearSlot
+##removeFromSlot(presenter) - Removing Presenter
+
+* Example of `removeFromSlot(presenter)`:
+```java
+@Override
+public void removeFromSlot(Object slot, Widget content) {
+  if (slot == ApplicationPresenter.TYPE_SetMainContent) {
+    main.remove(content);
+  } else {
+    super.addToSlot(slot, content);
+  }
+}
+```
+
+##clearSlot(presenter) - Clears Presenters
 To clear a child or nested presenter call `clearSlot(slot)`. Remember that calling clearSlot will in turn call setInSlot in the view with a "null" content. This will allow you to remove the widget from a specific panel that is coupled with a slot.
 
 * clearSlot is rarely used and ask yourself the question if the scenario you're in isn't something where a addToSlot and removeFromSlot would be more appropriate.
 
-* Call clearSlot(...) in the presenter
-```
+* Call `clearSlot(presenter)` in the presenter:
+```java
 // In the presenter
 private void clearChildPresenter() {
   clear(Type_MyItems);
 }
 ```
 
-* And add the slot == Presenter && content == null
-```
+* And add the `slot == Presenter && content == null`:
+```java
 // In the view
 @Override
 public void setInSlot(Object slot, Widget content) {
