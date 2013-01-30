@@ -1,7 +1,7 @@
 Presenters in GWTP have a concept of slots. Slots are basically placeholder where the child presenters are put and associated to that parent presenter. GWTP is using setInSlot in it's hierarchy while revealing the presenters and a recursive strategy is used to call each lifecycle methods in the nested presenters hierarchy defined.
 
 ##addToSlot(presenter) - Adding Presenter
-To add presenter with in a presenter, define the presenter slot in the parent presenter and override the view's slot method `addToSlot(...)` so that when the slot is added. 
+Add presenter with in a presenter, define the presenter slot in the parent presenter and override the view's slot method `addToSlot(...)` so that when the slot is added. 
 
 * Example of `addToSlot(presenter)` in the presenter:
 ```java
@@ -12,7 +12,7 @@ private Object Type_MyPresenterSlot = new Object();
 //...
 
 private void displayMyPresenter() {
-  // To instantiate presenter, use a factory or inject it the through constructor
+  // Instantiate presenter, use a factory or inject it the through constructor
   PresenterWidget instantiatedPresenter = //...
   addToSlot(Type_MyPresenter, instantiatedPresenter);
 }
@@ -91,19 +91,24 @@ public void setInSlot(Object slot, Widget content) {
 ```
 
 ##clearSlot(presenter) - Clears Presenters
-To clear a child or nested presenter call `clearSlot(slot)`. Remember that calling clearSlot will in turn call setInSlot in the view with a "null" content. This will allow you to remove the widget from a specific panel that is coupled with a slot.
+Clear a child or nested presenter call `clearSlot(slot)`. Remember that calling clearSlot will in turn call setInSlot in the view with a "null" content. This will allow you to remove the widget from a specific panel that is coupled with a slot.
 
 * clearSlot is rarely used and ask yourself the question if the scenario you're in isn't something where a addToSlot and removeFromSlot would be more appropriate.
 
 * Call `clearSlot(presenter)` in the presenter:
 ```java
 // In the presenter
+// Name of the slot
+private Object Type_MyItems = new Object();
+
+//...
+
 private void clearChildPresenter() {
   clear(Type_MyItems);
 }
 ```
 
-* And add the `slot == Presenter && content == null`:
+* And add the `slot == Presenter && content == null` in the view:
 ```java
 // In the view
 @Override
