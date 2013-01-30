@@ -30,7 +30,7 @@ private void clearChildPresenter() {
 
 * And add the slot == Presenter && content == null
 ```
-// In the View
+// In the view
 @Override
 public void setInSlot(Object slot, Widget content) {
   if (slot == HomePagePresenter.Type_MyItems && content == null) {
