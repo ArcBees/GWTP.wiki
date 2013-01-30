@@ -43,6 +43,7 @@ private Object Type_MyPresenterSlot = new Object();
 //...
 
 private void displayMyPresenter() {
+  // Instantiate a presenter, use a factory or inject it the through constructor
   PresenterWidget instantiatedPresenter = null;
   removeFromSlot(Type_MyPresenter, instantiatedPresenter);
 }
