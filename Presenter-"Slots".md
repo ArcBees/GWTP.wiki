@@ -1,3 +1,5 @@
+Presenters in GWTP have a concept of slots. Slots are basically placeholder where you put the child presenters associated to that parent presenter. GWTP is using setInSlot in it's hierarchy while revealing the presenters and a recursive strategy is used to call each lifecycle methods in the nested presenters hierarchy defined.
+
 ##Adding a presenter through setInSlot(presenter)
 setInSlot is a method used by GWTP in it's lifecycle to set the widget hierarchy that has to be shown to the user. Each time setInSlot is called, it will replace the previous presenter that was assigned to that slot. When a presenter is "replaced", it means that it's removed from the presenter child hierarchy and no lifecycle methods will be called on this removed presenter.
 
