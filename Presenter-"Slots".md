@@ -31,24 +31,24 @@ public void addToSlot(Object slot, Widget content) {
 }
 ```
 
-##setInSlot(presenter) - Adding Presenter
-`setInSlot()` is a method used by GWTP in it's lifecycle to set the widget hierarchy that has to be shown to the user. Each time setInSlot is called, it will replace the previous presenter that was assigned to that slot. When a presenter is "replaced", it means that it's removed from the presenter child hierarchy and no lifecycle methods will be called on this removed presenter.
+##removeFromSlot(presenter) - Removing Presenter
+When removing a presenter. 
 
-* Example of `setInSlot(presenter)`:
+* Example in of `removeFromSlot(presenter)` in the presenter:
 ```java
-@Override
-public void setInSlot(Object slot, Widget content) {
-  if (slot == HomePagePresenter.Type_MyItems) {
-    panel.setWidget(content);
-  } else {
-    super.setInSlot(slot, content);
-  }
+// In the Presenter
+// Define a slot name for presenter
+private Object Type_MyPresenterSlot = new Object();
+
+//...
+
+private void displayMyPresenter() {
+  PresenterWidget instantiatedPresenter = null;
+  removeFromSlot(Type_MyPresenter, instantiatedPresenter);
 }
 ```
 
-##removeFromSlot(presenter) - Removing Presenter
-
-* Example of `removeFromSlot(presenter)`:
+* Example of `removeFromSlot(presenter)` in the view:
 ```java
 @Override
 public void removeFromSlot(Object slot, Widget content) {
@@ -56,6 +56,36 @@ public void removeFromSlot(Object slot, Widget content) {
     main.remove(content);
   } else {
     super.addToSlot(slot, content);
+  }
+}
+```
+
+##setInSlot(presenter) - Adding Presenter
+`setInSlot()` is a method used by GWTP in it's lifecycle to set the widget hierarchy that has to be shown to the user. Each time setInSlot is called, it will replace the previous presenter that was assigned to that slot. When a presenter is "replaced", it means that it's removed from the presenter child hierarchy and no lifecycle methods will be called on this removed presenter.
+
+* Example of `setInSlot(presenter)` in the presenter:
+```java
+// In the Presenter
+// Define a slot name for presenter
+private Object Type_MyPresenterSlot = new Object();
+
+//...
+
+private void displayMyPresenter() {
+  PresenterWidget instantiatedPresenter = null;
+  setInSlot(Type_MyPresenter, instantiatedPresenter);
+}
+```
+
+* Example of `setInSlot(presenter)` in the view:
+```java
+// In the view
+@Override
+public void setInSlot(Object slot, Widget content) {
+  if (slot == HomePagePresenter.Type_MyItems) {
+    panel.setWidget(content);
+  } else {
+    super.setInSlot(slot, content);
   }
 }
 ```
