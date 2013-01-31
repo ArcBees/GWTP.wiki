@@ -135,6 +135,7 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
     <webappDirectory>${project.build.directory}/${project.build.finalName}</webappDirectory>
 
     <!-- When using Google App Engine include this -->
+    <gae.version>1.7.4</gae.version>
     <gae.home>
         ${settings.localRepository}/com/google/appengine/appengine-java-sdk/${gae.version}/appengine-java-sdk-${gae.version}
     </gae.home>
