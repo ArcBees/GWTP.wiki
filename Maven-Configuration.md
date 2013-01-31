@@ -1,6 +1,9 @@
 ##Latest Version
 [Find the lastest version listed here](https://github.com/ArcBees/GWTP) 
 
+##Archetypes
+Quickly start up a project with an GWTP Archetype or project template. Find them [here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes).
+
 ##GWTP Dependencies
 To enable GWTP in your pom.xml add the dependencies below. For more information on the available components see [library overview](https://github.com/ArcBees/GWTP/wiki/Overview-of-the-library). Define the `${gwtp.version}` property in your POM `<properties>`.
 
