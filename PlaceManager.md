@@ -1,17 +1,4 @@
-About the PlaceManager...
-
-#Setup
-
-##Initializing PlaceManager
-Bind the PlaceManager
-
-#Annotations
-
-##@DefaultPlace
-
-##@ErrorPlace
-
-##@UnauthorizedPlace
+About the PlaceManager... More notes coming soon. 
 
 ##Builtin DefaultPlaceManager
 Binding the `DefaultModule()` will initialize the `DefaultPlaceManager`. But its important to note that the default places have to be bound for `@DefaultPlace`, `@ErrorPlace` and `@UnauthorizedPlace`. 
