@@ -2,13 +2,14 @@
 
 #Version 1.0-RC-1
  * Code formatting to 4 spaces
- * Enhance Bootstrapping
+ * Enhanced Bootstrapping
  * More documentation added to wiki
  * @Bootstrap working great
  * @PreBootstrap working great
  * MVPEntryPoint working great
  * ViewImpl change, by adding widget to it. Allows for initWidget(widget...)  
  * Default annotations added @DefaultPlace, @ErrorPlace, @UnauthorizedPlace
+ * Uber jar removed gwtp-all. [[Maven Configuration]] enhanced. 
 
 #Version 0.8-beta-1
  * Started beta line as we're near an official release
