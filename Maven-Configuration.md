@@ -227,7 +227,7 @@ The Google App Engine plugin can automatically run App Engine and deploy it to A
             <splitJars>true</splitJars>
         </configuration>
         <executions>
-            <!-- First time GAE Users, run 'mvn gae:unpack' -->
+            <!-- First time GAE users, run 'mvn gae:unpack' -->
             <execution>
                 <id>install-server-jar</id>
                 <phase>validate</phase>
