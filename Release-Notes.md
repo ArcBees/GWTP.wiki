@@ -10,6 +10,7 @@
  * ViewImpl change, by adding widget to it. Allows for initWidget(widget...)  
  * Default annotations added @DefaultPlace, @ErrorPlace, @UnauthorizedPlace
  * [[Maven Configuration]] enhanced. 
+ * Ginjector collision fixed.
 
 #Version 0.8-beta-1,2
  * Started beta line as we're near an official release
