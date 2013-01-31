@@ -195,7 +195,7 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 </plugins>
 ```
 
-##Google App Engine Plugin
+##Google App Engine Maven Plugin
 The Google App Engine plugin can automatically run App Engine and deploy it to App Engine. Google is also developing maven plugin but as of yet it doesn't cover all the lifecycle features wanted. To find out more about this plugin see the docs [here](https://github.com/maven-gae-plugin/maven-gae-plugin).
 
 * `mvn gae:run` runs the GAE application.
