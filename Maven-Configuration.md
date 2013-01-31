@@ -91,13 +91,89 @@ For those who want to download the dependencies manually in a easy fashion this 
 * run 'mvn package' in the pom.xml directory.
 * copy the jars wanted from the target/project/WEB-INF/lib directory to the desired location.
 
+#GWT Maven Plugin Configuration
+
+##GWT Testing
+The goal is to skip GWT Test when running `mvn test` and test GWT tests during `mvn integration-test`. To configure the goals to do that maven-surefire-plugin has to be told to skip the GwtTests. It's far faster to use GwtTestSuite to test multiple tests and recommend switching out GwtTest to GwtTestSuite when runing the suite. 
+
+* Plugin configuration to skip GWT tests during Junit testing.
+```xml
+<plugins>
+    <!-- JUnit Testing - skip *.GwtTest cases -->
+    <!-- 'mvn test' - runs the Jukito tests -->
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${maven-surefire-plugin.version}</version>
+        <configuration>
+            <includes>
+                <include>**/*Test.java</include>
+            </includes>
+            <excludes>
+                <exclude>**/*GwtTest.java</exclude>
+            </excludes>
+        </configuration>
+    </plugin>
+</plugins>
+```
+
+##GWT Plugin
+Setup the GWT Maven plugin can be done like the below configuration. This configuration cumulates the most common configuration options for the GWT plugin. It's important to note that when testing with multiple GWTTestCases its faster to switch out running individual tests with running a test suite. For more information on this maven plugin see the docs [here](http://mojo.codehaus.org/gwt-maven-plugin/).
+
+* Plugin configuration doesn't have to include all these options, but the cumulation should help with the plugin setup.
+* `mvn gwt:test` is the same as `mvn integration-test` if the above JUnit configuration is done.
+* `mvn gwt:run` will run web mode from the terminal.
+* `mvn gwt:debug` will run hosted mode from the terminal.
+* `mvn integration-test` will run the gwt tests cases. 
+```xml
+<plugins>
+    <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>gwt-maven-plugin</artifactId>
+        <version>${gwt.version}</version>
+        <configuration>
+            <strict>true</strict>
+            <testTimeOut>180</testTimeOut>
+            <!-- With multiple tests use GwtTestSuite.java for speed -->
+            <includes>**/*GwtTest.java</includes>
+            <!-- <includes>**/*GwtTestSuite.java</includes> -->
+            <mode>htmlunit</mode>
+    
+            <extraJvmArgs>-Xss1024k -Xmx1024m -XX:MaxPermSize=256m</extraJvmArgs>
+            <logLevel>INFO</logLevel>
+            <style>${gwt.style}</style>
+    
+            <copyWebapp>true</copyWebapp>
+            <hostedWebapp>${webappDirectory}</hostedWebapp>
+    
+            <server>com.google.appengine.tools.development.gwt.AppEngineLauncher</server>
+            <appEngineVersion>${gae.version}</appEngineVersion>
+            <appEngineHome>${gae.home}</appEngineHome>
+            <extraJvmArgs>-Dappengine.sdk.root=${gae.home}</extraJvmArgs>
+    
+            <runTarget>Project.html</runTarget>
+            <module>com.arcbees.project.Project</module>
+        </configuration>
+        <executions>
+            <execution>
+                <goals>
+                    <goal>resources</goal>
+                    <goal>test</goal>
+                    <goal>compile</goal>
+                </goals>
+            </execution>
+        </executions>
+    </plugin>
+</plugins>
+```
+
 #Custom Pom Configuration Options
 
 ##Resources
 When putting files into the resources directory the resources will need to be defined in the pom.xml.
 
 * Describe the resource directories something like this:
-```
+```xml
 <build>
     <resources>
         <resource>
@@ -121,7 +197,7 @@ When putting files into the resources directory the resources will need to be de
 Configuring maven to generate the @annotated classes for the boilerplate generation. [[Boilerplate-Generation]] goes over this features uses.
 
 * Configure the resources:
-```
+```xml
 <build>
     <resources>
         <resource>
@@ -138,7 +214,7 @@ Configuring maven to generate the @annotated classes for the boilerplate generat
 ```
 
 * Add the processor dependency:
-```
+```xml
 <dependency>
     <groupId>com.gwtplatform</groupId>
     <artifactId>gwtp-processors</artifactId>
@@ -148,7 +224,7 @@ Configuring maven to generate the @annotated classes for the boilerplate generat
 ```
 
 * Wire up the annotation processor plugin to run when `mvn clean generate-sources` is ran. Or use `mvn clean package`.
-```
+```xml
 <plugins>
      <!-- Run annotation processors on src/home/java sources -->
     <plugin>
