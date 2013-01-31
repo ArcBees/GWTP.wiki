@@ -1,14 +1,14 @@
 #Release Notes
 
 #Version 1.0-RC-1 (1/30/2013)
- * Code formatting to 4 spaces
- * Enhanced Bootstrapping
- * More documentation added to wiki
- * @Bootstrap working great
- * @PreBootstrap working great
- * MVPEntryPoint working great
- * ViewImpl change, by adding widget to it. Allows for initWidget(widget...)  
- * Default annotations added @DefaultPlace, @ErrorPlace, @UnauthorizedPlace
+ * Code formatting to 4 spaces.
+ * Enhanced Bootstrapping.
+ * More documentation added to wiki.
+ * @Bootstrap working great.
+ * @PreBootstrap working great.
+ * MVPEntryPoint working great.
+ * ViewImpl change, by adding widget to it. Allows for initWidget(widget...).
+ * Default annotations added @DefaultPlace, @ErrorPlace, @UnauthorizedPlace.
  * [[Maven Configuration]] enhanced. 
  * Ginjector collision fixed.
 
