@@ -199,7 +199,7 @@ The Google App Engine plugin can automatically run App Engine and deploy it to A
 * `mvn gae:deploy` deploys to GAE.
 * `mvn gae:unpack` will setup the library directory. This is a need for first time users!
 
-* Note that for deploying the username and password can be stored in the ~/.m2/settings.xml file. 
+* For automatic deployments the username and password can be stored in the ~/.m2/settings.xml file. 
 ```xml
 <!-- Appengine Credentials -->
 <server>
