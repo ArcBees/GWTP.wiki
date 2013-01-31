@@ -4,10 +4,8 @@
  * Code formatting to 4 spaces.
  * Enhanced Bootstrapping.
  * More documentation added to wiki.
- * @Bootstrap working great.
- * @PreBootstrap working great.
- * MVPEntryPoint working great.
  * ViewImpl change, by adding widget to it. Allows for initWidget(widget...).
+ * You can now use the DefaultPlaceManager instead of your own.
  * Default annotations added @DefaultPlace, @ErrorPlace, @UnauthorizedPlace.
  * [[Maven Configuration]] enhanced. 
  * Ginjector collision fixed.
