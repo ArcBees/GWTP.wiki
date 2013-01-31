@@ -11,7 +11,7 @@
  * Default annotations added @DefaultPlace, @ErrorPlace, @UnauthorizedPlace
  * Uber jar gwtp-all removed. [[Maven Configuration]] enhanced. 
 
-#Version 0.8-beta-1
+#Version 0.8-beta-1,2
  * Started beta line as we're near an official release
  * Enhancements to the Ginjector generation
  * Annotated Bootstrapper
