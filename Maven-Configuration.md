@@ -7,7 +7,7 @@ To enable GWTP in your pom.xml add the dependencies below. For more information 
 * Properties:
 ```xml
 <properties>
-    <gwtp.version>0.8-beta-1</gwtp.version>
+    <gwtp.version>1.0-RC-1</gwtp.version>
 </properties>
 ```
 
@@ -69,7 +69,7 @@ Snapshots of the current version are regularly deployed. If you want to try the 
 * Using snapshot dependencies looks like this. Get the lastest snapshot version from [here](https://github.com/ArcBees/GWTP).
 ```xml
 <properties>
-    <gwtp.version>0.8-beta-1-SNAPSHOT</gwtp.version>
+    <gwtp.version>1.0-RC-2-SNAPSHOT</gwtp.version>
 </properties>
 
 <repositories>
