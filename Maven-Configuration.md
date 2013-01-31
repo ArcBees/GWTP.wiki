@@ -126,6 +126,26 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 * `mvn gwt:debug` will run hosted mode from the terminal.
 * `mvn integration-test` will run the gwt tests cases. 
 * Heap space errors often occur with large projects with many dependencies. Below the configuration allows for larger dependency collections by increasing the heap. The default is 512m.
+
+* GWT property configuration
+```xml
+<properties>
+    <gwt.version>2.5.0</gwt.version>
+    <gwt-maven-plugin.version>2.5.0</gwt-maven-plugin.version>
+    <webappDirectory>${project.build.directory}/${project.build.finalName}</webappDirectory>
+
+    <!-- When using Google App Engine include this -->
+    <gae.home>
+        ${settings.localRepository}/com/google/appengine/appengine-java-sdk/${gae.version}/appengine-java-sdk-${gae.version}
+    </gae.home>
+</properties>
+
+<build>
+    <outputDirectory>${webappDirectory}/WEB-INF/classes</outputDirectory>
+</build>
+```
+
+* GWT Plugin with in the pom.xml <build/> element. 
 ```xml
 <plugins>
     <plugin>
@@ -147,6 +167,8 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
             <copyWebapp>true</copyWebapp>
             <hostedWebapp>${webappDirectory}</hostedWebapp>
     
+            <!-- When using Google App Engine, include this section -->
+            <!-- First time GAE users and using the kindle lib, run 'mvn gae:unpack` -->
             <server>com.google.appengine.tools.development.gwt.AppEngineLauncher</server>
             <appEngineVersion>${gae.version}</appEngineVersion>
             <appEngineHome>${gae.home}</appEngineHome>
