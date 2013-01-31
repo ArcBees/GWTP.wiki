@@ -7,7 +7,7 @@
  * @Bootstrap working great
  * @PreBootstrap working great
  * MVPEntryPoint working great
- * ViewImpl change, by adding widget to it. 
+ * ViewImpl change, by adding widget to it. Allows for initWidget(widget...)  
 
 #Version 0.8-beta-1
  * Started beta line as we're near an official release
