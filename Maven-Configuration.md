@@ -192,6 +192,57 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 </plugins>
 ```
 
+##Google App Engine Plugin
+The Google App Engine plugin can automatically run App Engine and deploy it to App Engine. Google is also developing maven plugin but as of yet it doesn't cover all the lifecycle features wanted. To find out more about this plugin see the docs [here](https://github.com/maven-gae-plugin/maven-gae-plugin).
+
+* `mvn gae:run` runs the GAE application.
+* `mvn gae:deploy` deploys to GAE.
+* `mvn gae:unpack` will setup the library directory. This is a need for first time users!
+
+* Note that for deploying the username and password can be stored in the ~/.m2/settings.xml file. 
+```xml
+<!-- Appengine Credentials -->
+<server>
+    <id>appengine-credentials</id>
+    <username>username@arcbees.com</username>
+    <password>password</password>
+</server>
+```
+
+* Google App Engine configuration with in the pom `<build/>` element.
+```xml
+<plugins>
+    <!-- Google App Engine Deployment -->
+    <plugin>
+        <groupId>net.kindleit</groupId>
+        <artifactId>maven-gae-plugin</artifactId>
+        <version>${maven-gae-plugin.version}</version>
+        <configuration>
+            <sdkDir>${gae.home}</sdkDir>
+            <!-- Add credentials to ~/.m2/settings.xml <id>appengine-credentials</id> -->
+            <serverId>appengine-credentials</serverId>
+            <splitJars>true</splitJars>
+        </configuration>
+        <executions>
+            <!-- First time GAE Users, run 'mvn gae:unpack' -->
+            <execution>
+                <id>install-server-jar</id>
+                <phase>validate</phase>
+                <goals>
+                    <goal>unpack</goal>
+                </goals>
+            </execution>
+            <execution>
+                <id>deploy</id>
+                <goals>
+                    <goal>deploy</goal>
+                </goals>
+            </execution>
+        </executions>
+    </plugin>
+</plugins>
+```
+
 #Custom Pom Configuration Options
 
 ##Resources
