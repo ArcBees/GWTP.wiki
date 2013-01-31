@@ -145,7 +145,7 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 </build>
 ```
 
-* GWT Plugin with in the pom.xml <build/> element. 
+* GWT Plugin with in the pom.xml `<build/>` element. 
 ```xml
 <plugins>
     <plugin>
