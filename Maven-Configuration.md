@@ -88,8 +88,8 @@ For those who want to download the dependencies manually in a easy fashion this 
 * Create a java project
 * Install maven into IDE if needed.
 * Download this [pom.xml](https://gist.github.com/4666272)
-* run 'mvn package' in the pom.xml directory.
-* copy the jars wanted from the target/project/WEB-INF/lib directory to the desired location.
+* Run 'mvn package' in the pom.xml directory.
+* Copy the jars wanted from the target/project/WEB-INF/lib directory to the desired location.
 
 #GWT Maven Plugin Configuration
 
@@ -125,7 +125,7 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 * `mvn gwt:run` will run web mode from the terminal.
 * `mvn gwt:debug` will run hosted mode from the terminal.
 * `mvn integration-test` will run the gwt tests cases. 
-* Heap space error soften occur with large projects with many dependencies. Below the configuration allows for larger dependency collections by increasing the heap size. The default is 512m.
+* Heap space errors often occur with large projects with many dependencies. Below the configuration allows for larger dependency collections by increasing the heap. The default is 512m.
 ```xml
 <plugins>
     <plugin>
