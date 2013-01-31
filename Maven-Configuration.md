@@ -125,6 +125,7 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 * `mvn gwt:run` will run web mode from the terminal.
 * `mvn gwt:debug` will run hosted mode from the terminal.
 * `mvn integration-test` will run the gwt tests cases. 
+* Heap space error soften occur with large projects with many dependencies. Below the configuration allows for larger dependency collections by increasing the heap size. The default is 512m.
 ```xml
 <plugins>
     <plugin>
