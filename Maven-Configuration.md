@@ -94,7 +94,7 @@ For those who want to download the dependencies manually in a easy fashion this 
 #GWT Maven Plugin Configuration
 
 ##JUnit & GWT Testing
-The goal is to skip GWT Test when running `mvn test` and test GWT tests during `mvn integration-test`. To configure the goals to do that maven-surefire-plugin has to be told to skip the GwtTests. It's far faster to use GwtTestSuite to test multiple tests and recommend switching out GwtTest to GwtTestSuite when runing the suite. 
+The goal is to skip GWT Test when running `mvn test` and test GWT tests during `mvn integration-test`. Configure the goals so that maven-surefire-plugin skip the GWT Tests. It's important to note it is far faster to use the GWT Test Suite for multiple tests thus switching out the the GWT plugin configuration as noted below will speed up testing.
 
 * Plugin configuration to skip GWT tests during Junit testing.
 ```xml
