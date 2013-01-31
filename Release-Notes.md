@@ -9,7 +9,7 @@
  * MVPEntryPoint working great
  * ViewImpl change, by adding widget to it. Allows for initWidget(widget...)  
  * Default annotations added @DefaultPlace, @ErrorPlace, @UnauthorizedPlace
- * Uber jar gwtp-all removed. [[Maven Configuration]] enhanced. 
+ * [[Maven Configuration]] enhanced. 
 
 #Version 0.8-beta-1,2
  * Started beta line as we're near an official release
