@@ -1,6 +1,6 @@
 #Release Notes
 
-#Version 1.0-RC-1
+#Version 1.0-RC-1 (1/30/2013)
  * Code formatting to 4 spaces
  * Enhanced Bootstrapping
  * More documentation added to wiki
