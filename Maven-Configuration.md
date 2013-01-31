@@ -131,6 +131,7 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 ```xml
 <properties>
     <gwt.version>2.5.0</gwt.version>
+    <gwt.style>OBF</gwt.style>
     <gwt-maven-plugin.version>2.5.0</gwt-maven-plugin.version>
     <webappDirectory>${project.build.directory}/${project.build.finalName}</webappDirectory>
 
