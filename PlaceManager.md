@@ -20,7 +20,7 @@ public class ClientModule extends AbstractPresenterModule {
 ```
 
 ##Custom PlaceManager
-Setting up a Custom place manager can be done by setting up the `DefaultModule` with the application's `PlaceManager.class`. 
+Setting up a custom `PlaceManager` can be done by setting up the `DefaultModule` with the application's `PlaceManager.class`. 
 
 * Example extending `PlaceManagerImpl` to build the application's `PlaceManager`
 ```java
