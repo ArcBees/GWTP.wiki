@@ -13,7 +13,7 @@ Bind the PlaceManager
 
 ##@UnauthorizedPlace
 
-##DefaultPlaceManager
+##Builtin DefaultPlaceManager
 Binding the `DefaultModule()` will initialize the `DefaultPlaceManager`. But its important to note that the default places have to be bound for `@DefaultPlace`, `@ErrorPlace` and `@UnauthorizedPlace`. 
 
 * Example of setting up the `DefaultPlaceManger` through the `DefaultModule`
