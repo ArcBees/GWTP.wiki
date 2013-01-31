@@ -127,7 +127,7 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 * `mvn integration-test` will run the gwt tests cases. 
 * Heap space errors often occur with large projects with many dependencies. Below the configuration allows for larger dependency collections by increasing the heap. The default is 512m.
 
-* GWT property configuration
+* GWT properties need for configuration
 ```xml
 <properties>
     <gwt.version>2.5.0</gwt.version>
