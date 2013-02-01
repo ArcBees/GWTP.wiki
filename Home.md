@@ -3,6 +3,7 @@
 A complete model-view-presenter framework to simplify your next GWT project.
 
 ##News
+* 01/31/2013 - More docs are in the works. 
 * 01/30/2013 - GWTP 1.0-RC-1 was released
 * 01/17/2013 - GWTP 0.8-beta-1 was released
 * 01/08/2013 - GWTP 0.8-alpha-3 was released
