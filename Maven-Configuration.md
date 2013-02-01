@@ -1,9 +1,6 @@
 ##Latest Version
 [Find the lastest version listed here](https://github.com/ArcBees/GWTP) 
 
-##Archetypes
-Quickly start up a project with an GWTP Archetype or project template. Find them [here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes).
-
 ##Maven Central Jars
 [Download Jars from here](http://search.maven.org/#search%7Cga%7C1%7Ccom.gwtplatform) or follow the manual dependency download. 
 
@@ -15,6 +12,9 @@ For those who want to download the dependencies manually in a easy fashion this 
 * Download this [pom.xml](https://gist.github.com/4666272)
 * Run 'mvn package' in the pom.xml directory.
 * Copy the jars wanted from the target/project/WEB-INF/lib directory to the desired location.
+
+##Archetypes
+Quickly start up a project with an GWTP Archetype or project template. Find them [here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes).
 
 ##GWTP Maven Dependencies
 To enable GWTP in your pom.xml add the dependencies below. For more information on the available components see [library overview](https://github.com/ArcBees/GWTP/wiki/Overview-of-the-library). Define the `${gwtp.version}` property in your POM `<properties>`.
