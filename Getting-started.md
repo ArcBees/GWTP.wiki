@@ -159,49 +159,7 @@ public class MyPlaceManager extends PlaceManagerImpl {
 To explain that last comment a bit more, a situation that could occur if `revealDefaultPlace` redirected the user and changed the URL would be to make it impossible for the user to go back to where he was before using the _back_ button of his browser. That is, if you're at `#!invalid` and get redirected to `#!valid` then hitting back gets you back to `#!invalid` which redirects you again to `#!valid`. To make sure this doesn't happen we use the two parameter variant of revealPlace and pass `false` as a second parameter so that you get redirected to the _page_ corresponding to `#!valid` but the browser's history is not updated and the URL stays at `#!invalid`.
 
 ## Binding everything together
-
-Notice how the presenter knows nothing about its view's implementation. This is deliberate as it promotes a loosely coupled architecture. It also means that you have to bind things together. This is achieved via dependency injection using google-gin.
-
-Your bindings need to appear in a class inheriting from `AbstractPresenterModule`. Here are the bindings you will need for our example:
-```java
-public class MyModule extends AbstractPresenterModule {
-
-  @Override
-  protected void configure() {  
-    install(new DefaultModule(MyPlaceManager.class));
-    
-    // Presenters
-    bindPresenter(MainPagePresenter.class, 
-        MainPagePresenter.MyView.class, 
-        MainPageView.class, 
-        MainPagePresenter.MyProxy.class);
-
-  }
-}
-```
-
-Installing `DefaultModule` saves you from having to perform all the following bindings:
-```java
-    bind(EventBus.class).to(SimpleEventBus.class).in(Singleton.class);
-    bind(TokenFormatter.class).to(ParameterTokenFormatter.class).in(Singleton.class);
-    bind(RootPresenter.class).asEagerSingleton();
-    bind(PlaceManager.class).to(MyPlaceManager.class).in(Singleton.class);
-    bind(GoogleAnalytics.class).to(GoogleAnalyticsImpl.class).in(Singleton.class);
-```
-
-However, if you want to replace some of the above by your own custom implementations, feel free to remove the call to `install` and bind everything manually.
-
-You also need a ginjector:
-```java
-@GinModules({ MyModule.class })
-public interface MyGinjector extends Ginjector {
-  PlaceManager getPlaceManager();
-  EventBus getEventBus();
-  AsyncProvider<MainPagePresenter> getMainPagePresenter();
-}
-```
-
-Notice that you will have to add any future presenters in your ginjector with the right return value: `Provider<>` if you're using `@ProxyStandard` or `AsyncProvider<>` if you're using `@ProxyCodeSplit`. This is due to some limitation when using google-gin with GWT generators (feel free to star [http://code.google.com/p/google-gin/issues/detail?id=95 this issue] if you'd like the process to be simplified). You could also start [http://code.google.com/p/gwt-platform/issues/detail?id=207 this issue] unrelated to Gin that will simplify greatly your Ginjector class. 
+See more on [[GIN Binding]]
 
 ## Setting the entry point
 
