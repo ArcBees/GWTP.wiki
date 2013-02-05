@@ -182,46 +182,8 @@ This section presents a number of advanced features of GWTP. You will need many 
 ## Presenter lifecycle
 [[Presenter Lifecycle]]
 
-
 ## Using URL parameters
-
-It's often useful to register part of the state of a presenter in the URL, so that a bookmark or navigation can return to the presenter in that given state. GWTP offers native support for such parameters which, by default, will lead to URLs looking like this: `http://phone.com#!search;q=iphone`
-
-To support such URL parameters, simply override the `prepareFromRequest()` method. 
-
-Here is an example that should give you a better idea on how to do this:
-```java
-  @Override
-  public void prepareFromRequest(PlaceRequest placeRequest) {
-    super.prepareFromRequest(placeRequest);
-
-    // In the next call, "view" is the default value,
-    // returned if "action" is not found on the URL.
-    String actionString = placeRequest.getParameter("action", "view");
-    action = INVALID_ACTION;
-    if( actionString.equals("view") )
-      action = ACTION_VIEW;
-    else if( actionString.equals("edit") )
-      action = ACTION_EDIT;
-    else if( actionString.equals("new") )
-      action = ACTION_NEW;
-
-    try {
-      id = Long.valueOf( placeRequest.getParameter("id", null) );
-    } catch( NumberFormatException e ) {
-      id = INVALID_ID;
-    }
-
-    if( action == INVALID_ACTION || 
-        id == INVALID_ID && action != ACTION_NEW ) {
-      placeManager.revealErrorPlace( placeRequest.getNameToken() );
-      return;
-    }
-
-  }
-```
-
-The first thing that method do is to call its parent's equivalent method. Make sure you do this, since your parent class might be expecting some parameters.
+[[URL Parameters]]
 
 ## Revealing a presenter
 
