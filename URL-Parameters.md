@@ -3,6 +3,8 @@ It's often useful to register part of the state of a presenter in the URL, so th
 ##URL Parameters Encoding
 The parameters are encoded like this `#nameToken(;key=value)*` and might look like `#nameToken;key=value;key2=value2`. The Name Token is mandatory when creating a request.
 
+* Make sure your name token doesn't contain the following characters: "`;`", "`=`" or "`/`".
+
 ##Getting URL Parameters
 When the PlaceManager navigates to the presenter the prepareFromRequest(PlaceRequest request) is called. This is the time to get the url parameters.
 
