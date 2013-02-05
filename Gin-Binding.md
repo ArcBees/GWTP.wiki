@@ -21,7 +21,7 @@ public class ClientModule extends AbstractPresenterModule {
         bind(CurrentUserDto.class).asEagerSingleton();
     }
 }
-``` 
+```
 
 ## AbstractPresenterModule
 Notice how the presenter knows nothing about its view's implementation. This is deliberate as it promotes a loosely coupled architecture. It also means that you have to bind things together. This is achieved via dependency injection using google-gin.
