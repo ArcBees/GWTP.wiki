@@ -144,20 +144,7 @@ To explain that last comment a bit more, a situation that could occur if `reveal
 See more on [[GIN Binding]]
 
 ## Setting the entry point
-
-You now need to configure your project's entry point. In it you simply need to create your ginjector, ensure everything is bound correctly, and reveal the place from the URL. Say your entry point class is `Gwtpsample`, it should look like that:
-```java
-public class Gwtpsample implements EntryPoint {
-  public final MyGinjector ginjector = GWT.create(MyGinjector.class);
-
-  public void onModuleLoad() {
-
-    DelayedBindRegistry.bind(ginjector);
-    
-    ginjector.getPlaceManager().revealCurrentPlace();    
-  }
-}
-```
+See more on [[bootstrapping]]
 
 ## Configuring your GWT module
 
