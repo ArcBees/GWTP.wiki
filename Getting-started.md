@@ -147,16 +147,7 @@ See more on [[GIN Binding]]
 See more on [[bootstrapping]]
 
 ## Configuring your GWT module
-
-The final step is to have your GWT module inherit the GWTP module. You also have to work around the google-gin issue mentioned above by defining the location of your ginjector. To do so, simply add these lines to your project's `.gwt.xml` file:
-```xml
-  <inherits name='com.gwtplatform.mvp.Mvp' />
-
-  <define-configuration-property name="gin.ginjector" is-multi-valued="false" />
-  <set-configuration-property name="gin.ginjector"
-       value="com.gwtplatform.samples.basic.client.MyGinjector" />
-```
-Make sure you replace that last string with the fully qualified name of your ginjector class.
+See more on [[bootstrapping]]
 
 ## Going further
 
