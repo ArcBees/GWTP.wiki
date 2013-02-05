@@ -1,3 +1,7 @@
+##Reference
+[Example UiHandler Use](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/widget/login)
+
+##Supervising Controller
 It's often useful for the view to delegate some of its actions to the presenter using a pattern sometimes referred to as a "supervising controller".
 
 ![Supervising Controller](http://4.bp.blogspot.com/_lUDLhPj-dyg/SYsogEymUWI/AAAAAAAAAB0/CSSLkHiRTMo/s1600/mvp.png)
