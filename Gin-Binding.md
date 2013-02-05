@@ -1,5 +1,28 @@
 Using Gin dependency injection allows for a loosely decoupled application.
 
+## Application Module Bootstrapping
+See more about application [[Bootstrapping]]. The application starts by bootstrapping the first gin module. Then the other modules can be chained from from it.
+
+* Example of ClientModule. See an example [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/gin/ClientModule.java).
+```java
+public class ClientModule extends AbstractPresenterModule {
+    @Override
+    protected void configure() {
+        // Sets up the PlaceManager
+        install(new DefaultModule());
+        // Sets up the RPC-Dispatch
+        install(new DispatchAsyncModule.Builder().build());
+        // Sets up the first Gin Module chaining from this.
+        install(new ApplicationModule());
+
+        // Sets up a constant for Home
+        bindConstant().annotatedWith(DefaultPlace.class).to(NameTokens.home);
+        // Instantiates an object on binding.
+        bind(CurrentUserDto.class).asEagerSingleton();
+    }
+}
+``` 
+
 ## AbstractPresenterModule
 Notice how the presenter knows nothing about its view's implementation. This is deliberate as it promotes a loosely coupled architecture. It also means that you have to bind things together. This is achieved via dependency injection using google-gin.
 
