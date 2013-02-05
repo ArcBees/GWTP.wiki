@@ -23,6 +23,20 @@ public class ClientModule extends AbstractPresenterModule {
 }
 ```
 
+* Example of a chained module. Find it [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/ApplicationModule.java).
+```java
+public class ApplicationModule extends AbstractPresenterModule {
+    @Override
+    protected void configure() {
+        install(new HomeModule());
+        install(new WidgetModule());
+
+        bindPresenter(ApplicationPresenter.class, ApplicationPresenter.MyView.class, ApplicationView.class,
+                ApplicationPresenter.MyProxy.class);
+    }
+}
+```
+
 ## AbstractPresenterModule
 Notice how the presenter knows nothing about its view's implementation. This is deliberate as it promotes a loosely coupled architecture. It also means that you have to bind things together. This is achieved via dependency injection using google-gin.
 
@@ -39,16 +53,3 @@ public class MyModule extends AbstractPresenterModule {
 }
 ```
 
-* Example of a chained module. Find it [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/ApplicationModule.java).
-```java
-public class ApplicationModule extends AbstractPresenterModule {
-    @Override
-    protected void configure() {
-        install(new HomeModule());
-        install(new WidgetModule());
-
-        bindPresenter(ApplicationPresenter.class, ApplicationPresenter.MyView.class, ApplicationView.class,
-                ApplicationPresenter.MyProxy.class);
-    }
-}
-```
