@@ -11,7 +11,7 @@ public interface UserProfileUiHandlers extends UiHandlers{
 }
 ```
 
-It would be nice to define this class directly within UserProfileView and call it MyUiHandlers. Unfortunately, this introduces a dependency cycle according to the [http://java.sun.com/docs/books/jls/third_edition/html/classes.html Java Language Specification 8.1.4]. (We have advocated such an inner declaration in the past as it often works, but it seems due to a bug in Eclipse batch builder and [http://bugs.sun.com/view_bug.do?bug_id=6695838 javac]. It is therefore better to avoid the cycle.)
+It would be nice to define this class directly within UserProfileView and call it MyUiHandlers. Unfortunately, this introduces a dependency cycle according to the [Java Language Specification 8.1.4](http://java.sun.com/docs/books/jls/third_edition/html/classes.html). (We have advocated such an inner declaration in the past as it often works, but it seems due to a bug in Eclipse batch builder and [javac](http://bugs.sun.com/view_bug.do?bug_id=6695838). It is therefore better to avoid the cycle.)
 
 * Your presenter then needs to implement this interface:
 ```java
