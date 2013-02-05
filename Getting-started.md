@@ -149,10 +149,6 @@ See more on [[bootstrapping]]
 ## Configuring your GWT module
 See more on [[bootstrapping]]
 
-## Going further
-
-At this point, your application should execute and you should see your default page no matter what you type in the URL bar. Your next step should be to write a second presenter with a different name and to see that you can navigate from one to the other by editing the URL. Once you're done, read the rest of this document and look at !PuzzleBazar.
-
 # Advanced features
 
 This section presents a number of advanced features of GWTP. You will need many of these when building a complete GWTP application.
