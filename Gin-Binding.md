@@ -1,5 +1,8 @@
 Using Gin dependency injection allows for a loosely decoupled application.
 
+##Reference
+[Gin](http://code.google.com/p/google-gin/)
+
 ## Application Module Bootstrapping
 See more about application [[Bootstrapping]]. The application starts by bootstrapping the first gin module. Then the other modules can be chained from from it.
 
