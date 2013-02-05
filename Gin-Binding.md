@@ -38,3 +38,17 @@ public class MyModule extends AbstractPresenterModule {
   }
 }
 ```
+
+* Example of a chained module. Find it [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/ApplicationModule.java).
+```java
+public class ApplicationModule extends AbstractPresenterModule {
+    @Override
+    protected void configure() {
+        install(new HomeModule());
+        install(new WidgetModule());
+
+        bindPresenter(ApplicationPresenter.class, ApplicationPresenter.MyView.class, ApplicationView.class,
+                ApplicationPresenter.MyProxy.class);
+    }
+}
+```
