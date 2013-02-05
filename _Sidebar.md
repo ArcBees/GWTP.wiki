@@ -18,6 +18,7 @@ Features<br/>
 [[URL Parameters]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[PlaceManager]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[UiHandlers]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[GIN Binding]] <font color="red"><strong><i>new</i></strong></font><br/> 
 
 Advanced Features<br/>
 [[Action Validators]]<br/>
