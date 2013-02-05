@@ -10,3 +10,6 @@ The second annotation you might want to use is the @NameToken( "MyPlaceName" ), 
   @NameToken("main")
   public interface MyProxy extends ProxyPlace<MainPagePresenter> {}
 ```
+
+##Custom Proxy
+See more on the [[Custom Proxy Class]] here.
