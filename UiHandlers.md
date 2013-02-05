@@ -2,7 +2,7 @@ It's often useful for the view to delegate some of its actions to the presenter 
 
 ![Supervising Controller](http://4.bp.blogspot.com/_lUDLhPj-dyg/SYsogEymUWI/AAAAAAAAAB0/CSSLkHiRTMo/s1600/mvp.png)
 
-This has also been [http://code.google.com/webtoolkit/articles/mvp-architecture-2.html#complex_ui advocated by Google] as a good way to benefit from the nice @UiHandler annotation at your disposal when you use !UiBinder. The main difference with the original presenter pattern is that the view keeps a link back to the presenter in order to invoke some of its methods, instead of the presenter registering callbacks towards the view.
+This has also been [advocated by Google](http://code.google.com/webtoolkit/articles/mvp-architecture-2.html#complex_ui) as a good way to benefit from the nice @UiHandler annotation at your disposal when you use !UiBinder. The main difference with the original presenter pattern is that the view keeps a link back to the presenter in order to invoke some of its methods, instead of the presenter registering callbacks towards the view.
 
 * The "supervising controller" pattern can easily be implemented using the tools provided by GWTP. First you need to create an interface that extends UiHandlers and add all the methods your view needs to call. For example:
 ```java
