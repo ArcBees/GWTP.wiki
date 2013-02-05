@@ -1,4 +1,4 @@
-Using Gin dependency injection allows for a nice loosely decoupled application.
+Using Gin dependency injection allows for a loosely decoupled application.
 
 ## AbstractPresenterModule
 Notice how the presenter knows nothing about its view's implementation. This is deliberate as it promotes a loosely coupled architecture. It also means that you have to bind things together. This is achieved via dependency injection using google-gin.
