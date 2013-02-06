@@ -141,12 +141,7 @@ This section presents a number of advanced features of GWTP. You will need many 
 See more on [[Presenter Lifecycle]]
 
 ## Nested presenters
-
-A web app will often have a consistent layout across its pages. For example, it could have a header, a left-hand column containing links, etc. Duplicating these areas in each of your presenters makes little sense.
-
-To solve this problem, GWTP uses nested presenters. To keep a loosely-coupled architecture, nested presenters communicate with each other through the event bus. Using nested presenters will require you to use the annotation `@ContentSlot` and to override the `setInSlot()` method in your views. You can look at SimpleNestedSample for more details on how to do that.
-
-Note that it often doesn't make sense to display an empty presenter from the middle of this hierarchy. For this reason, you will usually want to use the `@NameToken` annotation only on your lowest-level presenters.
+See more on [[Presenter "Slots"]]
 
 ## Tabbed presenters
 
