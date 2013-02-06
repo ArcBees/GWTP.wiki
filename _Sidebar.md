@@ -16,6 +16,7 @@ Features<br/>
 [[Presenter Lifecycle]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Presenter Manual Reveal]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Presenter Proxy]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[Presenter Gatekeeper]]<br/>
 [[URL Parameters]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[PlaceManager]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[UiHandlers]] <font color="red"><strong><i>new</i></strong></font><br/>
