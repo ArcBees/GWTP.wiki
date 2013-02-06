@@ -1,4 +1,4 @@
-Blocking some presenters using a Gatekeeper. 
+Blocking some presenters using the gatekeeper. 
 
 * Setup example of a gatekeeper:
 ```java
