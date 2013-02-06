@@ -22,7 +22,7 @@ public class ClientModule extends AbstractPresenterModule {
 ##Custom PlaceManager
 Setting up a custom `PlaceManager` can be done by setting up the `DefaultModule` with the application's `PlaceManager.class`. 
 
-* Example extending `PlaceManagerImpl` to build the application's `PlaceManager`
+* Example extending `PlaceManagerImpl` to build the application's `PlaceManager`:
 ```java
 package com.arcbees.project.client.place;
 import com.google.inject.Inject;
@@ -51,6 +51,7 @@ public class PlaceManager extends PlaceManagerImpl {
     }
 }
 ```
+
 * When using a custom `PlaceManager` instantiate the DefaultMoule with the `PlaceManager.class` like `DefaultModue(PlaceManager.class)`.
 ```java
 public class ClientModule extends AbstractPresenterModule {
@@ -79,7 +80,7 @@ revealPlace(defaultPlaceRequest, false);
 Installing the `DefaultModule` saves you from having to perform all the following bindings.
 
 ```java
- bind(EventBus.class).to(SimpleEventBus.class).in(Singleton.class);
+  bind(EventBus.class).to(SimpleEventBus.class).in(Singleton.class);
   bind(TokenFormatter.class).to(ParameterTokenFormatter.class).in(Singleton.class);
   bind(RootPresenter.class).asEagerSingleton();
   bind(PlaceManager.class).to(MyPlaceManager.class).in(Singleton.class);
