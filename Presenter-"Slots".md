@@ -1,7 +1,7 @@
 Presenters in GWTP have a concept of slots. Slots are basically placeholder where the child presenters are put and associated to that parent presenter. GWTP is using setInSlot in it's hierarchy while revealing the presenters and a recursive strategy is used to call each lifecycle methods in the nested presenters hierarchy defined.
 
 #Presenter Types
-GWTP has two types of presenter slots. Both use the slot methods the same but are initialized differently in the presenter. 
+GWTP has a few different ways to setup presenter's slots in the presenter, but all use the slot methods the same. 
 
 ##Layout Presenters
 The layout slots direct the application layout as in the header, footer and content. 
@@ -48,6 +48,51 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
 
 ##Child Presenters
 The child presenters are children of the layout presenters. 
+
+* Example of a child presenter
+```java
+// slot name
+public static final Object TYPE_LoginPresenter = new Object();
+
+@Override
+protected void onBind() {
+    super.onBind();        
+    setInSlot(TYPE_LoginPresenter, loginPresenter);
+}
+```
+
+* See how it is used [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/widget/header/HeaderPresenter.java).
+```java
+public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> implements
+        HeaderUiHandlers {
+    public interface MyView extends View, HasUiHandlers<HeaderUiHandlers> {
+    }
+    
+    public static final Object TYPE_LoginPresenter = new Object();
+    
+    private final LoginPresenter loginPresenter;
+    
+    @Inject
+    public HeaderPresenter(final EventBus eventBus, final MyView view, final LoginPresenter loginPresenter) {
+        super(eventBus, view);
+        this.loginPresenter = loginPresenter;
+        getView().setUiHandlers(this);
+    }
+    
+    @Override
+    protected void onBind() {
+        super.onBind();
+        setInSlot(TYPE_LoginPresenter, loginPresenter);
+    }
+
+    @Override
+    public void onTestClick() {
+        Window.alert("The Presenter says Hi test");
+    }
+}
+```
+
+##Popup Presenters
 
 #Slot Methods
 
