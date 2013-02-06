@@ -25,7 +25,6 @@ Setting up a custom `PlaceManager` can be done by setting up the `DefaultModule`
 * Example extending `PlaceManagerImpl` to build the application's `PlaceManager`
 ```java
 package com.arcbees.project.client.place;
-
 import com.google.inject.Inject;
 import com.google.web.bindery.event.shared.EventBus;
 import com.gwtplatform.mvp.client.annotations.DefaultPlace;
@@ -52,8 +51,9 @@ public class PlaceManager extends PlaceManagerImpl {
     }
 }
 ```
+
 ###revealPlace Recursion
-To explain that last comment a bit more, a situation that could occur if revealDefaultPlace redirected the user and changed the URL would be to make it impossible for the user to go back to where he was before using the back button of his browser. That is, if you're at #!invalid and get redirected to #!valid then hitting back gets you back to #!invalid which redirects you again to #!valid. To make sure this doesn't happen we use the two parameter variant of revealPlace and pass false as a second parameter so that you get redirected to the page corresponding to #!valid but the browser's history is not updated and the URL stays at #!invalid.
+To explain that last comment a bit more, a situation that could occur if `revealDefaultPlace` redirected the user and changed the URL would be to make it impossible for the user to go back to where he was before using the back button of his browser. That is, if you're at #!invalid and get redirected to `#!valid` then hitting back gets you back to #!invalid which redirects you again to `#!valid`. To make sure this doesn't happen we use the two parameter variant of revealPlace and pass false as a second parameter so that you get redirected to the page corresponding to `#!valid` but the browser's history is not updated and the URL stays at `#!invalid`.
 
 * Set to false:
 ```java 
