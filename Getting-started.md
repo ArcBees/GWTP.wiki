@@ -174,38 +174,7 @@ Enabling a confirmation message is as simple as calling `placeManager.setOnLeave
 When a navigation confirmation message is set, a pop-up dialog will be shown whenever the user tries to leave the page. If he decides not to leave, then the current page will stay visible and nothing will be lost.
 
 ## Blocking some presenters
-
-Although security should always be enforced server-side, you probably don't want regular users to take a peek at your administration pages. In GWTP, you can prevent some presenters from revealing themselves by creating your custom `Gatekeeper` classes. For example, if you want some presenters to be accessible only when the user is logged in you could write the following class:
-```java
-@Singleton
-public class LoggedInGatekeeper implements Gatekeeper {  
-  
-  private final CurrentUser currentUser;
-
-  @Inject
-  public LoggedInGatekeeper (
-      final CurrentUser currentUser ) {
-    this.currentUser = currentUser;
-  }
-
-  @Override
-  public boolean canReveal() {
-    return currentUser.isLoggedIn();
-  }
-}
-```
-
-Then you simply need to add the `@UseGatekeeper` annotation to the proxy of each presenter you want to protect:
-```java
-  @ProxyCodeSplit
-  @NameToken("userSettings")
-  @UseGatekeeper( LoggedInGatekeeper.class )
-  public interface MyProxy extends ProxyPlace<MainPagePresenter> {}
-```
-
-You must make sure that your custom `ginjector` has a `getLoggedInGatekeeper` method. In your `ginjector` you can also use the `@DefaultGatekeeper` method to annotate the `get` method returning the `Gatekeeper` class you want to use for any proxy that is not annotated with `@UseGatekeeper`. If you use a `@DefaultGatekeeper` and would like to specify that a proxy shouldn't use any gatekeeper, then use the `@NoGatekeeper` annotation on that proxy.
-
-You must make sure that the presenter handling errors is not using a `Gatekeeper` otherwise you risk running in an error. For this reason, it's good practice to annotate this presenter's proxy with `@NoGatekeeper`. The presenter handling errors is the one revealed by your custom `PlaceManager`'s `revealErrorPlace` method. If you do not override that method, then it's the one revealed by your `revealDefaultPlace` method.
+See more on [[Presenter Gatekeeper]]
 
 ## Using layout panels
 
