@@ -79,6 +79,8 @@ Installing the `DefaultModule` saves you from having to perform all the followin
 See [[URL Parameters]]
 
 #Annotations
+The `DefaultPlaceManager` has three default annotations that are setup by default. Be sure to
+ setup presenters for these places to land.
 
 ##@DefaultPlace
 The `@DefaultPlace` has been built into the `DefaultPlaceManager`. This will tell the the PlaceManager the first presenter to reveal on initialization. 
