@@ -138,33 +138,7 @@ This section presents a number of advanced features of GWTP. You will need many 
 [[URL Parameters]]
 
 ## Revealing a presenter
-
-In GWTP, navigating to a new page of your application is done by revealing a new presenter. There are many ways to do this.
-
-*1) By manually modifying the URL in the user's browser*
-
-This is what happens when the user navigates to a bookmark or uses the back/forward button of his browser. In this case, the request is internally handled by the place manager and the correct presenter will be revealed, you don't have to do anything.
-
-*2) By using a GWT `Hyperlink`*
-
-This is a nice way to implement navigation as it lets the user bookmark the link, open it in a new tab, etc. It also makes your application easier to discover by a search engine (when this is supported, see Issue 1). For this to work, simply add an `Hyperlink` widget to your page with the correct history token. 
-
-If you need to build a complex history token, for example when you use parameters or hierarchical places, then you may want to rely on the `buildHistoryToken` or one of the `buildRelativeHistoryToken` methods found in `PlaceManager`.
-
-*3) By manually building a request and revealing the presenter*
-
-Sometimes, however, using an `Hyperlink` is not possible and you will need to reveal a proxy manually, within your code. For example, this is what you need to do if you want to reveal a presenter when the user clicks a button.
-
-You do this by calling the `revealPlace` or one of the `revealRelativePlace` method of `PlaceManager`. To do this you need to build a `PlaceRequest` with the desired name token:
-```java
-PlaceRequest myRequest = new PlaceRequest("desiredNameToken");
-// If needed, add URL parameters in this way:
-myRequest = myRequest.with( "key1", "param1" ).with( "key2", "param2" );
-placeManager.revealPlace( myRequest ); 
-```
-For an example of this, see `MainPagePresenter.sendNameToServer()` in the sample application.
-
-Revealing a place in this way will update the browser's URL, inserting a new element in its history which lets the user click "back" to go back to the previous page, or bookmark the current page. In cases where you don't want such a behavior you can pass `false` as the second parameter:`placeManager.revealPlace( myRequest, false );` 
+See more on [[Presenter Lifecycle]]
 
 ## Nested presenters
 
