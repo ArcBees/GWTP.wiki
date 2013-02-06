@@ -23,7 +23,7 @@ public class ClientModule extends AbstractPresenterModule {
 Setting up a custom `PlaceManager` can be done by setting up the `DefaultModule` with the application's `PlaceManager.class`. 
 
 * Example extending `PlaceManagerImpl` to build the application's `PlaceManager`:
-```java 
+```java
 package com.arcbees.project.client.place;
 
 import com.google.inject.Inject;
@@ -73,7 +73,7 @@ public class ClientModule extends AbstractPresenterModule {
 To explain that how revealDefaultPlace works a bit more, a situation that could occur if `revealDefaultPlace` redirected the user and changed the URL would be to make it impossible for the user to go back to where he was before using the back button of his browser. That is, if you're at #!invalid and get redirected to `#!valid` then hitting back gets you back to #!invalid which redirects you again to `#!valid`. To make sure this doesn't happen we use the two parameter variant of revealPlace and pass false as a second parameter so that you get redirected to the page corresponding to `#!valid` but the browser's history is not updated and the URL stays at `#!invalid`.
 
 * Set to false:
-```java 
+```java
 revealPlace(defaultPlaceRequest, false);
 ```
 
@@ -87,6 +87,7 @@ Installing the `DefaultModule` saves you from having to perform all the followin
   bind(PlaceManager.class).to(MyPlaceManager.class).in(Singleton.class);
   bind(GoogleAnalytics.class).to(GoogleAnalyticsImpl.class).in(Singleton.class);
 ```
+
 ##Creating a PlaceManager Request
 See [[URL Parameters]]
 
