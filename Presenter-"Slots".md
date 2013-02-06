@@ -4,7 +4,7 @@ Presenters in GWTP have a concept of slots. Slots are basically placeholder wher
 GWTP has a few different ways to setup presenter's, but each presenter type uses the slot methods the same. 
 
 ##Layout Presenters
-The layout slots direct the application layout as in the header, footer and content. 
+The layout slots direct the application layout as in the header, footer and content. Layout presenters which can be nested in many different ways communicate via the Eventbus. The `@NameToken` can be used with the PlaceManager to handle url navigation. 
 
 * Layout presenters initialize the slot by using the @ContentSlot annotation. 
 ```java
@@ -33,21 +33,19 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
     public ApplicationPresenter(final EventBus eventBus, final MyView view, final MyProxy proxy,
             final HeaderPresenter headerPresenter) {
         super(eventBus, view, proxy, RevealType.Root);
-        
         this.headerPresenter = headerPresenter;
     }
     
     @Override
     protected void onBind() {
         super.onBind();
-        
         setInSlot(TYPE_HeaderPresenter, headerPresenter);
     }
 }
 ```
 
-##Child Presenters
-The child presenters are children of the layout presenters. 
+##Child Widget Presenters
+The child presenters are children of the layout presenters. Setting up a child presenter requires a slot name which is referenced in the view. 
 
 * Example of a child presenter
 ```java
