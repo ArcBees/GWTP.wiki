@@ -47,7 +47,7 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
 ##Child Widget Presenters
 The child presenters are children of the layout presenters. Setting up a child presenter requires a slot name which is referenced in the view. 
 
-* Example of a child presenter
+* Example of a child presenter. Set the slot name and use a slot method to render the presenter in the view.
 ```java
 // slot name
 public static final Object TYPE_LoginPresenter = new Object();
