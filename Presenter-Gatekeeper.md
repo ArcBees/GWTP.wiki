@@ -25,3 +25,17 @@ public class LoggedInGatekeeper implements Gatekeeper {
 @UseGatekeeper(LoggedInGatekeeper.class)
 public interface MyProxy extends ProxyPlace<MainPagePresenter> {}
 ```
+
+#Gatekeeper Annotations
+You must make sure that your custom ginjector has a getLoggedInGatekeeper method. In your ginjector you can also use the @DefaultGatekeeper method to annotate the get method returning the Gatekeeper class you want to use for any proxy that is not annotated with @UseGatekeeper. If you use a @DefaultGatekeeper and would like to specify that a proxy shouldn't use any gatekeeper, then use the @NoGatekeeper annotation on that proxy.
+
+You must make sure that the presenter handling errors is not using a Gatekeeper otherwise you risk running in an error. For this reason, it's good practice to annotate this presenter's proxy with @NoGatekeeper. The presenter handling errors is the one revealed by your custom PlaceManager's revealErrorPlace method. If you do not override that method, then it's the one revealed by your revealDefaultPlace method.
+
+##@DefaultGatekeeper
+Sets the default gatekeeper.
+
+##@UseGatekeeper
+Check the gatekeeper for access.
+
+##@NoGatekeeper
+Anonymous access.
