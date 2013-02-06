@@ -65,17 +65,17 @@ protected void onReset() {
 ##Revealing a Presenter
 In GWTP, navigating to a new page of your application is done by revealing a new presenter. There are many ways to do this.
 
-* 1) By manually modifying the URL in the user's browser*
+*1) By manually modifying the URL in the user's browser*
 
 This is what happens when the user navigates to a bookmark or uses the back/forward button of his browser. In this case, the request is internally handled by the place manager and the correct presenter will be revealed, you don't have to do anything.
 
-* 2) By using a GWT `Hyperlink`*
+*2) By using a GWT `Hyperlink`*
 
 This is a nice way to implement navigation as it lets the user bookmark the link, open it in a new tab, etc. It also makes your application easier to discover by a search engine (when this is supported, see Issue 1). For this to work, simply add an `Hyperlink` widget to your page with the correct history token. 
 
 If you need to build a complex history token, for example when you use parameters or hierarchical places, then you may want to rely on the `buildHistoryToken` or one of the `buildRelativeHistoryToken` methods found in `PlaceManager`.
 
-* 3) By manually building a request and revealing the presenter*
+*3) By manually building a request and revealing the presenter*
 
 Sometimes, however, using an `Hyperlink` is not possible and you will need to reveal a proxy manually, within your code. For example, this is what you need to do if you want to reveal a presenter when the user clicks a button.
 
