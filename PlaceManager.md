@@ -54,8 +54,8 @@ public class PlaceManager extends PlaceManagerImpl {
 public class ClientModule extends AbstractPresenterModule {
     @Override
     protected void configure() {
-        // Use a custom PlaceManager class like this
-        install(new DefaultModule(PlaceManager.class));
+        // Sets up DefaultPlaceManger in the DefaultModule
+        install(new DefaultModule();
         install(new DispatchAsyncModule.Builder().build());
         install(new ApplicationModule());
 
@@ -65,5 +65,41 @@ public class ClientModule extends AbstractPresenterModule {
 }
 ```
 
+###DefaultModule
+Installing the `DefaultModule` saves you from having to perform all the following bindings.
+
+```java
+ bind(EventBus.class).to(SimpleEventBus.class).in(Singleton.class);
+  bind(TokenFormatter.class).to(ParameterTokenFormatter.class).in(Singleton.class);
+  bind(RootPresenter.class).asEagerSingleton();
+  bind(PlaceManager.class).to(MyPlaceManager.class).in(Singleton.class);
+  bind(GoogleAnalytics.class).to(GoogleAnalyticsImpl.class).in(Singleton.class);
+```
 ##Creating a PlaceManager Request
 See [[URL Parameters]]
+
+#Annotations
+
+##@DefaultPlace
+The `@DefaultPlace` has been built into the `DefaultPlaceManager`. This will tell the the PlaceManager the first presenter to reveal on initialization. 
+
+* The `@DefaultPlace` can be set like this:
+```java
+bindConstant().annotatedWith(DefaultPlace.class).to(NameTokens.home);
+```
+
+##@ErrorPlace
+This is the landing place when a 404 occurs.
+
+* The `@ErrorPlace` can be set like this: 
+```java
+bindConstant().annotatedWith(ErrorPlace.class).to(NameTokens.error);
+```
+
+##@UnauthorizedPlace
+The `@UnauthorizedPlace` is the landing place for unauthorized users. 
+
+* The `@UnauthorizedPlace` can be set like this:
+```java
+bindConstant().annotatedWith(UnauthorizedPlace.class).to(NameTokens.unauthorized);
+```
