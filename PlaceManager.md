@@ -23,8 +23,9 @@ public class ClientModule extends AbstractPresenterModule {
 Setting up a custom `PlaceManager` can be done by setting up the `DefaultModule` with the application's `PlaceManager.class`. 
 
 * Example extending `PlaceManagerImpl` to build the application's `PlaceManager`:
-```java
+```java 
 package com.arcbees.project.client.place;
+
 import com.google.inject.Inject;
 import com.google.web.bindery.event.shared.EventBus;
 import com.gwtplatform.mvp.client.annotations.DefaultPlace;
