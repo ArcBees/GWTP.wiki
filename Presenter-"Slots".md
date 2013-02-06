@@ -7,7 +7,7 @@ GWTP has two types of presenter slots. They both behave the same but are initial
 The layout slots direct the application layout as in the header, footer and content.
 
 ##Child Presenters
-The child presenters are children of the Presenter. 
+The child presenters are children of the layout presenters. 
 
 #Slot Methods
 
