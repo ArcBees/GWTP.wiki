@@ -1,5 +1,16 @@
 Presenters in GWTP have a concept of slots. Slots are basically placeholder where the child presenters are put and associated to that parent presenter. GWTP is using setInSlot in it's hierarchy while revealing the presenters and a recursive strategy is used to call each lifecycle methods in the nested presenters hierarchy defined.
 
+#Presenter Types
+GWTP has two types of presenter slots. They both behave the same but are initialized differently in code.
+
+##Layout Presenters
+The layout slots direct the application layout as in the header, footer and content.
+
+##Child Presenters
+The child presenters are children of the Presenter. 
+
+#Slot Methods
+
 ##addToSlot(presenter) - Adding Presenter
 Add presenter with in a presenter, define the presenter slot in the parent presenter and override the view's slot method `addToSlot(...)` so that when the slot is added. 
 
