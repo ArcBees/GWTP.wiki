@@ -4,7 +4,47 @@ Presenters in GWTP have a concept of slots. Slots are basically placeholder wher
 GWTP has two types of presenter slots. Both use the slot methods the same but are initialized differently in the presenter. 
 
 ##Layout Presenters
-The layout slots direct the application layout as in the header, footer and content.
+The layout slots direct the application layout as in the header, footer and content. 
+
+* Layout presenters initialize the slot by using the @ContentSlot annotation. 
+```java
+@ContentSlot
+public static final Type<RevealContentHandler<?>> TYPE_SetMainContent = new Type<RevealContentHandler<?>>();
+```
+
+* See how it is used [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/ApplicationPresenter.java).
+```java
+public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView, ApplicationPresenter.MyProxy> {
+    public interface MyView extends View {
+    }
+
+    @ContentSlot
+    public static final Type<RevealContentHandler<?>> TYPE_SetMainContent = new Type<RevealContentHandler<?>>();
+    
+    public static final Object TYPE_HeaderPresenter = new Object();
+
+    private HeaderPresenter headerPresenter;
+    
+    @ProxyStandard
+    public interface MyProxy extends Proxy<ApplicationPresenter> {
+    }
+
+    @Inject
+    public ApplicationPresenter(final EventBus eventBus, final MyView view, final MyProxy proxy,
+            final HeaderPresenter headerPresenter) {
+        super(eventBus, view, proxy, RevealType.Root);
+        
+        this.headerPresenter = headerPresenter;
+    }
+    
+    @Override
+    protected void onBind() {
+        super.onBind();
+        
+        setInSlot(TYPE_HeaderPresenter, headerPresenter);
+    }
+}
+```
 
 ##Child Presenters
 The child presenters are children of the layout presenters. 
