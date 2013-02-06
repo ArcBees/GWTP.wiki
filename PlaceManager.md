@@ -51,16 +51,6 @@ public class PlaceManager extends PlaceManagerImpl {
     }
 }
 ```
-
-###revealPlace Recursion
-To explain that last comment a bit more, a situation that could occur if `revealDefaultPlace` redirected the user and changed the URL would be to make it impossible for the user to go back to where he was before using the back button of his browser. That is, if you're at #!invalid and get redirected to `#!valid` then hitting back gets you back to #!invalid which redirects you again to `#!valid`. To make sure this doesn't happen we use the two parameter variant of revealPlace and pass false as a second parameter so that you get redirected to the page corresponding to `#!valid` but the browser's history is not updated and the URL stays at `#!invalid`.
-
-* Set to false:
-```java 
-revealPlace(defaultPlaceRequest, false);
-```
-
-
 * When using a custom `PlaceManager` instantiate the DefaultMoule with the `PlaceManager.class` like `DefaultModue(PlaceManager.class)`.
 ```java
 public class ClientModule extends AbstractPresenterModule {
@@ -75,6 +65,14 @@ public class ClientModule extends AbstractPresenterModule {
         bind(CurrentUserDto.class).asEagerSingleton();
     }
 }
+```
+
+###RevealPlace Recursion
+To explain that how revealDefaultPlace works a bit more, a situation that could occur if `revealDefaultPlace` redirected the user and changed the URL would be to make it impossible for the user to go back to where he was before using the back button of his browser. That is, if you're at #!invalid and get redirected to `#!valid` then hitting back gets you back to #!invalid which redirects you again to `#!valid`. To make sure this doesn't happen we use the two parameter variant of revealPlace and pass false as a second parameter so that you get redirected to the page corresponding to `#!valid` but the browser's history is not updated and the URL stays at `#!invalid`.
+
+* Set to false:
+```java 
+revealPlace(defaultPlaceRequest, false);
 ```
 
 ###DefaultModule
