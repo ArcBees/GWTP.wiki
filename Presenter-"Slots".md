@@ -4,7 +4,7 @@ Presenters in GWTP have a concept of slots. Slots are basically placeholder wher
 GWTP has a few different ways to setup presenter's, but each presenter type uses the slot methods the same. 
 
 ##Nested or Layout Presenters
-The nested or layout slots direct the application layout as in the header, footer and content. Layout presenters which can be nested in many different ways communicate via the Eventbus. The `@NameToken` can be used with the PlaceManager to handle url navigation. 
+The nested or layout presenters direct the application layout as in the header, footer and content. Layout presenters which can be nested in many different ways communicate via the Eventbus. The `@NameToken` can be used with the PlaceManager to handle url navigation. 
 
 * Layout presenters initialize the slot by using the @ContentSlot annotation. 
 ```java
