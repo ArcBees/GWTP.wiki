@@ -12,7 +12,6 @@ The presenter class should now look like this:
 ```java
 public class MainPagePresenter extends 
 Presenter<MainPagePresenter.MyView, MainPagePresenter.MyProxy> {
-
   public interface MyView extends View {}
 
   public interface MyProxy extends ProxyPlace<MainPagePresenter> {}
