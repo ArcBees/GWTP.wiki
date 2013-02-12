@@ -45,6 +45,9 @@ Advanced Features<br/>
 [[Client Action Handlers]]<br/>
 [[Client Side Caching]]<br/>
 
+Comparisons<br/>
+[[Comparison with GWT Dispatch]]<br/>
+
 Samples<br/>
 [[Simple Nested Sample]] <font color="red"><strong><i>new</i></strong></font><br/> 
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
