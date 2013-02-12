@@ -165,16 +165,6 @@ See more on [[Layout Panels]]
 ## Delegate some actions from the view to the presenter
 See how to use [[UiHandlers]] 
 
-## Notifying the user of code split requests
-
-If you'd like to notify the user when an asynchronous request is performed by GWTP as a result of code splitting, you can do so easily simply by listening to the following events:
-```java
-  AsyncCallStartEvent
-  AsyncCallSuccessEvent
-  AsyncCallFailEvent
-```
-For example, you can display a `Loading...` message when the first event is handled, and clear it when one of the other two is received. Check out the events javadoc for details.
-
 ## Why Proxies?
 
 Proxies are light-weight classes whose size doesn't depend on the complexity of the underlying presenter and view. They are instantiated as soon as the application loads and are responsible for listening to any event that would require their associated presenter and view to be created. Proxies are the key to a fast MVP web application, they enable code splitting and lazy instantiation of the largest part of your code.
