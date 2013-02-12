@@ -34,7 +34,6 @@ Features<br/>
 [[Events]] <font color="red"><strong><i>new</i></strong></font><br/> 
 [[Website Embedding]] <font color="red"><strong><i>new</i></strong></font><br/> 
 [[Layout Panels]] <font color="red"><strong><i>new</i></strong></font><br/> 
-[[Layout Presenter]] <font color="red"><strong><i>new</i></strong></font><br/> 
 
 Advanced Features<br/>
 [[Action Validators]]<br/>
@@ -47,7 +46,6 @@ Advanced Features<br/>
 [[Client Side Caching]]<br/>
 
 Samples<br/>
-[[Simple Nested Sample]] <font color="red"><strong><i>new</i></strong></font><br/> 
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 
 Testing<br/>
