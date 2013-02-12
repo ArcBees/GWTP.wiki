@@ -1,5 +1,9 @@
 #Simple Nested Sample
 
+##Reference
+* [Nested Presenter Slots](https://github.com/ArcBees/GWTP/wiki/Presenter-%22Slots%22)
+* [Nested Sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-nested)
+
 #Introduction
 The goal of this tutorial is to help you get a complete overview using GWTP's Model-View-Presenter architecture. Part one will focus mainly on nested presenters. For a complete example on how to use GWTP in Ecplise, take a look at the GettingStarted tutorial.
 
