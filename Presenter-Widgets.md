@@ -10,6 +10,7 @@ Instantiating a PresenterWidget is the responsibility of its parent. One way to 
 * [Presenter Widget Example](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/widget/header)
 
 #Create a Presenter Widget
+Below is a simple example of a `PresenterWidget`. Find the source [here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/widget/header).
 
 ##Presenter
 ```java
