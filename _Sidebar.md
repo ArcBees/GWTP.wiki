@@ -29,6 +29,7 @@ Features<br/>
 [[GIN Binding]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Popup Presenter]] <font color="red"><strong><i>new</i></strong></font><br/> 
 [[Navigation Confirmation]] <font color="red"><strong><i>new</i></strong></font><br/> 
+[[Tabbed Presenters]] <font color="red"><strong><i>new</i></strong></font><br/> 
 
 Advanced Features<br/>
 [[Action Validators]]<br/>
