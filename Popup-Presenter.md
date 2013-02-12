@@ -1,5 +1,9 @@
 A popup presenter is a popup panel or dialog that will overlay the document. 
 
+GWTP has native support for dialog boxes and popup panels that follows an MVP architecture. Simply create a PresenterWidget and a View for your dialog box then you can use the addToPopupSlot method of PresenterWidget to create a local popup, or fire the RevealRootPopupContentEvent to create an application wide popup. The first version will be hidden and redisplayed whenever it's parent presenter is. The second one will be displayed even after navigation. For more examples, look at tabsample.
+
+Popup PresenterWidgets receive all the standard lifecycle calls (although they usually won't receive the call to onReset() when they are first added, as documented in addToPopupSlot). Moreover, dialog boxes are automatically hidden if the user navigates away from the page. You can decide to close them permanently or show them automatically when the user comes back.
+
 ##Reference
 * [Popup Presenter Example](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/infopopup)
 * [Add Popup Presenter](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/globaldialog/GlobalDialogSubTabPresenter.java#L79)
