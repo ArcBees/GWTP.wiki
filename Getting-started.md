@@ -147,14 +147,7 @@ See more on [[Presenter "Slots"]]
 See more on [[Tabbed Presenters]]
 
 ## Presenter widgets
-
-Sometimes you will need a graphical object that can be instantiated multiple times (like a Widget) but that contain a lot of logic (like a Presenter). Implementing such an object as a Widget would force you to mix logic and UI code in the same class. Implementing it as a Presenter-Proxy-View triplet is not possible because a Presenter is a singleton: it's instantiated only once.
-
-In this case, what you need is PresenterWidget-View pair. PresenterWidgets are simplified Presenters: they have no proxy and they don't need to implement the `revealInParent()` method. As a result, the parent presenter of a PresenterWidget is responsible for creating it and adding it to its view. 
-
-You can also use a PresenterWidget instead for a graphical object you do not plan to instantiate multiple times, but that it complex enough to justify a new class. For example, in a IDE-like application, you might want to have a main presenter responsible of the entire screen, but fill the different panes with various PresenterWidgets. 
-
-Instantiating a PresenterWidget is the responsibility of its parent. One way to proceed is simple to inject the desired PresenterWidget in its parent presenter's constructor. Then, when this parent is revealed (see [#Hooking_up_to_your_Presenter onReveal]), you can call `setInSlot` passing this PresenterWidget and the slot you want to place it in. Calling `setInSlot` will make sure that this presenter widget's lifecycle methods are correctly called.
+See more on [[Presenter Widgets]]
 
 ## Dialog box and popup panels
 See more on [[Popup Presenter]]
