@@ -60,28 +60,3 @@ Make sure that this interface has a single method and that the method accepts on
   }
 ```
 Calling `forceReveal()` in this way should only be done for leaf presenters that do not have a name token. In the case where the presenter is associated to a place, use a method from the `PlaceManager` instead.
-
-## Using manual reveal
-Find out more about [[Presenter Manual Reveal]] here.
-
-## Setting the source on fireEvent with your own objects
-Since we already implemented that way of working with our presenter, place manger and proxy, here's how to implement this feature on any other objects.
-
-```java
-public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventBus {
-  @Inject
-  private static EventBus eventBus;
-
-  @Override
-  public void onFailure(Throwable caught) {
-    ShowMessageEvent.fire(this, "Oops! Something went wrong!");
-  }
-
-  @Override
-  public void fireEvent(GwtEvent<?> event) {
-      eventBus.fireEvent(this, event);
-  }
-}
-```
-
-`HasEventBus` here is important and also the static injection of the eventBus on your custom object.
