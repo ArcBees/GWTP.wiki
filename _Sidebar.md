@@ -1,3 +1,6 @@
+Search<br/>
+<a href="http://www.google.com/cse/home?cx=011138278718949652927:5yuja8xc600">GWTP Custom Docs Search</a><br/>
+
 About<br/>
 [[Overview of the library]]<br/>
 [[License]]<br/>
