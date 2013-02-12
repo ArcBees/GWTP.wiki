@@ -35,16 +35,11 @@ As you can see, there's no server logic at this point. We're only focusing on si
 Adding dependencies to `Gwtpnestedsamples.gwt.xml`
 
 Before starting to write anything, don't forget to add every dependencies we need inside `Gwtpnestedsamples.gwt.xml` : 
+* See more on [[bootstrapping]].
 ```xml
   <inherits name="com.google.gwt.uibinder.UiBinder" />
   <inherits name="com.google.gwt.inject.Inject" />
-  <inherits name="com.gwtplatform.mvp.Mvp" /> 
-```
-
-and also :
-```xml
-  <define-configuration-property name="gin.ginjector" is-multi-valued="false" />
-  <set-configuration-property name="gin.ginjector" value="com.gwtplatform.samples.nested.client.gin.ClientGinjector" /> 
+  <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
 ```
 
 Those two lines are used by GWTP proxy generator. 
@@ -137,39 +132,6 @@ public class ClientModule extends AbstractPresenterModule {
 ```
 
 Time to bind everything. Presenters will be explained bellow. GWTP needs a couple of components bound in the `DefaultModule`. You can also see that we bind the `DefaultPlace` annotation we defined before, we're binding it to the constant `NameTokens.homePage` to indicate we want to reveal this page by default.
-
-`class com.gwtplatform.samples.nested.client.gin.ClientGinjector`:
-```java
-@GinModules({ClientModule.class})
-public interface ClientGinjector extends Ginjector {
-  PlaceManager getPlaceManager();
-  EventBus getEventBus();
-
-  Provider<MainPagePresenter> getMainPagePresenter();
-  AsyncProvider<HomePresenter> getHomePresenter();
-  AsyncProvider<ContactPresenter> getContactPresenter();
-  AsyncProvider<AboutUsPresenter> getAboutUsPresenter();
-}
-```
-
-We need these methods in our injector so that automatically generated proxy can use dependency injection (due to a limitation in google-gin). The `getMainPagePresenter` method returns a `Provider` because `MainPagePresenter` doesn't use code splitting. The other presenters do, so their getter need to return an `AsyncProvider`.
-
-`package com.gwtplatform.samples.nested.client.Gwtpnestedsample`:
-```java
-public class Gwtpnestedsample implements EntryPoint {
-    public final ClientGinjector ginjector = GWT.create(ClientGinjector.class);
-    
-    @Override
-    public void onModuleLoad() {
-        //This is required for Gwt-Platform proxy's generator.
-        DelayedBindRegistry.bind(ginjector);
-        
-        ginjector.getPlaceManager().revealCurrentPlace();
-    }
-}
-```
-
-Finally we get to write our entry point. Once we load our app, `revealCurrentPlace()` will be triggered and is going to call our default place.
 
 ##Step 3: Creating a custom widget
 I've written a simple menu widget and since there's no complex logic at all I got rid of the presenter. Try to keep it simple and rely on the powerful of !UiBinder.
