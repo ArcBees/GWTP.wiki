@@ -3,6 +3,9 @@ Using events in GWTP.
 ##UiHandlers
 See more on [[UiHandlers]]
 
+##Event Generation
+See more on event [[Boilerplate Generation]].
+
 ## Setting the source on fireEvent with your own objects
 Since we already implemented that way of working with our presenter, place manger and proxy, here's how to implement this feature on any other objects.
 
