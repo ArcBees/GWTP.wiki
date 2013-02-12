@@ -1,5 +1,8 @@
 How to help make this project better...
 
+##Reference
+* [[Contributing Guidelines]]
+
 #Cloning
 Cloning will download the entire project including all the large files we have messed around with in the past. There are some options to exclude the history to save on space and time to clone.
 
