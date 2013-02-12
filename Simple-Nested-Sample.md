@@ -119,7 +119,6 @@ You're probably asking yourself why we're defining both a `getHomePage` method a
 public class ClientModule extends AbstractPresenterModule {
   @Override
   protected void configure() {
-
     //Singletons
     install(new DefaultModule(GwtpnestedsamplePlaceManager.class));
 
@@ -208,7 +207,8 @@ public class MainPageView extends ViewImpl implements MyView {
   private static MainPageViewUiBinder uiBinder = GWT.create(MainPageViewUiBinder.class);
   interface MainPageViewUiBinder extends UiBinder<Widget, MainPageView> {}
 
-  @UiField FlowPanel mainContentPanel;
+  @UiField SimplePanel mainContentPanel;
+
   public MainPageView() {
     initWidget(uiBinder.createAndBindUi(this));
   }
@@ -216,17 +216,9 @@ public class MainPageView extends ViewImpl implements MyView {
   @Override
   public void setInSlot(Object slot, Widget content) {
     if (slot == MainPagePresenter.TYPE_SetMainContent) {
-      setMainContent(content);
+      mainContentPanel.setWidget(content);
     } else {
       super.setInSlot(slot, content);
-    }
-  }
-
-  private void setMainContent(Widget content) {
-    mainContentPanel.clear();
-    
-    if (content != null) {
-      mainContentPanel.add(content);
     }
   }
 }
@@ -240,12 +232,9 @@ GWTP will call `setInSlot` when a child presenter asks to be added under this vi
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
     xmlns:g="urn:import:com.google.gwt.user.client.ui"
     xmlns:npui="urn:import:com.gwtplatform.samples.nested.client.ui">
-    
   <g:HTMLPanel>
     <npui:MainMenu />
-        
-    <g:FlowPanel ui:field="mainContentPanel" />
-        
+        <g:SimplePanel ui:field="mainContentPanel" />
     <npui:MainMenu />
   </g:HTMLPanel>
 </ui:UiBinder> 
