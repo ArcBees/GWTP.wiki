@@ -48,6 +48,7 @@ Advanced Features<br/>
 Comparisons<br/>
 [[Comparison with GWT Dispatch]]<br/>
 [[Comparison with GWT MVP]]<br/>
+[[Comparison with GWT Presenter]]<br/>
 
 Samples<br/>
 [[Simple Nested Sample]] <font color="red"><strong><i>new</i></strong></font><br/> 
