@@ -33,6 +33,7 @@ Features<br/>
 [[Presenter Widget]] <font color="red"><strong><i>new</i></strong></font><br/> 
 [[Events]] <font color="red"><strong><i>new</i></strong></font><br/> 
 [[Website Embedding]] <font color="red"><strong><i>new</i></strong></font><br/> 
+[[Layout Panels]] <font color="red"><strong><i>new</i></strong></font><br/> 
 
 Advanced Features<br/>
 [[Action Validators]]<br/>
