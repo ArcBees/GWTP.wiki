@@ -11,4 +11,4 @@ protected void revealInParent() {
 }
 ```
 
-Better yet, your application can contain both pages that behave as layout panels and others that behave like standard web pages (i.e. [http://code.google.com/webtoolkit/doc/latest/DevGuideUiPanels.html#BasicPanels basic panels]). The latter simply have to fire a `RevealRootContentEvent`.
+Better yet, your application can contain both pages that behave as layout panels and others that behave like standard web pages (i.e. [basic panels](http://code.google.com/webtoolkit/doc/latest/DevGuideUiPanels.html#BasicPanels)). The latter simply have to fire a `RevealRootContentEvent`.
