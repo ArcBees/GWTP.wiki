@@ -46,6 +46,7 @@ Advanced Features<br/>
 [[Client Side Caching]]<br/>
 
 Samples<br/>
+[[Simple Nested Sample]] <font color="red"><strong><i>new</i></strong></font><br/> 
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 
 Testing<br/>
