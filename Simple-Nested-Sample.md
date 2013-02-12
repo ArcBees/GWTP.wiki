@@ -42,7 +42,7 @@ Before starting to write anything, don't forget to add every dependencies we nee
 ```
 
 and also :
-```
+```xml
   <define-configuration-property name="gin.ginjector" is-multi-valued="false" />
   <set-configuration-property name="gin.ginjector" value="com.gwtplatform.samples.nested.client.gin.ClientGinjector" /> 
 ```
@@ -242,16 +242,9 @@ public class MainPageView extends ViewImpl implements MyView {
   private static MainPageViewUiBinder uiBinder = GWT.create(MainPageViewUiBinder.class);
   interface MainPageViewUiBinder extends UiBinder<Widget, MainPageView> {}
 
-  public final Widget widget;
-  
   @UiField FlowPanel mainContentPanel;
   public MainPageView() {
-    widget = uiBinder.createAndBindUi(this);
-  }
-
-  @Override
-  public Widget asWidget() {
-    return widget;
+    initWidget(uiBinder.createAndBindUi(this));
   }
 
   @Override
@@ -326,15 +319,8 @@ public class HomeView extends ViewImpl implements MyView {
   private static HomeViewUiBinder uiBinder = GWT.create(HomeViewUiBinder.class);
   interface HomeViewUiBinder extends UiBinder<Widget, HomeView> {}
   
-  private final Widget widget;
-  
   public HomeView() {
-    widget = uiBinder.createAndBindUi(this);
-  }
-
-  @Override
-  public Widget asWidget() {
-    return widget;
+    initWidget(uiBinder.createAndBindUi(this));
   }
 }
 ```
