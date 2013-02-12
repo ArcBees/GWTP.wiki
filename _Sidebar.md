@@ -28,7 +28,6 @@ Features<br/>
 [[UiHandlers]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[GIN Binding]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Popup Presenter]] <font color="red"><strong><i>new</i></strong></font><br/> 
-[[Layout Panels]] <font color="red"><strong><i>new</i></strong></font><br/> 
 
 Advanced Features<br/>
 [[Action Validators]]<br/>
