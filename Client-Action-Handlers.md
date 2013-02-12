@@ -1,4 +1,4 @@
-#Client Action Handlers
+Client action handlers or rpc-dispatch.
 
 #Introduction
 Introduced in GWTP 0.5, client action handlers are a powerful way to extend the command pattern.
@@ -96,7 +96,7 @@ public class MyClientActionHandlerRegistry extends
 }
 ```
 
-##Testing Presenters that use client action handlers ==
+##Testing Presenters that use client action handlers
 ```java
 @RunWith(MockitoJUnitRunner.class)
 public class TestMyPresenter {
