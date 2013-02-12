@@ -160,10 +160,7 @@ You can also use a PresenterWidget instead for a graphical object you do not pla
 Instantiating a PresenterWidget is the responsibility of its parent. One way to proceed is simple to inject the desired PresenterWidget in its parent presenter's constructor. Then, when this parent is revealed (see [#Hooking_up_to_your_Presenter onReveal]), you can call `setInSlot` passing this PresenterWidget and the slot you want to place it in. Calling `setInSlot` will make sure that this presenter widget's lifecycle methods are correctly called.
 
 ## Dialog box and popup panels
-
-GWTP has native support for dialog boxes and popup panels that follows an MVP architecture. Simply create a PresenterWidget and a View for your dialog box then you can use the `addToPopupSlot` method of PresenterWidget to create a local popup, or fire the `RevealRootPopupContentEvent` to create an application wide popup. The first version will be hidden and redisplayed whenever it's parent presenter is. The second one will be displayed even after navigation. For more examples, look at `tabsample`.
-
-Popup PresenterWidgets receive all the standard lifecycle calls (although they usually won't receive the call to `onReset()` when they are first added, as documented in `addToPopupSlot`). Moreover, dialog boxes are automatically hidden if the user navigates away from the page. You can decide to close them permanently or show them automatically when the user comes back.
+See more on [[Popup Presenter]]
 
 ## Navigation confirmation
 
