@@ -147,7 +147,7 @@ See more on [[Presenter "Slots"]]
 See more on [[Tabbed Presenters]]
 
 ## Presenter widgets
-See more on [[Presenter Widgets]]
+See more on [[Presenter Widget]]
 
 ## Dialog box and popup panels
 See more on [[Popup Presenter]]
