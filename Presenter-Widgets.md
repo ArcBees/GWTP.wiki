@@ -5,3 +5,91 @@ In this case, what you need is PresenterWidget-View pair. PresenterWidgets are s
 You can also use a PresenterWidget instead for a graphical object you do not plan to instantiate multiple times, but that it complex enough to justify a new class. For example, in a IDE-like application, you might want to have a main presenter responsible of the entire screen, but fill the different panes with various PresenterWidgets. 
 
 Instantiating a PresenterWidget is the responsibility of its parent. One way to proceed is simple to inject the desired PresenterWidget in its parent presenter's constructor. Then, when this parent is revealed (see [#Hooking_up_to_your_Presenter onReveal]), you can call `setInSlot` passing this PresenterWidget and the slot you want to place it in. Calling `setInSlot` will make sure that this presenter widget's lifecycle methods are correctly called.
+
+##Reference
+* [Presenter Widget Example](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/widget/header)
+
+#Create a Presenter Widget
+
+##Presenter
+```java
+public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> implements
+        HeaderUiHandlers {
+    public interface MyView extends View, HasUiHandlers<HeaderUiHandlers> {
+    }
+    
+    public static final Object TYPE_LoginPresenter = new Object();
+    
+    private final LoginPresenter loginPresenter;
+    
+    @Inject
+    public HeaderPresenter(final EventBus eventBus, final MyView view, final LoginPresenter loginPresenter) {
+        super(eventBus, view);
+        
+        this.loginPresenter = loginPresenter;
+
+        getView().setUiHandlers(this);
+    }
+    
+    @Override
+    protected void onBind() {
+        super.onBind();
+        
+        setInSlot(TYPE_LoginPresenter, loginPresenter);
+    }
+
+    @Override
+    public void onTestClick() {
+        Window.alert("The Presenter says Hi test");
+    }
+}
+```
+
+##View
+```java
+public class HeaderView extends ViewWithUiHandlers<HeaderUiHandlers> implements HeaderPresenter.MyView {
+    public interface Binder extends UiBinder<HTMLPanel, HeaderView> {
+    }
+    
+    @UiField
+    SimplePanel login;
+
+    @Inject
+    public HeaderView(final Binder binder) {
+        initWidget(binder.createAndBindUi(this));
+    }
+    
+    @Override
+    public void setInSlot(Object slot, Widget content) {
+        if (slot == HeaderPresenter.TYPE_LoginPresenter) {
+            login.setWidget(content);
+        }
+    }
+    
+    @UiHandler("test")
+    public void onTestClick(ClickEvent event) {
+        getUiHandlers().onTestClick();
+    }
+}
+```
+
+##UiBinder
+```java
+<ui:UiBinder xmlns:ui='urn:ui:com.google.gwt.uibinder'
+             xmlns:g='urn:import:com.google.gwt.user.client.ui'>
+    <ui:style>
+    </ui:style>
+    <g:HTMLPanel>
+        Login:
+        <g:Button ui:field="test">Test</g:Button>
+        <g:SimplePanel ui:field="login"/>
+    </g:HTMLPanel>
+</ui:UiBinder>
+```
+
+##UiHandlers
+```java
+public interface HeaderUiHandlers extends UiHandlers {
+    void onTestClick();
+}
+```
