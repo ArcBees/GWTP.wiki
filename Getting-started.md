@@ -165,30 +165,6 @@ See more on [[Layout Panels]]
 ## Delegate some actions from the view to the presenter
 See how to use [[UiHandlers]] 
 
-
-## Embedding a GWTP app in a webpage
-
-Say you have a standard HTML page and want the GWTP to appear within the `mainContent` element on that page. To do this, simply write your custom `RootPresenter` in this way:
-```java
-public class MyRootPresenter extends RootPresenter {
-
-  public static final class MyRootView extends RootView {
-    @Override
-    public void setInSlot(Object slot, Widget widget) {
-      RootPanel.get("mainContent").add(widget);
-    }
-  }
-
-  @Inject
-  public MyRootPresenter( EventBus eventBus, MyRootView myRootView ) {
-    super( eventBus, myRootView );
-  }
-}
-```
-
-Then, in your gin module, replace the following line: `bind(RootPresenter.class).asEagerSingleton();`
-by: `bind(RootPresenter.class).to(MyRootPresenter.class).asEagerSingleton();`
-
 ## Notifying the user of code split requests
 
 If you'd like to notify the user when an asynchronous request is performed by GWTP as a result of code splitting, you can do so easily simply by listening to the following events:
