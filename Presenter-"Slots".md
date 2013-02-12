@@ -91,7 +91,7 @@ public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> imp
 ```
 
 ##Popup Presenters
-The Popup Presenter skips the view's slot methods all together. When it is used it adds directly to the DOM and requests displays in the center or location selected. 
+The Popup Presenter skips the view's slot methods all together. When it is used it adds directly to the DOM and requests displays in the center or location selected. See more on [[Popup Presenter]] here.
 
 * Example of rendering a popup presenter. 
 ```java
