@@ -60,3 +60,12 @@ Make sure that this interface has a single method and that the method accepts on
   }
 ```
 Calling `forceReveal()` in this way should only be done for leaf presenters that do not have a name token. In the case where the presenter is associated to a place, use a method from the `PlaceManager` instead.
+
+## Notifying the user of code split requests
+If you'd like to notify the user when an asynchronous request is performed by GWTP as a result of code splitting, you can do so easily simply by listening to the following events:
+```java
+  AsyncCallStartEvent
+  AsyncCallSuccessEvent
+  AsyncCallFailEvent
+```
+For example, you can display a `Loading...` message when the first event is handled, and clear it when one of the other two is received. Check out the events javadoc for details.
