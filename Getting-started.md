@@ -144,10 +144,7 @@ See more on [[Presenter Lifecycle]]
 See more on [[Presenter "Slots"]]
 
 ## Tabbed presenters
-
-A particularly useful type of nested presenter is one in which the parent presenter display a list of links and clicking on any link causes a child presenter to appear.
-
-GWTP makes it easy to implement such presenters while maintaining a loosely coupled architecture. To use this feature the parent presenter needs to inherit from `TabContainerPresenter` and you will have to use the `@RequestTabs` and `@TabInfo` annotations. For an example, look at the [http://code.google.com/p/gwt-platform/source/browse#hg%2Fgwtp-samples%2Fgwtp-sample-tab tabsample] in the `samples` repository.
+See more on [[Tabbed Presenters]]
 
 ## Presenter widgets
 
