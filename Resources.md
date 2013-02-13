@@ -34,7 +34,7 @@ public class ResourceLoader {
 }
 ```
 
-###Demo Css Injection Use
+###Demo Css Injection
 * And Resources might be used like this:
 ```java
 //...
@@ -100,7 +100,7 @@ public interface GinjectorExtension {
 }
 ```
 
-###Demo AppMessages Use
+###Demo AppMessages
 * AppMessages might be setup like this:
 ```java
 @LocalizableResource.DefaultLocale("en")
