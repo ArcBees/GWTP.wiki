@@ -18,6 +18,7 @@ Getting Started<br/>
 [[Getting started]]<br/>
 
 Features<br/>
+[[Resources]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Presenter "Slots"]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Presenter Lifecycle]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Presenter Manual Reveal]] <font color="red"><strong><i>new</i></strong></font><br/>
