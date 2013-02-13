@@ -1,4 +1,4 @@
-This explains bootstrapping and using resources.
+This explains bootstrapping and using resources some of which are Messages, Constants, CSS and Images.
 
 ##Reference
 The code below is taken from the GWTP-Samples-tab sample.
