@@ -10,6 +10,11 @@ The code below is taken from the GWTP-Samples-tab sample.
 * [HomeNewsView](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.java)
 * [HomeNewsView.ui.xml](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.ui.xml)
 
+###Resources Directory
+The properties, images and css file types are located in the resources folder.
+
+* [Resource Folder Location](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab/src/main/resources/com/gwtplatform/samples/tab/client/resources)
+
 ##CSS Injection
 Loading resources is as simple as binding a eager singleton in the ClientModule.
 
