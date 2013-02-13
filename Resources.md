@@ -11,7 +11,7 @@ The code below is taken from the GWTP-Samples-tab sample.
 * [HomeNewsView.ui.xml](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.ui.xml)
 
 ###Resources Directory
-The properties, images and css file types are located in the resources folder.
+The properties, images and css file types are located in the resources folder. The resources need to exist in the same package or in the resource folder matching package to be used.
 
 * [Resource Folder Location](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab/src/main/resources/com/gwtplatform/samples/tab/client/resources)
 
