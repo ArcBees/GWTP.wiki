@@ -65,7 +65,8 @@ public class ResourceLoader {
 ```xml
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:g="urn:import:com.google.gwt.user.client.ui">
     
-    <ui:with field="resources" type="com.gwtplatform.samples.tab.client.resources.AppResources"/>
+    <ui:with field="resources" 
+             type="com.gwtplatform.samples.tab.client.resources.AppResources"/>
 
     <g:HTMLPanel>
         <!-- Resource Examples Below -->
