@@ -198,6 +198,9 @@ static TabData getTabLabel(MyConstants constants, IsAdminGateKeeper gateKeeper) 
 }
 ```
 
+##Resources
+Injecting CSS and binding resources docs can be foud here: [[Resources]].
+
 #FAQ
 
 ##Important Notes
