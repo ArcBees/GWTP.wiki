@@ -50,3 +50,28 @@ public interface GinjectorExtension {
     AppMessages getAppMessages();
 }
 ```
+
+* AppMessages might be setup like this:
+```java
+@LocalizableResource.DefaultLocale("en")
+public interface AppMessages extends Messages {
+     String iWillOrderNumberOf(Integer number);
+}
+```
+* And AppMessages might be used like this:
+```java
+//...
+    private final AppConstants appConstants;
+    private final AppMessages appMessages;
+
+    @Inject
+    public HomeNewsView(Binder uiBinder, final AppResources resources, final AppConstants appConstants,
+            final AppMessages appMessages) {
+        this.resources = resources;
+        this.appConstants = appConstants;
+        this.appMessages = appMessages;
+
+        initWidget(uiBinder.createAndBindUi(this));
+    }
+//...
+```
