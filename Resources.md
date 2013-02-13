@@ -34,6 +34,54 @@ public class ResourceLoader {
 }
 ```
 
+* And Resources might be used like this:
+```java
+//...
+    @UiField(provided = true)
+    AppResources resources;
+    @UiField
+    Anchor confirmationLink;
+    @UiField
+    HTML orderText;
+    @UiField
+    HTML gwtpTitle;
+
+    private final AppConstants appConstants;
+    private final AppMessages appMessages;
+
+    @Inject
+    public HomeNewsView(Binder uiBinder, final AppResources resources, final AppConstants appConstants,
+            final AppMessages appMessages) {
+        this.resources = resources;
+        this.appConstants = appConstants;
+        this.appMessages = appMessages;
+
+        initWidget(uiBinder.createAndBindUi(this));
+    }
+//...
+```
+* Example of using resources in UiBinder
+```xml
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:g="urn:import:com.google.gwt.user.client.ui">
+    
+    <ui:with field="resources" type="com.gwtplatform.samples.tab.client.resources.AppResources"/>
+
+    <g:HTMLPanel>
+        <!-- Resource Examples Below -->
+        <div>Example use of Messages:</div>
+        <g:HTML ui:field="orderText"/>
+        
+        <div>Example use of Constants:</div>
+        <g:HTML ui:field="gwtpTitle"/>
+        
+        <div>Example use of ImageResource:</div>
+        <g:Image resource="{resources.logo}" styleName="{resources.styles.logo}"/>
+        
+        <div class="{resources.styles.divBorder}">Example use of Css Resource:</div>
+    </g:HTMLPanel>
+</ui:UiBinder> 
+```
+
 ## Bootstrapping Resources
 Instantiating the Messages and Constant resource types for use with dependency injection can be done by extending the ginjector.
 
