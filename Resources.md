@@ -103,7 +103,7 @@ Instantiating the Messages and Constant resource types for use with dependency i
 ```xml
 <set-configuration-property name="gin.ginjector.extensions"
      value="com.gwtplatform.samples.tab.client.gin.GinjectorExtension"/>
-``` 
+```
 
 * Setup the GinjectorExtension class: [GinjectorExtension](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin/GinjectorExtension.java)
 ```java
