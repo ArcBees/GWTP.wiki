@@ -52,12 +52,8 @@ public class ResourceLoader {
 //...
     @UiField(provided = true)
     AppResources resources;
-    @UiField
-    Anchor confirmationLink;
-    @UiField
-    HTML orderText;
-    @UiField
-    HTML gwtpTitle;
+
+//...
 
     private final AppConstants appConstants;
     private final AppMessages appMessages;
