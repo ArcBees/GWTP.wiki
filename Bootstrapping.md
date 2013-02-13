@@ -104,7 +104,7 @@ public class BootstrapperImpl implements Bootstrapper {
     private final PlaceManager placeManager;
 
     @Inject
-    public BoostrapperImpl(PlaceManager placeManager) {
+    public BootstrapperImpl(PlaceManager placeManager) {
         this.placeManager = placeManager;
     }
 
