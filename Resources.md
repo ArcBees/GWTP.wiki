@@ -126,8 +126,10 @@ public interface AppMessages extends Messages {
     private final AppMessages appMessages;
 
     @Inject
-    public HomeNewsView(Binder uiBinder, final AppResources resources, 
-            final AppConstants appConstants, final AppMessages appMessages) {
+    public HomeNewsView(Binder uiBinder,
+                        AppResources resources, 
+                        AppConstants appConstants,
+                        AppMessages appMessages) {
         this.resources = resources;
         this.appConstants = appConstants;
         this.appMessages = appMessages;
