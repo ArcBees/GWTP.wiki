@@ -1,7 +1,14 @@
 This explains bootstrapping and using resources.
 
 ##Reference
-* TODO - link to tabs sample
+The code below is taken from the GWTP-Samples-tab sample.
+
+* [Gin Directory](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin) - ResourceLoader located here.
+* [Gwtptabsample.gwt.xml](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/Gwtptabsample.gwt.xml)
+* [ClientModule](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin/ClientModule.java)
+* [GinjectorExtension](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin/GinjectorExtension.java)
+* [HomeNewsView](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.java)
+* [HomeNewsView](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.ui.xml)
 
 ##CSS Injection
 Loading resources is as simple as binding a eager singleton in the ClientModule.
