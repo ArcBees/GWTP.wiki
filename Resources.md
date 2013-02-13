@@ -1,7 +1,7 @@
 This explains bootstrapping and using resources. This goes over resource types Messages, Constants, CSS and Images.
 
 ##Reference
-The code below is taken from the GWTP-Samples-tab sample.
+The code snippets are taken from GWTP-Samples-Tab sample.
 
 * [Gin Directory](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin)
 * [Gwtptabsample.gwt.xml](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/Gwtptabsample.gwt.xml)
