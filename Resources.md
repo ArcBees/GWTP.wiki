@@ -39,8 +39,8 @@ Instantiating the Messages and Constant resource types for use with dependency i
 
 * Add this to the GWT project module.
 ```xml
-  <set-configuration-property name="gin.ginjector.extensions"
-                              value="com.gwtplatform.samples.tab.client.gin.GinjectorExtension"/>
+<set-configuration-property name="gin.ginjector.extensions"
+     value="com.gwtplatform.samples.tab.client.gin.GinjectorExtension"/>
 ``` 
 
 * Setup the GinjectorExtension class:
