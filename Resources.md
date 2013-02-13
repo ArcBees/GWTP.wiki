@@ -33,3 +33,20 @@ public class ResourceLoader {
     }
 }
 ```
+
+## Bootstrapping Resources
+Instantiating the Messages and Constant resource types for use with dependency injection can be done by extending the ginjector.
+
+* Add this to the GWT project module.
+```xml
+  <set-configuration-property name="gin.ginjector.extensions"
+                              value="com.gwtplatform.samples.tab.client.gin.GinjectorExtension"/>
+``` 
+
+* Setup the GinjectorExtension class:
+```java
+public interface GinjectorExtension {
+    AppConstants getAppConstants();
+    AppMessages getAppMessages();
+}
+```
