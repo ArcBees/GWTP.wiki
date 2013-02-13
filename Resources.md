@@ -42,7 +42,7 @@ public class ResourceLoader {
 ```
 
 ###Demo Css Injection
-* And Resources might be used like this: [HomeNewsView](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.java
+* And Resources might be used like this: [HomeNewsView](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.java)
 ```java
 //...
     @UiField(provided = true)
