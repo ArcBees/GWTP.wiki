@@ -114,14 +114,14 @@ public interface GinjectorExtension {
 ```
 
 ###Demo AppMessages
-* AppMessages might be setup like this:
+* AppMessages might be setup like this: [AppMessages](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/resources/AppMessages.java)
 ```java
 @LocalizableResource.DefaultLocale("en")
 public interface AppMessages extends Messages {
      String iWillOrderNumberOf(Integer number);
 }
 ```
-* And AppMessages might be used like this:
+* And AppMessages might be used like this: [HomeNewsView](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.java)
 ```java
 //...
     private final AppConstants appConstants;
