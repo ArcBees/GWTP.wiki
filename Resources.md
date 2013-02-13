@@ -83,8 +83,8 @@ public class ResourceLoader {
 </ui:UiBinder> 
 ```
 
-## Bootstrapping Resources
-Instantiating the Messages and Constant resource types for use with dependency injection can be done by extending the ginjector.
+##Bootstrapping Resources
+Instantiating the Messages and Constant resource types for use with dependency injection can be done by extending the ginjector. Two things have to be done to use this type of configuration. First add the ginjector extension to the GWT module. And secondly create a GinjectorExtension interface and add the resource classes as getters to it. Once this is done the Resource types can be injected into the other application classes.
 
 * Add this to the GWT project module.
 ```xml
