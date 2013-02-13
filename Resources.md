@@ -21,7 +21,7 @@ public class ClientModule extends AbstractPresenterModule {
 }
 ```
 
-* Example of the ResourceLoader class:
+* Example of the ResourceLoader class using `ensureInjected()`:
 ```java
 public class ResourceLoader {
     @Inject
