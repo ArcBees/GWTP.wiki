@@ -33,7 +33,7 @@ public class ClientModule extends AbstractPresenterModule {
 }
 ```
 
-* Example of the ResourceLoader class using `ensureInjected()`:
+* Example of the ResourceLoader class using `ensureInjected()`: [ResourceLoader](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin/ResourceLoader.java)
 ```java
 public class ResourceLoader {
     @Inject
