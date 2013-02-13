@@ -124,4 +124,14 @@ public interface AppMessages extends Messages {
         initWidget(uiBinder.createAndBindUi(this));
     }
 //...
+
+    @Override
+    public void display() {
+        String orderNumberOf = appMessages.iWillOrderNumberOf(5);
+        orderText.setText(orderNumberOf);
+
+        String gwtpTitle = appConstants.gwtpPlatformTitle();
+        this.gwtpTitle.setText(gwtpTitle);
+    }
+//...
 ```
