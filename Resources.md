@@ -3,17 +3,17 @@ This explains bootstrapping and using resources.
 ##Reference
 The code below is taken from the GWTP-Samples-tab sample.
 
-* [Gin Directory](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin) - ResourceLoader located here.
+* [Gin Directory](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin)
 * [Gwtptabsample.gwt.xml](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/Gwtptabsample.gwt.xml)
 * [ClientModule](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin/ClientModule.java)
 * [GinjectorExtension](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin/GinjectorExtension.java)
 * [HomeNewsView](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.java)
-* [HomeNewsView](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.ui.xml)
+* [HomeNewsView.ui.xml](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.ui.xml)
 
 ##CSS Injection
 Loading resources is as simple as binding a eager singleton in the ClientModule.
 
-* Example of binding resource loader in the client module.
+* Example of binding resource loader in the client module. [ClientModule](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin/ClientModule.java)
 ```java
 public class ClientModule extends AbstractPresenterModule {
     @Override
@@ -42,7 +42,7 @@ public class ResourceLoader {
 ```
 
 ###Demo Css Injection
-* And Resources might be used like this:
+* And Resources might be used like this: [HomeNewsView](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.java
 ```java
 //...
     @UiField(provided = true)
@@ -68,7 +68,7 @@ public class ResourceLoader {
     }
 //...
 ```
-* Example of using resources in UiBinder
+* Example of using resources in UiBinder: [HomeNewsView.ui.xml](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/application/homenews/HomeNewsView.ui.xml)
 ```xml
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:g="urn:import:com.google.gwt.user.client.ui">
     
@@ -94,13 +94,13 @@ public class ResourceLoader {
 ##Bootstrapping Resources
 Instantiating the Messages and Constant resource types for use with dependency injection can be done by extending the ginjector. Two things have to be done to use this type of configuration. First add the ginjector extension to the GWT module. And secondly create a GinjectorExtension interface and add the resource classes as getters to it. Once this is done the Resource types can be injected into the other application classes.
 
-* Add this to the GWT project module.
+* Add this to the GWT project module. [Gwtptabsample.gwt.xml](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/Gwtptabsample.gwt.xml)
 ```xml
 <set-configuration-property name="gin.ginjector.extensions"
      value="com.gwtplatform.samples.tab.client.gin.GinjectorExtension"/>
 ``` 
 
-* Setup the GinjectorExtension class:
+* Setup the GinjectorExtension class: [GinjectorExtension](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin/GinjectorExtension.java)
 ```java
 public interface GinjectorExtension {
     AppConstants getAppConstants();
@@ -132,7 +132,6 @@ public interface AppMessages extends Messages {
         initWidget(uiBinder.createAndBindUi(this));
     }
 //...
-
     @Override
     public void display() {
         String orderNumberOf = appMessages.iWillOrderNumberOf(5);
