@@ -53,7 +53,7 @@ public class PlaceManager extends PlaceManagerImpl {
 }
 ```
 
-* When using a custom `PlaceManager` instantiate the DefaultMoule with the `PlaceManager.class` like `DefaultModue(PlaceManager.class)`.
+* When using a custom `PlaceManager` instantiate the DefaultModule with the `PlaceManager.class` like `DefaultModue(PlaceManager.class)`.
 ```java
 public class ClientModule extends AbstractPresenterModule {
     @Override
