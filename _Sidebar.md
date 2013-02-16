@@ -1,3 +1,5 @@
+[![Donate](https://www.paypal.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=SDCQSKDTWZYCQ)
+
 Search<br/>
 <a href="http://www.google.com/cse/home?cx=011138278718949652927:5yuja8xc600">GWTP Custom Docs Search</a><br/>
 
