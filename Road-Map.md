@@ -13,7 +13,7 @@ As always we try to focus to give a clear and easy MVP pattern while removing as
 * Phonegap dispatcher
 * Restlike tokenizer
 * Professional liability license for business wishing to buy it
-* Move to version 1.0
+* ~~Move to version 1.0~~
 
 ##In future releases
 * A more deep proxy generator that will remove the need to write and bind the interfaces
