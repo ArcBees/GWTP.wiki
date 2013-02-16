@@ -9,8 +9,6 @@ About<br/>
 
 Download<br/>
 [[Maven Configuration]] <font color="red"><strong><i>new</i></strong></font><br/>
-
-Javadocs<br/>
 <a href="http://arcbees.github.com/GWTP/javadoc/apidocs/index.html">Javadocs</a><br/>
 
 Getting Started<br/>
