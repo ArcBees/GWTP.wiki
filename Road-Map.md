@@ -5,11 +5,11 @@ As always we try to focus to give a clear and easy MVP pattern while removing as
 ## Slated Features for 0.8
 * ~~Move to Github~~
 * ~~Ginjector generator~~
-* New and improved documentation
-* Codesplit bundle generator
-* Ability to add the slot of your presenter right into the ctor of your presenter
-* @Gatekeepers now accepts a list of string parameters that can be used as "roles".
-* Override strategy in the dispatcher to let the user customize the target link. We use this to be able to use easily phonegap.
+* ~~New and improved documentation~~
+* ~~Codesplit bundle generator~~
+* ~~Ability to add the slot of your presenter right into the ctor of your presenter~~
+* ~~@Gatekeepers now accepts a list of string parameters that can be used as "roles".~~
+* ~~Override strategy in the dispatcher to let the user customize the target link. We use this to be able to use easily phonegap.~~
 * Phonegap dispatcher
 * Restlike tokenizer
 * Professional liability license for business wishing to buy it
