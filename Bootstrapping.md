@@ -18,19 +18,24 @@ The provided options below have been available since `0.8-beta-1` release.
 
 #Bootrapping Configuration Options
 
+##Extending the generated Ginjector
+The generated ginjector can extends already existing ginjector interface by adding .extensions property. 
+```xml
+<extend-configuration-property name="gin.ginjector.extensions" 
+     value="com.gwtplatform.mvp.client.gin.MyGinjector"/>
+```
+
 ##Client Gin Modules
 Two methods exist for initializing the client gin modules.
 
 * Defining one module add this to the `Project.gwt.xml` module.
 ```xml
-<set-configuration-property name="gin.ginjector.modules"
+<extend-configuration-property name="gin.ginjector.modules"
      value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 ```
 
 * Defining more than one module add this the `Project.gwt.xml` module.
 ```xml
-<set-configuration-property name="gin.ginjector.modules"
-     value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
 <extend-configuration-property name="gin.ginjector.modules" 
      value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
