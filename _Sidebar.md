@@ -11,11 +11,11 @@ Download<br/>
 [[Maven Configuration]] <font color="red"><strong><i>new</i></strong></font><br/>
 <a href="http://arcbees.github.com/GWTP/javadoc/apidocs/index.html">Javadocs</a><br/>
 
-Getting Started<br/>
+Basic features<br/>
 [[Project Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Bootstrapping]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[Presenter View Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
 [[Getting started]]<br/>
+[[Presenter View Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
 
 Features<br/>
 [[Resources]] <font color="red"><strong><i>new</i></strong></font><br/>
