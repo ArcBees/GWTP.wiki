@@ -36,8 +36,10 @@ Features<br/>
 [[Website Embedding]] <font color="red"><strong><i>new</i></strong></font><br/> 
 [[Layout Panels]] <font color="red"><strong><i>new</i></strong></font><br/> 
 
-Advanced Features<br/>
+Communication<br/>
 [[Action Validators]]<br/>
+
+Advanced Features<br/>
 [[Boilerplate Generation]]<br/>
 [[Crawler Support]]<br/>
 [[Custom Proxy Class]]<br/>
