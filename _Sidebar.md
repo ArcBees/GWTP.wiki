@@ -38,6 +38,7 @@ Features<br/>
 
 Communication<br/>
 [[Action Validators]]<br/>
+[[Client Action Handlers]]<br/>
 
 Advanced Features<br/>
 [[Boilerplate Generation]]<br/>
@@ -45,7 +46,6 @@ Advanced Features<br/>
 [[Custom Proxy Class]]<br/>
 [[Google Analytics]]<br/>
 [[Merge Locale]]<br/>
-[[Client Action Handlers]]<br/>
 [[Client Side Caching]]<br/>
 
 Samples<br/>
