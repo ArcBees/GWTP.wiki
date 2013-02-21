@@ -11,4 +11,4 @@ protected void configure() {
 }
 ```
 
-And you're all done! For more information please view GWTP-Sample-mobile
+And you're all done! For more information please view [GWTP-Sample-mobile](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-mobile)
