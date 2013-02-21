@@ -4,7 +4,8 @@ Deploying an application to PhoneGap can be challenging while using GWTP-Dispatc
 The first thing to do is to create a .gwt.xml for your Phonegap config to be used only when you want to build for phonegap. You will then need to bind the RemoteServerUrlConstant in your Gin Phonegap module as well as to bind the right DispatchAsyncModule:
 ```java
 protected void configure() {
-    bindConstant().annotatedWith(RemoteServerUrl.class).to("http://gwtp-sample-mobile.appspot.com/");
+    bindConstant().annotatedWith(RemoteServerUrl.class)
+        .to("http://gwtp-sample-mobile.appspot.com/");
     
     install(new PhoneGapDispatchAsyncModule());
 }
