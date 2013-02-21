@@ -8,7 +8,7 @@ About<br/>
 [[License]]<br/>
 
 Download<br/>
-[[Maven Configuration]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[Maven Configuration]] <br/>
 <a href="http://arcbees.github.com/GWTP/javadoc/apidocs/index.html">Javadocs</a><br/>
 
 Basic features<br/>
@@ -18,23 +18,23 @@ Basic features<br/>
 [[Presenter View Creation]]<br/>
 
 Features<br/>
-[[Resources]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[Presenter "Slots"]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[Presenter Lifecycle]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[Presenter Manual Reveal]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[Resources]]<br/>
+[[Presenter "Slots"]]<br/>
+[[Presenter Lifecycle]]<br/>
+[[Presenter Manual Reveal]]<br/>
 [[Presenter Proxy]]<br/>
 [[Presenter Gatekeeper]]<br/>
-[[URL Parameters]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[PlaceManager]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[UiHandlers]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[GIN Binding]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[Popup Presenter]] <font color="red"><strong><i>new</i></strong></font><br/> 
-[[Navigation Confirmation]] <font color="red"><strong><i>new</i></strong></font><br/> 
-[[Tabbed Presenters]] <font color="red"><strong><i>new</i></strong></font><br/> 
-[[Presenter Widget]] <font color="red"><strong><i>new</i></strong></font><br/> 
-[[Events]] <font color="red"><strong><i>new</i></strong></font><br/> 
-[[Website Embedding]] <font color="red"><strong><i>new</i></strong></font><br/> 
-[[Layout Panels]] <font color="red"><strong><i>new</i></strong></font><br/> 
+[[URL Parameters]]<br/>
+[[PlaceManager]]<br/>
+[[UiHandlers]]<br/>
+[[GIN Binding]]<br/>
+[[Popup Presenter]]<br/> 
+[[Navigation Confirmation]]<br/> 
+[[Tabbed Presenters]]<br/> 
+[[Presenter Widget]]<br/> 
+[[Events]]<br/> 
+[[Website Embedding]]<br/> 
+[[Layout Panels]]<br/> 
 
 Communication<br/>
 [[Action Validators]]<br/>
@@ -50,7 +50,7 @@ Advanced Features<br/>
 [[Client Side Caching]]<br/>
 
 Samples<br/>
-[[Simple Nested Sample]] <font color="red"><strong><i>new</i></strong></font><br/> 
+[[Simple Nested Sample]]<br/> 
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 
 Testing<br/>
