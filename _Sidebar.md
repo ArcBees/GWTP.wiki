@@ -12,10 +12,10 @@ Download<br/>
 <a href="http://arcbees.github.com/GWTP/javadoc/apidocs/index.html">Javadocs</a><br/>
 
 Basic features<br/>
-[[Project Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
-[[Bootstrapping]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[Project Creation]] <font color="red"><br/>
+[[Bootstrapping]] <font color="red"><br/>
 [[Getting started]]<br/>
-[[Presenter View Creation]] <font color="red"><strong><i>new</i></strong></font><br/>
+[[Presenter View Creation]]<br/>
 
 Features<br/>
 [[Resources]] <font color="red"><strong><i>new</i></strong></font><br/>
@@ -41,6 +41,7 @@ Communication<br/>
 [[Client Action Handlers]]<br/>
 
 Advanced Features<br/>
+[[Phonegap support]]<br/>
 [[Boilerplate Generation]]<br/>
 [[Crawler Support]]<br/>
 [[Custom Proxy Class]]<br/>
