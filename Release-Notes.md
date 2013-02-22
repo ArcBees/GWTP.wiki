@@ -3,8 +3,9 @@
 #Version 1.0-RC-2 (2/21/2013)
  * Updated default rpc dispatch path in ActionImpl, this simplifies using rpc dispatch defaults
  * Phonegap build support added
- * FormFactors for Mobile, Tablet, Desktop. 
+ * FormFactors for Mobile, Tablet, Desktop added. 
  * More docs have been added and updated. 
+ * Mobile sample updated. Phone gap sample added. 
 
 #Version 1.0-RC-1 (1/30/2013)
  * Code formatting to 4 spaces.
