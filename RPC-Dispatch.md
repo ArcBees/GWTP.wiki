@@ -44,6 +44,38 @@ private void fetchTask() {
 }
 ```
 
+##Action
+Action designates the call taken place and carries the object(s) to the server. The action is shared with both the client and server and the encapsulated objects must be serializable. The contained objects must implement `IsSerializable` or `Serializable`.
+
+* Example Action. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/shared/dispatch/FetchAdminTaskCountAction.java).
+```java
+public class FetchAdminTaskCountAction extends UnsecuredActionImpl<FetchAdminTaskCountResult> {
+    public FetchAdminTaskCountAction() {
+    }
+}
+```
+
+##Result
+Result designates the response to the call and carries the objects(s) back to the client. The result is shared with both client and server and the encapsulated objects must be serializable. The contained objects must implement `IsSerializable` or `Serializable`.
+
+* Example Result. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/shared/dispatch/FetchAdminTaskCountResult.java).
+```java
+public class FetchAdminTaskCountResult implements Result {
+    private Integer totalTasks;
+
+    public FetchAdminTaskCountResult() {
+    }
+
+    public FetchAdminTaskCountResult(Integer totalTasks) {
+        this.totalTasks = totalTasks;
+    }
+    
+    public Integer getTotalTasksCount() {
+        return totalTasks;
+    }
+}
+```
+
 ##Catching onSuccess or onFailure Globally
 Catching the onSuccess or onFailure for each request can be done by extending `AsyncCallback<T>`.
 
