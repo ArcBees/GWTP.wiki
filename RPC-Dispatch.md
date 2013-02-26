@@ -47,3 +47,44 @@ private void fetchTask() {
 
 //...
 ```
+
+###Global onSuccess or onFailure
+Catching the onSuccess or onFailure for each request can be done by extending `AsyncCallback<T>`.
+
+* `AsyncCallback<T>` class can be used and it looks like this:
+```java
+public interface AsyncCallback<T> {
+  /**
+   * Called when an asynchronous call fails to complete normally.
+   * {@link IncompatibleRemoteServiceException}s, {@link InvocationException}s,
+   * or checked exceptions thrown by the service method are examples of the type
+   * of failures that can be passed to this method.
+   * 
+   * <p>
+   * If <code>caught</code> is an instance of an
+   * {@link IncompatibleRemoteServiceException} the application should try to
+   * get into a state where a browser refresh can be safely done.
+   * </p>
+   * 
+   * @param caught failure encountered while executing a remote procedure call
+   */
+  void onFailure(Throwable caught);
+
+  /**
+   * Called when an asynchronous call completes successfully.
+   * 
+   * @param result the return value of the remote produced call
+   */
+  void onSuccess(T result);
+}
+```
+
+* And Extending it to add in a nice failure system can be done like this: [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/dispatch/AsyncCallbackImpl.java).
+```java
+public abstract class AsyncCallbackImpl<T> implements AsyncCallback<T> {
+    @Override
+    public void onFailure(Throwable caught) {
+        Window.alert("Communication to the server has failed.");
+    }
+}
+``` 
