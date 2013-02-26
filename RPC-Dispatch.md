@@ -7,11 +7,11 @@ Remote Procedure Call Dispatcher is a client server communication protocol. It s
 ##Overview
 Setting up the dispatching requires a few parts:
 
-* Client request. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/admin/AdminPresenter.java#L68).
-* Action class. [Source]().
-* Result class. [Source]().
-* Server dispatch handler. [Source]().
-* Optional server dispatch server handler validator. [Source]().
+* Client request. [Example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/admin/AdminPresenter.java#L68).
+* Action class. [Example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/shared/dispatch/FetchAdminTaskCountAction.java).
+* Result class. [Example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/shared/dispatch/FetchAdminTaskCountResult.java).
+* Server dispatch handler. [Example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/server/dispatch/FetchAdminTaskCountHandler.java).
+* Optional server dispatch server handler validator. [Example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/server/dispatch/validators/AdminActionValidator.java).
 
 ##Client Request
 * Setting up the client request requires that the `DispatchAsync` be available which is injected in the constructor. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/home/HomePagePresenter.java#L47).
