@@ -3,3 +3,38 @@ Remote Procedure Call Dispatcher is a client server communication protocol. It s
 
 ##Reference
 * The example snippets are being taken from this Archetype [GWTP AppEngine Objectify](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-objectify).
+
+##Setting Request Up
+* Setting up a client request looks like this. First the `DispatchAsync` is injected for use.
+```java
+//...
+
+private DispatchAsync dispatcher;
+
+@Inject
+public HomePagePresenter(final EventBus eventBus, final MyView view, final MyProxy proxy,
+        final DispatchAsync dispatcher) {
+    super(eventBus, view, proxy, ApplicationPresenter.TYPE_SetMainContent);
+
+    this.dispatcher = dispatcher;
+}
+```
+
+* Then a request can be setup like this. 
+```java
+//...
+
+private void fetchTask() {
+    FetchTaskAction action = new FetchTaskAction();
+    action.setTaskId(1l);
+
+    dispatcher.execute(action, new AsyncCallbackImpl<FetchTaskResult>() {
+        @Override
+        public void onSuccess(FetchTaskResult result) {
+            displayTask(result.getTask());
+        }
+    });
+}
+
+//...
+```
