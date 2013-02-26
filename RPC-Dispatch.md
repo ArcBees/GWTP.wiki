@@ -16,8 +16,6 @@ Setting up the dispatching requires a few parts:
 ##Client Request
 * Setting up the client request requires that the `DispatchAsync` be available which is injected in the constructor. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/home/HomePagePresenter.java#L47).
 ```java
-//...
-
 private DispatchAsync dispatcher;
 
 @Inject
@@ -31,8 +29,6 @@ public HomePagePresenter(final EventBus eventBus, final MyView view, final MyPro
 
 * Then a request can be setup like this. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/home/HomePagePresenter.java#L61).
 ```java
-//...
-
 private void fetchTask() {
     FetchTaskAction action = new FetchTaskAction();
     action.setTaskId(1l);
@@ -44,8 +40,6 @@ private void fetchTask() {
         }
     });
 }
-
-//...
 ```
 
 ##Catching Global onSuccess or onFailure
