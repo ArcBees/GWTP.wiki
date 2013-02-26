@@ -62,4 +62,4 @@ public abstract class AsyncCallbackImpl<T> implements AsyncCallback<T> {
         Window.alert("Communication to the server has failed.");
     }
 }
-``` 
+```
