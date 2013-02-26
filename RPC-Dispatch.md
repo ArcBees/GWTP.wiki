@@ -79,7 +79,7 @@ public interface AsyncCallback<T> {
 }
 ```
 
-* And Extending it to add in a nice failure system can be done like this: [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/dispatch/AsyncCallbackImpl.java).
+* A Extending it will allow you to catch the onFailure or onSuccess. In this example the onFailure is caught so it could be used to notify the user of the failure. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/dispatch/AsyncCallbackImpl.java).
 ```java
 public abstract class AsyncCallbackImpl<T> implements AsyncCallback<T> {
     @Override
