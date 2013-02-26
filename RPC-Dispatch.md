@@ -7,10 +7,11 @@ Remote Procedure Call Dispatcher is a client server communication protocol. It s
 ##Overview
 Setting up the dispatching requires a few parts:
 
-* Client request.
-* Action and Result.
-* Server dispatch handler.
-* Optional server dispatch server handler validator. 
+* Client request. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/admin/AdminPresenter.java#L68).
+* Action class. [Source]().
+* Result class. [Source]().
+* Server dispatch handler. [Source]().
+* Optional server dispatch server handler validator. [Source]().
 
 ##Client Request
 * Setting up the client request requires that the `DispatchAsync` be available which is injected in the constructor. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/home/HomePagePresenter.java#L47).
