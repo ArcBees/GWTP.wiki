@@ -42,7 +42,7 @@ private void fetchTask() {
 }
 ```
 
-##Catching onSuccess or onFailure
+##Catching onSuccess or onFailure Globally
 Catching the onSuccess or onFailure for each request can be done by extending `AsyncCallback<T>`.
 
 * `AsyncCallback<T>` class can be used and it looks like this:
