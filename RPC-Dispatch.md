@@ -14,7 +14,9 @@ Setting up the dispatching requires a few parts:
 * Optional server dispatch server handler validator. [Example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/server/dispatch/validators/AdminActionValidator.java).
 
 ##Client Request
-* Setting up the client request requires that the `DispatchAsync` be available which is injected in the constructor. [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/home/HomePagePresenter.java#L47).
+* Setting up the client request requires that the `DispatchAsync` be available which is injected in the constructor. 
+* In this example `AsyncCallbackImpl<T>` implements `AsyncCallback<T>`. Both can be used. The advantage of using `AsyncCallbackImpl<T>` allows the application to globally catch onFailures. See more below.
+* [Source](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/home/HomePagePresenter.java#L47).
 ```java
 private DispatchAsync dispatcher;
 
