@@ -70,7 +70,7 @@ GWTP makes bootstrapping initialization even easier by taking care of the `Entry
     <source path='shared' />
 
     <set-configuration-property name="gin.ginjector.modules"  
-                       value="com.arcbees.project.client.gin.ClientModule"/>
+         value="com.arcbees.project.client.gin.ClientModule"/>
 </module>
 ```
 
