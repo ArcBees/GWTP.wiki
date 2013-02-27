@@ -13,6 +13,8 @@ Setting up the dispatching requires a few parts:
 * Server dispatch handler. [Example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/server/dispatch/FetchAdminTaskCountHandler.java).
 * Optional server dispatch server handler validator. [Example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/server/dispatch/validators/AdminActionValidator.java).
 
+###More Action and Result Examples
+
 ##Client Request
 * Setting up the client request requires that the `DispatchAsync` be available which is injected in the constructor. 
 * In this example `AsyncCallbackImpl<T>` implements `AsyncCallback<T>`. Both can be used. The advantage of using `AsyncCallbackImpl<T>` allows the application to globally catch onFailures. See more below.
