@@ -148,8 +148,9 @@ public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventB
 
 `HasEventBus` here is important and also the static injection of the eventBus on your custom object.
 
-##Register Handlers in Presenters
+##RegisterHandler in Presenters
  
+###Registering `ClickHandler`
 * Example of registering a click Handler in the presenter:
 ```java
 @Override
@@ -166,10 +167,12 @@ protected void onBind() {
 }
 ```
 
-* Example of registering a `GlobalDataEvent`:
+###Register a `GlobalDataEvent
  * Add `implements GlobalDataHandler` to the class.
  * Add the unimplemented methods from GlobalDataHandler.
  * Add `registerHandler(eventBus.addHandler(GlobalDataEvent.getType(), this));` to onBind.
+
+* Example of registering a `GlobalDataEvent`:
 ```java
 public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView, ApplicationPresenter.MyProxy> 
         implements GlobalDataHandler {
