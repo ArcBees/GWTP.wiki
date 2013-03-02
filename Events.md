@@ -6,10 +6,12 @@ See more on [[UiHandlers]]
 ##Event Generation
 See more on event [[Boilerplate Generation]].
 
-##Build Event
-Creating global events that can be sent across the event bus decouples widgets and presenters in the application. 
+##Events
+Creating events fired on the `EventBus` and this decouples widgets and presenters in the application. 
 
-* Example of a `GlobalEvent` with out sending any data in the event.
+###Global Event
+
+* Example of a `GlobalEvent` with out a data member.
 ```java
 import com.google.gwt.event.shared.EventHandler;
 import com.google.gwt.event.shared.GwtEvent;
@@ -54,6 +56,10 @@ public class GlobalEvent extends GwtEvent<GlobalEvent.GlobalHandler> {
         handler.onGlobalEvent(this);
     }
 }
+```
+* Fire the `GlobalEvent` from any presenter like this:
+```java
+GlobalEvent.fire(this);
 ```
 
 ## Setting the source on fireEvent with your own objects
