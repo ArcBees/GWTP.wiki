@@ -168,9 +168,9 @@ protected void onBind() {
 ```
 
 ###Register a `GlobalDataEvent
- * Add `implements GlobalDataHandler` to the class.
- * Add the unimplemented methods from GlobalDataHandler.
- * Add `registerHandler(eventBus.addHandler(GlobalDataEvent.getType(), this));` to onBind.
+* Add `implements GlobalDataHandler` to the class.
+* Add the unimplemented methods from GlobalDataHandler.
+* Add `registerHandler(eventBus.addHandler(GlobalDataEvent.getType(), this));` to onBind.
 
 * Example of registering a `GlobalDataEvent`:
 ```java
