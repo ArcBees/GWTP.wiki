@@ -129,6 +129,7 @@ GlobalDataEvent.fire(this, data);
 ### Event Source
 Setting the source on fireEvent with your own objects.
 
+* Example of sending the source of the event with the event:
 ```java
 public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventBus {
   @Inject
