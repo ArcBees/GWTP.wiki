@@ -64,7 +64,7 @@ GlobalEvent.fire(this);
 
 ###Global event with a data member
 
-* Example of a `GlobalEvent` with a data member:
+* Example of a `GlobalDataEvent` with a data member:
 ```java
 import com.google.gwt.event.shared.EventHandler;
 import com.google.gwt.event.shared.GwtEvent;
