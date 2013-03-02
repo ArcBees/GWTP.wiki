@@ -9,7 +9,7 @@ See more on event [[Boilerplate Generation]].
 ##Events
 Creating events fired on the `EventBus` and this decouples widgets and presenters in the application. 
 
-###Global event without data member.
+###Global event without a data member.
 
 * Example of a `GlobalEvent` without a data member:
 ```java
