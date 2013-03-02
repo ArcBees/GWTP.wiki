@@ -9,7 +9,7 @@ See more on event [[Boilerplate Generation]].
 ##Events
 Creating events fired on the `EventBus` and this decouples widgets and presenters in the application. 
 
-###Global Event without data member.
+###Global event without data member.
 
 * Example of a `GlobalEvent` without a data member:
 ```java
@@ -60,6 +60,70 @@ public class GlobalEvent extends GwtEvent<GlobalEvent.GlobalHandler> {
 * Fire the `GlobalEvent` from any presenter like this:
 ```java
 GlobalEvent.fire(this);
+```
+
+##Global event with a data member
+
+* Example of a `GlobalEvent` with a data member:
+```java
+import com.google.gwt.event.shared.EventHandler;
+import com.google.gwt.event.shared.GwtEvent;
+import com.google.gwt.event.shared.HasHandlers;
+import com.google.web.bindery.event.shared.HandlerRegistration;
+
+public class GlobalDataEvent extends GwtEvent<GlobalDataEvent.GlobalDataHandler> {
+    private String data;
+    
+    protected GlobalDataEvent() {
+        // Possibly for serialization.
+    }
+    
+    public GlobalDataEvent(String data) {
+        this.data = data;
+    }
+
+    public static void fire(HasHandlers source, String data) {
+        GlobalDataEvent eventInstance = new GlobalDataEvent(data);
+        source.fireEvent(eventInstance);
+    }
+
+    public static void fire(HasHandlers source, GlobalDataEvent eventInstance) {
+        source.fireEvent(eventInstance);
+    }
+
+    public interface HasGlobalDataHandlers extends HasHandlers {
+        HandlerRegistration addGlobalHandler(GlobalDataHandler handler);
+    }
+
+    public interface GlobalDataHandler extends EventHandler {
+        public void onGlobalEvent(GlobalDataEvent event);
+    }
+
+    private static final Type<GlobalDataHandler> TYPE = new Type<GlobalDataHandler>();
+
+    public static Type<GlobalDataHandler> getType() {
+        return TYPE;
+    }
+
+    @Override
+    public Type<GlobalDataHandler> getAssociatedType() {
+        return TYPE;
+    }
+
+    @Override
+    protected void dispatch(GlobalDataHandler handler) {
+        handler.onGlobalEvent(this);
+    }
+    
+    public String getData() {
+        return this.data;
+    }
+}
+```
+* Fire the `GlobalDataEvent` from any presenter like this:
+```java
+String data = "Sending some data with the event";
+GlobalDataEvent.fire(this, data);
 ```
 
 ## Setting the source on fireEvent with your own objects
