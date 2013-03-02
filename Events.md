@@ -149,8 +149,8 @@ public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventB
 `HasEventBus` here is important and also the static injection of the eventBus on your custom object.
 
 ##Register Handlers in Presenters
-
-* Example of registering a click Handler in the presenter
+ 
+* Example of registering a click Handler in the presenter:
 ```java
 @Override
 protected void onBind() {
@@ -163,5 +163,53 @@ protected void onBind() {
           // do something
         }
       }));
+}
+```
+
+* Example of registering a `GlobalDataEvent`:
+ * Add `implements GlobalDataHandler` to the class.
+ * Add the unimplemented methods from GlobalDataHandler.
+ * Add `registerHandler(eventBus.addHandler(GlobalDataEvent.getType(), this));` to onBind.
+```java
+public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView, ApplicationPresenter.MyProxy> 
+        implements GlobalDataHandler {
+    public interface MyView extends View {
+    }
+
+    @ContentSlot
+    public static final Type<RevealContentHandler<?>> TYPE_SetMainContent = new Type<RevealContentHandler<?>>();
+
+    public static final Object TYPE_HeaderPresenter = new Object();
+
+    private HeaderPresenter headerPresenter;
+
+    private EventBus eventBus;
+
+    @ProxyStandard
+    public interface MyProxy extends Proxy<ApplicationPresenter> {
+    }
+
+    @Inject
+    public ApplicationPresenter(final EventBus eventBus, final MyView view, final MyProxy proxy,
+            final HeaderPresenter headerPresenter) {
+        super(eventBus, view, proxy, RevealType.Root);
+        this.eventBus = eventBus;
+
+        this.headerPresenter = headerPresenter;
+    }
+
+    @Override
+    protected void onBind() {
+        super.onBind();
+
+        setInSlot(TYPE_HeaderPresenter, headerPresenter);
+        
+        registerHandler(eventBus.addHandler(GlobalDataEvent.getType(), this));
+    }
+
+    @Override
+    public void onGlobalEvent(GlobalDataEvent event) {
+        Window.alert("Global Event fired");
+    }
 }
 ```
