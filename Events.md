@@ -62,7 +62,7 @@ public class GlobalEvent extends GwtEvent<GlobalEvent.GlobalHandler> {
 GlobalEvent.fire(this);
 ```
 
-##Global event with a data member
+###Global event with a data member
 
 * Example of a `GlobalEvent` with a data member:
 ```java
