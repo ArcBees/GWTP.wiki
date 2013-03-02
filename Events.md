@@ -126,8 +126,8 @@ String data = "Sending some data with the event";
 GlobalDataEvent.fire(this, data);
 ```
 
-## Setting the source on fireEvent with your own objects
-Since we already implemented that way of working with our presenter, place manger and proxy, here's how to implement this feature on any other objects.
+### Event Source
+Setting the source on fireEvent with your own objects.
 
 ```java
 public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventBus {
