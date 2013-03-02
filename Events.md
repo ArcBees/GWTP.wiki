@@ -169,6 +169,8 @@ protected void onBind() {
 ```
 
 ###Register a `GlobalDataEvent`
+Registing handlers can be tightly integrated into the presenter. The handler then becomes one of the method members of the presenter.
+
 * Add `implements GlobalDataHandler` to the class.
 * Add the unimplemented methods from GlobalDataHandler.
 * Add `registerHandler(eventBus.addHandler(GlobalDataEvent.getType(), this));` to onBind.
