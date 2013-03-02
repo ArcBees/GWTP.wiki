@@ -7,7 +7,7 @@ See more on [[UiHandlers]]
 See more on event [[Boilerplate Generation]].
 
 ##Events
-Creating events fired on the `EventBus` and this decouples widgets and presenters in the application. 
+Creating events fired on the `EventBus`. This helps decouple widgets and presenters. 
 
 ###Global event without a data member.
 
