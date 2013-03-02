@@ -9,9 +9,9 @@ See more on event [[Boilerplate Generation]].
 ##Events
 Creating events fired on the `EventBus` and this decouples widgets and presenters in the application. 
 
-###Global Event
+###Global Event without data member.
 
-* Example of a `GlobalEvent` with out a data member.
+* Example of a `GlobalEvent` without a data member:
 ```java
 import com.google.gwt.event.shared.EventHandler;
 import com.google.gwt.event.shared.GwtEvent;
