@@ -148,7 +148,7 @@ public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventB
 
 `HasEventBus` here is important and also the static injection of the eventBus on your custom object.
 
-##Register Handers in Presenters
+##Register Handlers in Presenters
 
 * Example of registering a click Handler in the presenter
 ```java
