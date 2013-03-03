@@ -232,6 +232,7 @@ Setting up a `SimpleEventBus` to Observe a specific set of events which can be s
  * Fire an event.
  * Handle an event.
  
+
 * Example of the Observer with annotated `EventBus`:
 ```java
 public class ArchetypeObserver {
