@@ -220,7 +220,9 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
 }
 ```
 
-##Observing
+#The Observer
+
+##Grouped Events Observing
 Setting up a `SimpleEventBus` to Observe a specific set of events which can be subscribed to by injecting the Observer and registering the event type. For instance this can be useful in a deep child presenter widget in which it wants to fire an menu change event and the menu observes for that event. In the example below, I took snippets of a Archetype directory widgets in which a selection list item selection causes a display event to happen. 
 
 * Setting up an observer takes a few steps which are listed below:
