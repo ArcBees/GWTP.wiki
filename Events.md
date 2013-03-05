@@ -150,23 +150,6 @@ public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventB
 `HasEventBus` here is important and also the static injection of the eventBus on your custom object.
 
 ##RegisterHandler in Presenters
- 
-###Registering `ClickHandler`
-* Example of registering a click Handler in the presenter:
-```java
-@Override
-protected void onBind() {
-  super.onBind();
-
-  registerHandler(getView().getSendButton().addClickHandler(
-      new ClickHandler() {
-        @Override
-        public void onClick(ClickEvent event) {
-          // do something
-        }
-      }));
-}
-```
 
 ###Register a `GlobalDataEvent`
 Registing handlers can be tightly integrated into the presenter. The handler then becomes one of the method members of the presenter.
@@ -177,8 +160,7 @@ Registing handlers can be tightly integrated into the presenter. The handler the
 
 * Example of registering a `GlobalDataEvent`:
 ```java
-public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView, ApplicationPresenter.MyProxy> 
-        implements GlobalDataHandler {
+public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView, ApplicationPresenter.MyProxy> implements GlobalDataHandler {
     public interface MyView extends View {
     }
 
@@ -187,19 +169,15 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
 
     public static final Object TYPE_HeaderPresenter = new Object();
 
-    private HeaderPresenter headerPresenter;
-
-    private EventBus eventBus;
+    private final HeaderPresenter headerPresenter;
 
     @ProxyStandard
     public interface MyProxy extends Proxy<ApplicationPresenter> {
     }
 
     @Inject
-    public ApplicationPresenter(final EventBus eventBus, final MyView view, final MyProxy proxy,
-            final HeaderPresenter headerPresenter) {
+    public ApplicationPresenter(EventBus eventBus, MyView view, MyProxy proxy, HeaderPresenter headerPresenter) {
         super(eventBus, view, proxy, RevealType.Root);
-        this.eventBus = eventBus;
 
         this.headerPresenter = headerPresenter;
     }
@@ -210,7 +188,7 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
 
         setInSlot(TYPE_HeaderPresenter, headerPresenter);
         
-        registerHandler(eventBus.addHandler(GlobalDataEvent.getType(), this));
+        addRegisteredHandler(GlobalDataEvent.getType(), this);
     }
 
     @Override
