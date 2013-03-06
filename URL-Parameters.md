@@ -52,6 +52,9 @@ public void prepareFromRequest(PlaceRequest placeRequest) {
 }
 ```
 
+##Revealing Presenter with an Encoded URL
+See the [Revealing a Presenter: Hyperlink](https://github.com/ArcBees/GWTP/wiki/Presenter-Lifecycle) example.
+
 ##Creating a PlaceManager Request
 This describes how to setup a PlaceRequest with URL Parameters and then navigate to it using the PlaceManager. 
 
