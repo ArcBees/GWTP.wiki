@@ -53,9 +53,6 @@ Samples<br/>
 [[Simple Nested Sample]]<br/> 
 <a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 
-Testing<br/>
-[[Unit Testing]]
-
 Articles<br/>
 [[Best Practices]]<br/>
 
