@@ -5,6 +5,11 @@ The parameters are encoded like this `#nameToken(;key=value)*` and might look li
 
 * Make sure your name token doesn't contain the following characters: "`;`", "`=`" or "`/`".
 
+##Restful URL Parameter Encoding
+While more fragile to upgrades where parameter order changes could break old links/bookmarks, it is possible to use more Restful URLs such as `http://domain.tld#!search/iphone/`.
+
+See the [GWTP Groups discussion](https://groups.google.com/forum/?fromgroups=#!searchin/gwt-platform/restful/gwt-platform/O4hNzXTJkoE/tA36Zv09FHoJ) for details on this pending feature.
+
 ##Getting URL Parameters
 When the PlaceManager navigates to the presenter the prepareFromRequest(PlaceRequest request) is called. This is the time to get the url parameters.
 
