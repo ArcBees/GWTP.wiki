@@ -10,7 +10,7 @@ This has also been [advocated by Google](http://code.google.com/webtoolkit/artic
 
 * The "supervising controller" pattern can easily be implemented using the tools provided by GWTP. First you need to create an interface that extends UiHandlers and add all the methods your view needs to call. For example:
 ```java
-public interface UserProfileUiHandlers extends UiHandlers{
+public interface UserProfileUiHandlers extends UiHandlers {
   void onSave();
 }
 ```
