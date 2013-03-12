@@ -14,13 +14,8 @@ A complete model-view-presenter framework to simplify your next GWT project.
 ##News
 * 02/22/2013 - GWTP 1.0-RC-2 was released
 * 01/30/2013 - GWTP 1.0-RC-1 was released
-* 01/17/2013 - GWTP 0.8-beta-1 was released
-* 01/08/2013 - GWTP 0.8-alpha-3 was released
-* 11/26/2012 - GWTP source and management is being moved to [GitHub GWTP](https://github.com/ArcBees/GWTP).
 * 02/01/2012 - GWTP 0.7 released with support for fancier tab with user-controlled data. 
 Get it from the download section or Maven central. See the Release Notes and the migration details.
-* 06/15/2011 - The slides for my PrairieDevCon 2011 talk on AppEngine are available here, 
-the ones for my GWT & GWTP dojo are here, and you can get the accompanying project.
 
 ##Downloads
 [[Maven Configuration]]
