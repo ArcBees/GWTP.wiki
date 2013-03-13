@@ -82,7 +82,7 @@ Once you've deployed your crawler service, simply test it with that request:
 ```
   http://crawlservice.appspot.com/?key=123456&url=http://myapp.myself.com
 ```
-using you own service key and your main application's URL. You should get as a result a text version of your page's HTML. If it doesn't work after a few tries, use `http://google.com` instead, then see _Maximizing efficiency_ below.
+Using you own service key and your main application's URL. You should get as a result a text version of your page's HTML. If it doesn't work after a few tries, use `http://google.com` instead, then see _Maximizing efficiency_ below.
 
 #Crawl filter
 The crawl service is able to render any webpage, but you're interested in using it to render the pages of one (or more) of your GWTP applications. For that purpose, GWTP includes a simple filter that will automatically make use of the crawler service. The filter works on any servlet container, including !AppEngine.
