@@ -27,7 +27,7 @@ Routes can contain path and query-string parameters and can be extracted from th
 
 ### Path parameters
 
-You can treat parts of the place-token as parameters which is useful to embed parameter information to requests. The value within ``{`` and ``}`` represents a parameter-name and can be access with ``PlaceRequest.getParameter()``.
+You can treat parts of the place-token as parameters which is useful to embed parameter information to requests. The value within ``{`` and ``}`` represents a parameter-name and can be access with ``PlaceRequest.getParameter()``. For example: "``/users/{userId}``"
 
 ### Query parameters
 
