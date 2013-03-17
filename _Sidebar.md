@@ -48,6 +48,7 @@ Advanced Features<br/>
 [[Google Analytics]]<br/>
 [[Merge Locale]]<br/>
 [[Client Side Caching]]<br/>
+[[Route-Place-Tokens]]<br/>
 
 Samples<br/>
 [[Simple Nested Sample]]<br/> 
