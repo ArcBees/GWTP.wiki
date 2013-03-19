@@ -46,12 +46,12 @@ public void prepareFromRequest(PlaceRequest request) {
         @Override
         public void onSuccess(NoResult result) {
           // Do something with the data
-          getProxy.manualReveal(ThePresenter.this);
+          getProxy().manualReveal(this);
         }
         @Override
         public void onFailure(Throwable caught) {
           // Display an error message
-          getProxy.manualRevealFailed();
+          getProxy().manualRevealFailed();
         }
       } );
 }
