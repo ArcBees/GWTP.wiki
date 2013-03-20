@@ -26,7 +26,7 @@ Once it's done, you need to specify what are the form factor based modules:
 <set-configuration-property name="gin.ginjector.module.tablet"
                     value="com.gwtplatform.samples.mobile.client.gin.TabletModule" />
 ```
-Depending on the the browser user agent of used and screen size, it will use the right permutation. Usually using gin, you would bind different view per form factor if needed. Good usage of CSS can also avoid having to re-write some of the views and I strongly suggest to first start on this road. As Java developers, we often forget that we're in the web world and there's a lot that can be done with only CSS resources permutations and HTML.
+Depending on the the browser user agent used and browser screen size, it will use the right permutation. Usually using gin, you would bind different view per form factor if needed. Good usage of CSS can also avoid having to re-write some of the views and I strongly suggest to first start on this road. As Java developers, we often forget that we're in the web world and there's a lot that can be done with only CSS resources permutations and HTML.
 
 ## Presenter permutations
 Permuting the view is really easy, but it's not as obvious with presenters that has proxies. If you don't pay attention, you could end up by adding each permutation of your presenters to each Ginjector generated for your application. To avoid that, you must create an abstract presenter that will share the same proxy for each of your presenter.
