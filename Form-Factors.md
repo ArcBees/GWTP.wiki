@@ -18,13 +18,13 @@ The first thing that you need to do in order to be able to use the new FormFacto
 ```
 Once it's done, you need to specify what are the form factor based modules:
 ```xml
-    <!-- Form factor specific modules -->
-    <set-configuration-property name="gin.ginjector.module.desktop"
-                                value="com.gwtplatform.samples.mobile.client.gin.DesktopModule" />
-    <set-configuration-property name="gin.ginjector.module.mobile"
-                                value="com.gwtplatform.samples.mobile.client.gin.MobileModule" />
-    <set-configuration-property name="gin.ginjector.module.tablet"
-                                value="com.gwtplatform.samples.mobile.client.gin.TabletModule" />
+<!-- Form factor specific modules -->
+<set-configuration-property name="gin.ginjector.module.desktop"
+                            value="com.gwtplatform.samples.mobile.client.gin.DesktopModule" />
+<set-configuration-property name="gin.ginjector.module.mobile"
+                            value="com.gwtplatform.samples.mobile.client.gin.MobileModule" />
+<set-configuration-property name="gin.ginjector.module.tablet"
+                            value="com.gwtplatform.samples.mobile.client.gin.TabletModule" />
 ```
 Depending on the the browser user agent of used and screen size, it will use the right permutation. Usually using gin, you would bind different view per form factor if needed. Good usage of CSS can also avoid having to re-write some of the views and I strongly suggest to first start on this road. As Java developers, we often forget that we're in the web world and there's a lot that can be done with only CSS resources permutations and HTML.
 
@@ -32,7 +32,8 @@ Depending on the the browser user agent of used and screen size, it will use the
 Permuting the view is really easy, but it's not as obvious with presenters that has proxies. If you don't pay attention, you could end up by adding each permutation of your presenters to each Ginjector generated for your application. To avoid that, you must create an abstract presenter that will share the same proxy for each of your presenter.
 ```java
 public abstract class AbstractApplicationPresenter
-        extends Presenter<AbstractApplicationPresenter.MyView, AbstractApplicationPresenter.MyProxy> {
+        extends Presenter<AbstractApplicationPresenter.MyView, 
+                          AbstractApplicationPresenter.MyProxy> {
     @ProxyCodeSplit
     @NameToken(NameTokens.homePage)
     @Title("Home")
@@ -54,7 +55,8 @@ public abstract class AbstractApplicationPresenter
 
 Then your real implementation can extend this newly create abstraction:
 ```java
-public class ApplicationDesktopPresenter extends AbstractApplicationPresenter implements ApplicationUiHandlers {
+public class ApplicationDesktopPresenter 
+        extends AbstractApplicationPresenter implements ApplicationUiHandlers {
     private PlaceManager placeManager;
 
     @Inject
@@ -75,11 +77,11 @@ public class ApplicationDesktopPresenter extends AbstractApplicationPresenter im
 And finally, you must bind the presenter in your gin module manually:
 ```java
 // Application Presenters
-        bind(ApplicationDesktopPresenter.class).in(Singleton.class);
-        bind(ApplicationDesktopView.class).in(Singleton.class);
-        bind(AbstractApplicationPresenter.MyProxy.class).asEagerSingleton();
-        bind(AbstractApplicationPresenter.MyView.class).to(ApplicationDesktopView.class);
-        bind(AbstractApplicationPresenter.class).to(ApplicationDesktopPresenter.class);
+bind(ApplicationDesktopPresenter.class).in(Singleton.class);
+bind(ApplicationDesktopView.class).in(Singleton.class);
+bind(AbstractApplicationPresenter.MyProxy.class).asEagerSingleton();
+bind(AbstractApplicationPresenter.MyView.class).to(ApplicationDesktopView.class);
+bind(AbstractApplicationPresenter.class).to(ApplicationDesktopPresenter.class);
 ```
 TODO: In RC3 of GWTP there will be a convenience method to do all this for you.
 
