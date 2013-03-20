@@ -11,7 +11,78 @@ Not only that, we could have permutations for Wordpress, Facebook and even more!
 
 Before going deeper into form factors, it is important that you use the application controller wich is used to generate the ginjector and all the required behind the scene goodies needed to be able to use the full power of this new feature. I invite you to read [[Bootstrapping]] before going any further.
 
-# Using FormFactors
+## Using FormFactors
 The first thing that you need to do in order to be able to use the new FormFactor functionality is to inherits from the gwt module:
 ```xml
+<inherits name="com.gwtplatform.mvp.MvpWithFormFactor" />
 ```
+Once it's done, you need to specify what are the form factor based modules:
+```xml
+    <!-- Form factor specific modules -->
+    <set-configuration-property name="gin.ginjector.module.desktop"
+                                value="com.gwtplatform.samples.mobile.client.gin.DesktopModule" />
+    <set-configuration-property name="gin.ginjector.module.mobile"
+                                value="com.gwtplatform.samples.mobile.client.gin.MobileModule" />
+    <set-configuration-property name="gin.ginjector.module.tablet"
+                                value="com.gwtplatform.samples.mobile.client.gin.TabletModule" />
+```
+Depending on the the browser user agent of used and screen size, it will use the right permutation. Usually using gin, you would bind different view per form factor if needed. Good usage of CSS can also avoid having to re-write some of the views and I strongly suggest to first start on this road. As Java developers, we often forget that we're in the web world and there's a lot that can be done with only CSS resources permutations and HTML.
+
+## Presenter permutations
+Permuting the view is really easy, but it's not as obvious with presenters that has proxies. If you don't pay attention, you could end up by adding each permutation of your presenters to each Ginjector generated for your application. To avoid that, you must create an abstract presenter that will share the same proxy for each of your presenter.
+```java
+public abstract class AbstractApplicationPresenter
+        extends Presenter<AbstractApplicationPresenter.MyView, AbstractApplicationPresenter.MyProxy> {
+    @ProxyCodeSplit
+    @NameToken(NameTokens.homePage)
+    @Title("Home")
+    public interface MyProxy extends ProxyPlace<AbstractApplicationPresenter> {
+    }
+
+    public interface MyView extends View, HasUiHandlers<ApplicationUiHandlers> {
+    }
+
+    public AbstractApplicationPresenter(
+            EventBus eventBus,
+            MyView view,
+            MyProxy proxy,
+            GwtEvent.Type<RevealContentHandler<?>> slot) {
+        super(eventBus, view, proxy, slot);
+    }
+}
+```
+
+Then your real implementation can extend this newly create abstraction:
+```java
+public class ApplicationDesktopPresenter extends AbstractApplicationPresenter implements ApplicationUiHandlers {
+    private PlaceManager placeManager;
+
+    @Inject
+    public ApplicationDesktopPresenter(
+            EventBus eventBus,
+            MyView view,
+            MyProxy proxy,
+            PlaceManager placeManager) {
+        super(eventBus, view, proxy, BreadcrumbsPresenter.TYPE_SetMainContent);
+
+        this.placeManager = placeManager;
+
+        view.setUiHandlers(this);
+    }
+}
+```
+
+And finally, you must bind the presenter in your gin module manually:
+```java
+// Application Presenters
+        bind(ApplicationDesktopPresenter.class).in(Singleton.class);
+        bind(ApplicationDesktopView.class).in(Singleton.class);
+        bind(AbstractApplicationPresenter.MyProxy.class).asEagerSingleton();
+        bind(AbstractApplicationPresenter.MyView.class).to(ApplicationDesktopView.class);
+        bind(AbstractApplicationPresenter.class).to(ApplicationDesktopPresenter.class);
+```
+TODO: In RC3 of GWTP there will be a convenience method to do all this for you.
+
+## Going further
+Now that you know how to use the new form factor feature, you can see it in action in our [mobile sample]
+(https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-mobile/src/main/java/com/gwtplatform/samples/mobile/client/application/ApplicationDesktopModule.java) which is also displaying how to use the [[Phonegap support]] to export your mobile web application to a native mobile application.

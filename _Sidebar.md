@@ -41,6 +41,7 @@ Communication<br/>
 [[Client Action Handlers]]<br/>
 
 Advanced Features<br/>
+[[Form Factors]]<br/>
 [[Phonegap support]]<br/>
 [[Boilerplate Generation]]<br/>
 [[Crawler Support]]<br/>
