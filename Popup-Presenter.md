@@ -16,6 +16,11 @@ The Popup Presenter skips the view's slot methods all together. When it is used 
 addToPopupSlot(popupPresenter);
 ```
 
+* Removing a popup presenter. Calling this method will hide the popup presenter and remove it from the calling presenter.
+```java
+removeFromPopupSlot(popupPresenter);
+```
+
 #Create a Popup Presenter
 
 ##Presenter
