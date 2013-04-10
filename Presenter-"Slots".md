@@ -156,7 +156,7 @@ public void removeFromSlot(Object slot, Widget content) {
   if (slot == ApplicationPresenter.TYPE_SetMainContent) {
     main.remove(content);
   } else {
-    super.addToSlot(slot, content);
+    super.removeFromSlot(slot, content);
   }
 }
 ```
