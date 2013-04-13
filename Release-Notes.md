@@ -1,5 +1,14 @@
 #Release Notes
 
+#Version 1.0-RC-3 (3/13/2013)
+ * Testing application carstore was added
+ * More documentation has been added. 
+ * IsWidget support. This is breaking in overriding classes.
+ * Routing https://github.com/ArcBees/GWTP/pull/179
+ * Unlock place manager when async calls fail fix.
+ * Baked in form factor support. 
+ * Baked in PhoneGab build support
+
 #Version 1.0-RC-2 (2/21/2013)
  * Updated default rpc dispatch path in ActionImpl, this simplifies using rpc dispatch defaults.
  * Phonegap build support added.
