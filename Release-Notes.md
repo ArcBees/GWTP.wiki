@@ -1,6 +1,6 @@
 #Release Notes
 
-#Version 1.0-RC-3 (3/13/2013)
+#Version 1.0-RC-3 (4/13/2013)
  * Testing application carstore was added
  * More documentation has been added. 
  * IsWidget support. This is breaking in overriding classes.
