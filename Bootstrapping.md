@@ -100,12 +100,16 @@ public void onModuleLoad() {
 }
 ```
 
-##@Bootstrap
-`Bootstrapper`'s are really useful if you want to do anything before the `PlaceManager` calls revealCurrentPlace(). By default, when you don't have any custom `Bootstrapper` defined, GWTP will simply use it's `DefaultBootstrapper` which does exactly that. If you don't want this to happen, you can provide a custom `Bootstrapper` by creating a class that implements the `Bootstrapper` interface. By annotating it with `@Bootstrap`, GWTP will then substitute it's `DefaultBootstrapper` for your custom version. `Bootstrapper`'s can make use of [Gin's](http://code.google.com/p/google-gin/) dependency injection.
+##Creating a Bootstrapper
+`Bootstrapper`'s are really useful if you want to do anything before the `PlaceManager` calls revealCurrentPlace(). By default, when you don't have any custom `Bootstrapper` defined, GWTP will simply use it's `DefaultBootstrapper` which does exactly that. If you don't want this to happen, you can provide a custom `Bootstrapper` by creating a class that implements the `Bootstrapper` interface. By setting     
+```xml
+<set-configuration-property name="gwtp.bootstrapper"  
+         value="com.arcbees.project.client.BootstrapperImpl"/> 
+```
+GWTP will then substitute it's `DefaultBootstrapper` for your custom version. `Bootstrapper`'s can make use of [Gin's](http://code.google.com/p/google-gin/) dependency injection.
 
-* Example use of the @Bootstrap annotation. This will override the `DefaultBootstrapper`.
+* Example use of the Boostrapper. This will override the `DefaultBootstrapper`.
 ```java
-@Bootstrap
 public class BootstrapperImpl implements Bootstrapper {
     private final PlaceManager placeManager;
 
@@ -126,12 +130,16 @@ public class BootstrapperImpl implements Bootstrapper {
 }
 ```
 
-##@PreBootstrap
+##Creating a PreBootstrapper
 A `PreBootstrapper` allows you to hook into the GWTP bootstrapping process right before it starts. This is particularly useful if you need something done before GWTP starts up. In general the use of a `Bootstrapper` is advised but there are cases where that is not enough, for example when setting up an `UncaughtExceptionHandler` for [gwt-log](http://code.google.com/p/gwt-log/wiki/GettingStarted#Setup_an_UncaughtExceptionHandler).
 
-* Example use of the @PreBootstrap class annotation. It is important to note that **no dependency injection** is provided for `PreBootstrapper`'s.
+```xml
+<set-configuration-property name="gwtp.prebootstrapper"  
+         value="com.arcbees.project.client.PreBootstrapperImpl"/> 
+```
+
+* Example use of the PreBootstrapper class. It is important to note that **no dependency injection** is provided for `PreBootstrapper`'s.
 ```java
-@PreBootstrap
 public class PreBootstrapperImpl implements PreBootstrapper {
     @Override
     public void onBootstrap() {
