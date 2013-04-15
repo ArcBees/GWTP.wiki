@@ -8,6 +8,7 @@
  * Unlock place manager when async calls fail fix.
  * Baked in form factor support. 
  * Baked in PhoneGab build support
+ * @Bootstrap replaced with property module. Breaking Change. https://groups.google.com/forum/?fromgroups=#!topic/gwt-platform/UUAUpnvjxkE
 
 #Version 1.0-RC-2 (2/21/2013)
  * Updated default rpc dispatch path in ActionImpl, this simplifies using rpc dispatch defaults.
