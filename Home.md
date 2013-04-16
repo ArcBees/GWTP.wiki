@@ -12,6 +12,7 @@ A complete model-view-presenter framework to simplify your next GWT project.
 * [GWTP Google Group](https://groups.google.com/forum/?fromgroups#!forum/gwt-platform) - Ask for help here.
 
 ##News
+* 04/13/2013 - GWTP 1.0-RC-3 was released
 * 02/22/2013 - GWTP 1.0-RC-2 was released
 * 01/30/2013 - GWTP 1.0-RC-1 was released
 * 02/01/2012 - GWTP 0.7 released with support for fancier tab with user-controlled data. 
