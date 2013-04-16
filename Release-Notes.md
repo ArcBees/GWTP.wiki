@@ -4,10 +4,8 @@
  * Testing application carstore was added
  * More documentation has been added. 
  * IsWidget support. This is breaking in overriding classes.
- * Routing https://github.com/ArcBees/GWTP/pull/179
+ * Routing Place Tokens https://github.com/ArcBees/GWTP/wiki/Route-Place-Tokens
  * Unlock place manager when async calls fail fix.
- * Baked in form factor support. 
- * Baked in PhoneGab build support
  * @Bootstrap replaced with property module. Breaking Change. https://groups.google.com/forum/?fromgroups=#!topic/gwt-platform/UUAUpnvjxkE
 
 #Version 1.0-RC-2 (2/21/2013)
