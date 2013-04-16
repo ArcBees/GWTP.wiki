@@ -4,7 +4,7 @@
  * Testing application carstore was added
  * More documentation has been added. 
  * IsWidget support. This is breaking in overriding classes.
- * Routing Place Tokens [[Route-Place-Tokens]]
+ * [[Route-Place-Tokens]]
  * Unlock place manager when async calls fail fix.
  * @Bootstrap replaced with property module. Breaking Change. https://groups.google.com/forum/?fromgroups=#!topic/gwt-platform/UUAUpnvjxkE - [[Bootstrapping]]
 
