@@ -6,7 +6,7 @@
  * IsWidget support. This is breaking in overriding classes.
  * Routing Place Tokens https://github.com/ArcBees/GWTP/wiki/Route-Place-Tokens
  * Unlock place manager when async calls fail fix.
- * @Bootstrap replaced with property module. Breaking Change. https://groups.google.com/forum/?fromgroups=#!topic/gwt-platform/UUAUpnvjxkE
+ * @Bootstrap replaced with property module. Breaking Change. https://groups.google.com/forum/?fromgroups=#!topic/gwt-platform/UUAUpnvjxkE - https://github.com/ArcBees/GWTP/wiki/Bootstrapping
 
 #Version 1.0-RC-2 (2/21/2013)
  * Updated default rpc dispatch path in ActionImpl, this simplifies using rpc dispatch defaults.
