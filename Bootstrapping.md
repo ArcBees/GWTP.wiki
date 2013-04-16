@@ -5,7 +5,7 @@ The `Ginjector` and `ProviderBundle`'s are no longer required to be created and 
 ##Key Benefits
 * No entry point has to be created which cuts down on the entry boilerplate code.
 * Simply define the first gin module in `Project.gwt.xml` module.
-* Custom application initialization logic can be described and initialized with annotating a class with @PreBootstrap and/or @Bootstrap. 
+* Custom application initialization logic can be described and initialized by specifying a Bootrapper and/or a PreBootstraper. 
 * Initialization standardization helps keep focus on the business logic.  
 * Using code splitting to optimize large applications load time. 
 
