@@ -116,9 +116,9 @@ private Object Type_MyPresenterSlot = new Object();
 //...
 
 private void displayMyPresenter() {
-  // Instantiate presenter, use a factory or inject it the through constructor
-  PresenterWidget instantiatedPresenter = //...
-  addToSlot(Type_MyPresenter, instantiatedPresenter);
+    // Instantiate presenter, use a factory or inject it the through constructor
+    PresenterWidget instantiatedPresenter = //...
+    addToSlot(Type_MyPresenter, instantiatedPresenter);
 }
 ```
 
@@ -147,9 +147,9 @@ private Object Type_MyPresenterSlot = new Object();
 //...
 
 private void displayMyPresenter() {
-  // Instantiate a presenter, use a factory or inject it the through constructor
-  PresenterWidget instantiatedPresenter = null;
-  removeFromSlot(Type_MyPresenter, instantiatedPresenter);
+    // Instantiate a presenter, use a factory or inject it the through constructor
+    PresenterWidget instantiatedPresenter = null;
+    removeFromSlot(Type_MyPresenter, instantiatedPresenter);
 }
 ```
 
@@ -177,8 +177,8 @@ private Object Type_MyPresenterSlot = new Object();
 //...
 
 private void displayMyPresenter() {
-  PresenterWidget instantiatedPresenter = null;
-  setInSlot(Type_MyPresenter, instantiatedPresenter);
+    PresenterWidget instantiatedPresenter = null;
+    setInSlot(Type_MyPresenter, instantiatedPresenter);
 }
 ```
 
