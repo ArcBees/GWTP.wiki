@@ -40,6 +40,8 @@ public class InfoPopupPresenterWidget extends PresenterWidget<InfoPopupPresenter
 ```
 
 ##View
+The view extends `PopupViewImpl` or `PopupViewWithUiHandlers<PresentersUiHandlers>`.
+
 ```java
 public class InfoPopupView extends PopupViewImpl implements InfoPopupPresenterWidget.MyView {
     public interface Binder extends UiBinder<PopupPanel, InfoPopupView> {
