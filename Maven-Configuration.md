@@ -24,7 +24,7 @@ To enable GWTP in your pom.xml add the dependencies below. For more information 
 * Properties:
 ```xml
 <properties>
-    <gwtp.version>1.0-RC-1</gwtp.version>
+    <gwtp.version>1.0-RC-3</gwtp.version>
 </properties>
 ```
 
@@ -43,7 +43,7 @@ To enable GWTP in your pom.xml add the dependencies below. For more information 
      <groupId>com.gwtplatform</groupId>
      <artifactId>gwtp-dispatch-client</artifactId>
      <version>${gwtp.version}</version>
-     <scope>provided</scope> <!-- Remove for GWTP 0.5.1 and earlier -->
+     <scope>provided</scope>
    </dependency>
 
    <dependency>
@@ -51,8 +51,6 @@ To enable GWTP in your pom.xml add the dependencies below. For more information 
      <artifactId>gwtp-dispatch-server-guice</artifactId>
      <!-- Or, if you use spring:
      <artifactId>gwtp-dispatch-server-spring</artifactId> -->
-     <!-- For GWTP 0.5.1 and earlier:
-     <artifactId>gwtp-dispatch-server</artifactId> -->
      <version>${gwtp.version}</version>
    </dependency>
 
@@ -86,7 +84,7 @@ Snapshots of the current version are regularly deployed. If you want to try the 
 * Using snapshot dependencies looks like this. Get the lastest snapshot version from [here](https://github.com/ArcBees/GWTP).
 ```xml
 <properties>
-    <gwtp.version>1.0-RC-2-SNAPSHOT</gwtp.version>
+    <gwtp.version>1.0-RC-4-SNAPSHOT</gwtp.version>
 </properties>
 
 <repositories>
@@ -138,13 +136,13 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 * GWT properties needed for configuration
 ```xml
 <properties>
-    <gwt.version>2.5.0</gwt.version>
+    <gwt.version>2.5.1</gwt.version>
     <gwt.style>OBF</gwt.style>
-    <gwt-maven-plugin.version>2.5.0</gwt-maven-plugin.version>
+    <gwt-maven-plugin.version>2.5.1</gwt-maven-plugin.version>
     <webappDirectory>${project.build.directory}/${project.build.finalName}</webappDirectory>
 
     <!-- When using Google App Engine include this -->
-    <gae.version>1.7.4</gae.version>
+    <gae.version>1.7.7</gae.version>
     <gae.home>
         ${settings.localRepository}/com/google/appengine/appengine-java-sdk/${gae.version}/appengine-java-sdk-${gae.version}
     </gae.home>
