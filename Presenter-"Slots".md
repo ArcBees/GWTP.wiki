@@ -18,27 +18,27 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
     public interface MyView extends View {
     }
 
-    @ContentSlot
-    public static final Type<RevealContentHandler<?>> TYPE_SetMainContent = new Type<RevealContentHandler<?>>();
-    
-    public static final Object TYPE_HeaderPresenter = new Object();
-
-    private HeaderPresenter headerPresenter;
-    
     @ProxyStandard
     public interface MyProxy extends Proxy<ApplicationPresenter> {
     }
 
+    @ContentSlot
+    public static final Type<RevealContentHandler<?>> TYPE_SetMainContent = new Type<RevealContentHandler<?>>();
+    public static final Object TYPE_HeaderPresenter = new Object();
+
+    private final HeaderPresenter headerPresenter;
+
     @Inject
-    public ApplicationPresenter(final EventBus eventBus, final MyView view, final MyProxy proxy,
-            final HeaderPresenter headerPresenter) {
+    ApplicationPresenter(EventBus eventBus, MyView view, MyProxy proxy, HeaderPresenter headerPresenter) {
         super(eventBus, view, proxy, RevealType.Root);
+
         this.headerPresenter = headerPresenter;
     }
     
     @Override
     protected void onBind() {
         super.onBind();
+
         setInSlot(TYPE_HeaderPresenter, headerPresenter);
     }
 }
@@ -55,6 +55,7 @@ public static final Object TYPE_LoginPresenter = new Object();
 @Override
 protected void onBind() {
     super.onBind();        
+
     setInSlot(TYPE_LoginPresenter, loginPresenter);
 }
 ```
@@ -71,15 +72,18 @@ public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> imp
     private final LoginPresenter loginPresenter;
     
     @Inject
-    public HeaderPresenter(final EventBus eventBus, final MyView view, final LoginPresenter loginPresenter) {
+    HeaderPresenter(EventBus eventBus, MyView view, LoginPresenter loginPresenter) {
         super(eventBus, view);
+
         this.loginPresenter = loginPresenter;
+
         getView().setUiHandlers(this);
     }
     
     @Override
     protected void onBind() {
         super.onBind();
+
         setInSlot(TYPE_LoginPresenter, loginPresenter);
     }
 
@@ -122,12 +126,12 @@ private void displayMyPresenter() {
 ```java
 // In the view
 @Override
-public void addToSlot(Object slot, Widget content) {
-  if (slot == ApplicationPresenter.TYPE_SetMainContent) {
-    main.setWidget(content);
-  } else {
-    super.addToSlot(slot, content);
-  }
+public void addToSlot(Object slot, IsWidget content) {
+    if (slot == ApplicationPresenter.TYPE_SetMainContent) {
+        main.setWidget(content);
+    } else {
+        super.addToSlot(slot, content);
+    }
 }
 ```
 
@@ -152,12 +156,12 @@ private void displayMyPresenter() {
 * Example of `removeFromSlot(presenter)` in the view:
 ```java
 @Override
-public void removeFromSlot(Object slot, Widget content) {
-  if (slot == ApplicationPresenter.TYPE_SetMainContent) {
-    main.remove(content);
-  } else {
-    super.removeFromSlot(slot, content);
-  }
+public void removeFromSlot(Object slot, IsWidget content) {
+    if (slot == ApplicationPresenter.TYPE_SetMainContent) {
+        main.remove(content);
+    } else {
+        super.removeFromSlot(slot, content);
+    }
 }
 ```
 
@@ -182,12 +186,12 @@ private void displayMyPresenter() {
 ```java
 // In the view
 @Override
-public void setInSlot(Object slot, Widget content) {
-  if (slot == HomePagePresenter.Type_MyItems) {
-    panel.setWidget(content);
-  } else {
-    super.setInSlot(slot, content);
-  }
+public void setInSlot(Object slot, IsWidget content) {
+    if (slot == HomePagePresenter.Type_MyItems) {
+        panel.setWidget(content);
+    } else {
+        super.setInSlot(slot, content);
+    }
 }
 ```
 
@@ -213,13 +217,13 @@ private void clearChildPresenter() {
 ```java
 // In the view
 @Override
-public void setInSlot(Object slot, Widget content) {
-  if (slot == HomePagePresenter.Type_MyItems && content == null) {
-    panel.clear();
-  } else if (slot == HomePagePresenter.Type_MyItems) {
-    panel.setWidget(content);
-  } else {
-    super.setInSlot(slot, content);
-  }
+public void setInSlot(Object slot, IsWidget content) {
+    if (slot == HomePagePresenter.Type_MyItems && content == null) {
+        panel.clear();
+    } else if (slot == HomePagePresenter.Type_MyItems) {
+        panel.setWidget(content);
+    } else {
+        super.setInSlot(slot, content);
+    }
 }
 ```
