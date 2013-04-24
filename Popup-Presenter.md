@@ -18,7 +18,7 @@ addToPopupSlot(popupPresenter);
 
 * Removing a popup presenter. Calling this method will hide the popup presenter and remove it from the calling presenter.
 ```java
-removeFromPopupSlot(popupPresenter);
+popupPresenter.getView().hide();
 ```
 
 #Create a Popup Presenter
