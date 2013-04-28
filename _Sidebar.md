@@ -27,6 +27,7 @@ Features<br/>
 [[Tabbed Presenters]]<br/> 
 [[PlaceManager]]<br/>
 [[URL Parameters]]<br/>
+[[Route-Place-Tokens]]<br/>
 [[Navigation Confirmation]]<br/> 
 [[Presenter Gatekeeper]]<br/>
 [[Presenter Manual Reveal]]<br/>
@@ -45,7 +46,6 @@ Advanced Features<br/>
 [[Google Analytics]]<br/>
 [[Merge Locale]]<br/>
 [[Client Side Caching]]<br/>
-[[Route-Place-Tokens]]<br/>
 
 Other useful information<br/>
 [[Best Practices]]<br/>
