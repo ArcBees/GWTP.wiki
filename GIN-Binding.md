@@ -44,7 +44,7 @@ public class ApplicationModule extends AbstractPresenterModule {
 Installing the `DefaultModule` saves you from having to perform all the following bindings.
 
 ```java
- bind(EventBus.class).to(SimpleEventBus.class).in(Singleton.class);
+  bind(EventBus.class).to(SimpleEventBus.class).in(Singleton.class);
   bind(TokenFormatter.class).to(ParameterTokenFormatter.class).in(Singleton.class);
   bind(RootPresenter.class).asEagerSingleton();
   bind(PlaceManager.class).to(MyPlaceManager.class).in(Singleton.class);
