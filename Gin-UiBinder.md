@@ -20,3 +20,8 @@ and having:
 ```
 
 As constructor can be done without using the old `@UiField(provided = true)` trick.
+
+## Important note
+This feature overrides GWT default behavior and each time there's a new version of GWT a new version of this feature must be released and cannot be backward compatible.
+
+You must both keep the latest GWT and latest GWTP if you want to keep this feature.
