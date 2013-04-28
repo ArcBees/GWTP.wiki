@@ -13,7 +13,7 @@ public class MyRootPresenter extends RootPresenter {
   }
 
   @Inject
-  public MyRootPresenter( EventBus eventBus, MyRootView myRootView ) {
+  MyRootPresenter(EventBus eventBus, MyRootView myRootView) {
     super( eventBus, myRootView );
   }
 }
