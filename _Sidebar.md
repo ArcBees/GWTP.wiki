@@ -31,6 +31,7 @@ Features<br/>
 [[Navigation Confirmation]]<br/> 
 [[Presenter Gatekeeper]]<br/>
 [[Presenter Manual Reveal]]<br/>
+[[Gin UiBinder]]<br/>
 
 Communication<br/>
 [[Action Validators]]<br/>
