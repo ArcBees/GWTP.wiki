@@ -37,7 +37,7 @@ public class ClientModule extends AbstractPresenterModule {
 ```java
 public class ResourceLoader {
     @Inject
-    public ResourceLoader(AppResources resources) {
+    ResourceLoader(AppResources resources) {
         resources.styles().ensureInjected();
         resources.sprites().ensureInjected();
         
@@ -59,10 +59,10 @@ public class ResourceLoader {
     private final AppMessages appMessages;
 
     @Inject
-    public HomeNewsView(Binder uiBinder, 
-                        AppResources resources, 
-                        AppConstants appConstants,
-                        AppMessages appMessages) {
+    HomeNewsView(Binder uiBinder, 
+                 AppResources resources, 
+                 AppConstants appConstants,
+                 AppMessages appMessages) {
         this.resources = resources;
         this.appConstants = appConstants;
         this.appMessages = appMessages;
@@ -94,23 +94,6 @@ public class ResourceLoader {
 </ui:UiBinder> 
 ```
 
-##Bootstrapping Resources
-Instantiating the Messages and Constant resource types for use with dependency injection can be done by extending the ginjector. Two things have to be done to use this type of configuration. First add the ginjector extension to the GWT module. And secondly create a GinjectorExtension interface and add the resource classes as getters to it. Once this is done the Resource types can be injected into the other application classes.
-
-* Add this to the GWT project module. [Gwtptabsample.gwt.xml](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/Gwtptabsample.gwt.xml)
-```xml
-<set-configuration-property name="gin.ginjector.extensions"
-     value="com.gwtplatform.samples.tab.client.gin.GinjectorExtension"/>
-```
-
-* Setup the GinjectorExtension class: [GinjectorExtension](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/gin/GinjectorExtension.java)
-```java
-public interface GinjectorExtension {
-    AppConstants getAppConstants();
-    AppMessages getAppMessages();
-}
-```
-
 ###Demo AppMessages
 * AppMessages might be setup like this: [AppMessages](https://github.com/ArcBees/GWTP-Samples/blob/master/gwtp-samples/gwtp-sample-tab/src/main/java/com/gwtplatform/samples/tab/client/resources/AppMessages.java)
 ```java
@@ -126,10 +109,10 @@ public interface AppMessages extends Messages {
     private final AppMessages appMessages;
 
     @Inject
-    public HomeNewsView(Binder uiBinder,
-                        AppResources resources, 
-                        AppConstants appConstants,
-                        AppMessages appMessages) {
+    HomeNewsView(Binder uiBinder,
+                 AppResources resources, 
+                 AppConstants appConstants,
+                 AppMessages appMessages) {
         this.resources = resources;
         this.appConstants = appConstants;
         this.appMessages = appMessages;
