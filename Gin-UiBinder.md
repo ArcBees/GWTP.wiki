@@ -1,4 +1,4 @@
-# FEATURE NOT MERGED YET : https://github.com/ArcBees/GWTP/pull/240 #
+## FEATURE NOT MERGED YET : https://github.com/ArcBees/GWTP/pull/240 
 
 Using a widget that uses dependency injection in UiBinder can't be achieved simply. The common strategy is to use `@UiField(provided = true)` inject the widget in the view then assign the field before calling `.createAndBindUi(this)`.
 
