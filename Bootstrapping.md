@@ -142,7 +142,7 @@ A `PreBootstrapper` allows you to hook into the GWTP bootstrapping process right
 ```java
 public class PreBootstrapperImpl implements PreBootstrapper {
     @Override
-    public void onBootstrap() {
+    public void onPreBootstrap() {
         GWT.setUncaughtExceptionHandler(new UncaughtExceptionHandler() {
             @Override
             public void onUncaughtException(final Throwable e) {
