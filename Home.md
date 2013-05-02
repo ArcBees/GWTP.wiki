@@ -20,9 +20,10 @@ Get it from the download section or Maven central. See the Release Notes and the
 
 ##Downloads
 [[Maven Configuration]]
+[Build server](http://teamcity.arcbees.com/)
 
 ##Plugins
-[Eclipse Plugin source](https://github.com/ArcBees/gwtp-eclipse-plugin)
+[Eclipse Plugin source](https://github.com/ArcBees/gwtp-eclipse-plugin) - Un-official
 
 ##Why Use GWTP
 GWT makes programming web apps look deceptively simple. However, building an efficient application that you 
