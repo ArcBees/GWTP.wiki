@@ -48,5 +48,7 @@ REST Services are easy to create using the simple steps below:
 
 Actions are also as simple to create. In [[RPC Dispatch]], you would need to create custom implementations for every single actions. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface and your action will be generated at compile-time. Following the steps below, you can create and customize your actions:
 * The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. REST Dispatch currently supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`.
-* TODO HeaderParam, QueryParam, PathParam
+* *TODO HeaderParam*
+* *TODO QueryParam*
+* *TODO PathParam*
 * When using `@PUT` or `@POST`, *TODO body OR FormParam*
