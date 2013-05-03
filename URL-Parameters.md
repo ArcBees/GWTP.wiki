@@ -74,9 +74,11 @@ public HomePagePresenter(final EventBus eventBus, final MyView view, final MyPro
 * Then create a request using the `PlaceRequest` with a mandatory NameToken and add parameters using `.with`.
 ```java
 private void goSomeWhere() {
-  PlaceRequest request = new PlaceRequest("nameToken")
+  PlaceRequest request = new PlaceRequest.Builder().
+    .nameToken("nameToken")
     .with("key", "value")
-    .with("key2", "value2");
+    .with("key2", "value2")
+    .build();
   placeManager.revealPlace(request);
 }
 ```
