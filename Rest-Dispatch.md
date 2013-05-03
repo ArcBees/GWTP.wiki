@@ -1,8 +1,12 @@
 #REST Dispatch
 REST Dispatch is an **experimental feature** introduced in GWTP 1.0-RC4. It allows your client code to send REST requests to a any server through a simple syntax similar to the one being used by [[RPC Dispatch]].
 
+*Currently, only JSON serialization is supported!*
+
 ##Reference
 The example snippets are being taken from the [Car Store](https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore), a sample project used for integration tests within GWTP.
+
+*TODO: mention serialization using piriti*
 
 ##Setup
 Setting up your application to use REST Dispatch requires a few steps:
@@ -42,13 +46,31 @@ REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is poss
 ###Write services and actions
 *See files under [https://github.com/ArcBees/GWTP/blob/master/gwtp-carstore/src/main/java/com/gwtplatform/carstore/client/rest/](com.gwtplatform.carstore.client.rest) for REST service examples.*
 
+####Services
+Within REST Dispatch, services are considered like *action factories*. They also are boud as singleton through Gin.
+
 REST Services are easy to create using the simple steps below:
-* Your REST services must be interfaces and implement `RestService`.
+* Your REST services **must** be interfaces and implement `RestService`.
 * You can annotate your service with `@Path`. All actions under this service will be prepended with this path. If you don't provide a path, the application path provided in your gin module will be considered the root of this service.
 
-Actions are also as simple to create. In [[RPC Dispatch]], you would need to create custom implementations for every single actions. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface and your action will be generated at compile-time. Following the steps below, you can create and customize your actions:
+####Actions
+Actions are also as simple to create. In [[RPC Dispatch]], you would need to create custom implementations for every single actions. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface and your action will be generated at compile-time. The generated result will be customized through annotations, parameters and the `Result` type.
+
+Following the steps below, you can create and customize your actions:
 * The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. REST Dispatch currently supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`.
-* *TODO HeaderParam*
-* *TODO QueryParam*
-* *TODO PathParam*
-* When using `@PUT` or `@POST`, *TODO body OR FormParam*
+* *TODO: path*
+* For all the supported HTTP methods, you can use one or many of the following annotations:
+    * The result is specified in the `Action`'s generic.
+        ie: `Action<CarsResult> getCars();` will deserialize the response and give you a `CarsResult` instance.
+    * You can specify specific header parameters via the `@HeaderParam` annotation.
+        ie: `Action<CarsResult> getCars(@HeaderParam("Pragma") String pragma);` will send the Pragma header along with any value you specify at runtime.
+    * You can add query parameters to your request URI via the `@QueryParam` annotation.
+        ie: `Action<CarsResult> getCars(@QueryParam("start") int start, @QueryParam("length") int length);` will create send the request to a uri with the start and length parameters (?start=3&length=25).
+    * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`.
+        ie: `Action<CarResult> getCar(@PahParam("id") int id);` will replace the `{id}` parameter in your path by the specified id (/cars/5).
+* Additionnaly, for `@PUT` or `@POST`
+    * *TODO FormParam*
+    * *TODO body*
+
+###Use your services
+*TODO*
