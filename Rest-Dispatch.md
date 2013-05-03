@@ -1,0 +1,52 @@
+#REST Dispatch
+REST Dispatch is an **experimental feature** introduced in GWTP 1.0-RC4. It allows your client code to send REST requests to a any server through a simple syntax similar to the one being used by [[RPC Dispatch]].
+
+##Reference
+The example snippets are being taken from the [Car Store](https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore), a sample project used for integration tests within GWTP.
+
+##Setup
+Setting up your application to use REST Dispatch requires a few steps:
+
+###Add REST Dispatch to your maven configuration
+To get access to the REST Dispatch classes, you need to add the following dependency to your pom file.
+```xml
+<dependency>
+    <groupId>com.gwtplatform</groupId>
+    <artifactId>gwtp-dispatch-rest</artifactId>
+    <version>1.0-RC-4</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+###Install the REST Dispatch module
+To ensure the REST Dispatch can work properly, you need to install the `RestDispatchAsyncModule` in your Gin module.
+```java
+public class DispatchModule extends AbstractGinModule {
+    @Override
+    protected void configure() {
+        RestDispatchAsyncModule.Builder dispatchBuilder = new RestDispatchAsyncModule.Builder()
+                .applicationPath("rest");
+        install(dispatchBuilder.build());    }
+}```
+
+The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
+* `applicationPath`: The REST Dispatcher will prepend all your requests with this path before sending it to your server.
+* `xcsrfTokenHeaderName`: *TODO*
+* `clientActionHandlerRegistry`: See [[Client Action Handlers]]
+* `exceptionHandler`: *TODO*
+* `sessionAccessor`: *TODO*
+
+## Use REST Dispatch
+REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is possible. When it comes to write services and actions, the REST Dispatch tries to reduce the amount of boilerplate required by doing code generation. The customization is done through interfaces and annotations. The REST specifics are configured by using [JSR 311 annotations](https://jsr311.java.net/nonav/releases/1.0/javax/ws/rs/package-summary.html).
+
+###Write services and actions
+*See files under [https://github.com/ArcBees/GWTP/blob/master/gwtp-carstore/src/main/java/com/gwtplatform/carstore/client/rest/](com.gwtplatform.carstore.client.rest) for REST service examples.*
+
+REST Services are easy to create using the simple steps below:
+* Your REST services must be interfaces and implement `RestService`.
+* You can annotate your service with `@Path`. All actions under this service will be prepended with this path. If you don't provide a path, the application path provided in your gin module will be considered the root of this service.
+
+Actions are also as simple to create. In [[RPC Dispatch]], you would need to create custom implementations for every single actions. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface and your action will be generated at compile-time. Following the steps below, you can create and customize your actions:
+* The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. REST Dispatch currently supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`.
+* TODO HeaderParam, QueryParam, PathParam
+* When using `@PUT` or `@POST`, *TODO body OR FormParam*
