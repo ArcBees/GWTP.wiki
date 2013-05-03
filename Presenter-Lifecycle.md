@@ -81,10 +81,10 @@ Sometimes, however, using an `Hyperlink` is not possible and you will need to re
 
 You do this by calling the `revealPlace` or one of the `revealRelativePlace` method of `PlaceManager`. To do this you need to build a `PlaceRequest` with the desired name token:
 ```java
-PlaceRequest myRequest = new PlaceRequest("desiredNameToken");
+PlaceRequest.Builder myRequestBuilder = new PlaceRequest.Builder().nameToken("desiredNameToken");
 // If needed, add URL parameters in this way:
-myRequest = myRequest.with( "key1", "param1" ).with( "key2", "param2" );
-placeManager.revealPlace( myRequest ); 
+myRequestBuilder = myRequestBuilder.with( "key1", "param1" ).with( "key2", "param2" );
+placeManager.revealPlace( myRequest.build() ); 
 ```
 For an example of this, see `MainPagePresenter.sendNameToServer()` in the sample application.
 
