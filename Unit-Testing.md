@@ -89,7 +89,8 @@ public class TestCreateEmployeeWizard {
     Key<Company> companyKey = new Key<Company>(Company.class, 1);
 
     // test that on presenter reset, retrieves company and sets name in view
-    PlaceRequest request1 = new PlaceRequest.Builder().nameToken("").with("company", "1").build;
+    PlaceRequest request1 = new PlaceRequest.Builder().nameToken("")
+         .with("company", "1").build;
     presenter.prepareFromRequest(request1);
  
     final RetrieveCompanyResult result = new RetrieveCompanyResult(company);
