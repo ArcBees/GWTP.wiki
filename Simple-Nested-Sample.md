@@ -74,7 +74,7 @@ public class GwtpnestedsamplePlaceManager extends PlaceManagerImpl {
                     @DefaultPlace String defaultNameToken) {
     super(eventBus, tokenFormatter);
 
-    this.defaultPlaceRequest = new PlaceRequest(defaultNameToken);
+    this.defaultPlaceRequest = new PlaceRequest.Builder().nameToken(defaultNameToken).build();
   }
 
   @Override
