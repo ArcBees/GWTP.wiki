@@ -39,8 +39,10 @@ Revealing works the same way as with hierarchical-places. By creating a ``PlaceR
 
 ```java
 placeManager.revealPlace(
-    new PlaceRequest("/users/{userId}/photos/{albumId}/{photoId}")
+    new PlaceRequest.Builder()
+        .nameToken("/users/{userId}/photos/{albumId}/{photoId}")
         .with("userId", targetUserId)
         .with("albumId", targetAlbumId)
-        .with("photoId", targetPhotoId));
+        .with("photoId", targetPhotoId)
+        .build());
  ````
