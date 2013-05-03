@@ -11,6 +11,10 @@ Not only that, we could have permutations for Wordpress, Facebook and even more!
 
 Before going deeper into form factors, it is important that you use the application controller wich is used to generate the ginjector and all the required behind the scene goodies needed to be able to use the full power of this new feature. I invite you to read [[Bootstrapping]] before going any further.
 
+##Reference
+* [GWTP Mobile Sample Project](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-mobile)
+* [GWTP Car Store Test Project](https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore)
+
 ## Using FormFactors
 The first thing that you need to do in order to be able to use the new FormFactor functionality is to inherits from the gwt module:
 ```xml
