@@ -79,5 +79,17 @@ Following the steps below, you can create and customize your actions:
         + It must not be annotated by any of the previous annotations.
         + It must not be combined with any `@FormParam`.
 
-###Use your services
-*TODO*
+###Use your REST services
+Using your services is probably going the most straight-forward step:
+1. You need to inject both `RestDispatch` and your service.
+        ie: `@Inject CarPresenter(DispatchAsync dispatcher, CarService carService) { /*  Assignations */ }`
+2. Call the dispatcher `execute()` method by providing an action instance from your service and a custom callback. ie:
+        `dispatcher.execute(carId, carService.save(car), new AsyncCallback<CarResult>(this) {
+            @Override
+            public void onSuccess(CarResult carResult) {
+                onCarSaved(carResult);
+            }
+        });`
+
+##Good Practices
+*Coming soon*
