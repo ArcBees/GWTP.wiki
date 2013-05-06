@@ -1,5 +1,5 @@
 #REST Dispatch
-REST Dispatch is an **experimental feature** introduced in GWTP 1.0-RC4. It allows your client code to send REST requests to a any server through a simple syntax similar to the one being used by [[RPC Dispatch]].
+REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows your client code to send REST requests to a any server through a simple syntax similar to the one being used by [[RPC Dispatch]].
 
 *Currently, only JSON serialization is supported!*
 
