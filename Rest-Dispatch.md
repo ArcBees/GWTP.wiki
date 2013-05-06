@@ -35,10 +35,10 @@ public class DispatchModule extends AbstractGinModule {
 
 The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
 * `applicationPath`: The REST Dispatcher will prepend all your requests with this path before sending it to your server.
-* `xcsrfTokenHeaderName`: *TODO*
+* `xcsrfTokenHeaderName`: *Coming soon*
 * `clientActionHandlerRegistry`: See [[Client Action Handlers]]
-* `exceptionHandler`: *TODO*
-* `sessionAccessor`: *TODO*
+* `exceptionHandler`: *Coming soon*
+* `sessionAccessor`: *Coming soon*
 
 ## Use REST Dispatch
 REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is possible. When it comes to write services and actions, the REST Dispatch tries to reduce the amount of boilerplate required by doing code generation. The customization is done through interfaces and annotations. The REST specifics are configured by using [JSR 311 annotations](https://jsr311.java.net/nonav/releases/1.0/javax/ws/rs/package-summary.html).
@@ -57,8 +57,8 @@ REST Services are easy to create using the simple steps below:
 Actions are also as simple to create. In [[RPC Dispatch]], you would need to create custom implementations for every single actions. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface and your action will be generated at compile-time. The generated result will be customized through annotations, parameters and the `Result` type.
 
 Following the steps below, you can create and customize your actions:
+* All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your service's path. You can optionnaly specify path parameters by enclosing them between `{`curly braces`}`.
 * The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. REST Dispatch currently supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`.
-* *TODO: path*
 * For all the supported HTTP methods, you can use one or many of the following annotations:
     * The result is specified in the `Action`'s generic.
         ie: `Action<CarsResult> getCars();` will deserialize the response and give you a `CarsResult` instance.
@@ -68,9 +68,16 @@ Following the steps below, you can create and customize your actions:
         ie: `Action<CarsResult> getCars(@QueryParam("start") int start, @QueryParam("length") int length);` will create send the request to a uri with the start and length parameters (?start=3&length=25).
     * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`.
         ie: `Action<CarResult> getCar(@PahParam("id") int id);` will replace the `{id}` parameter in your path by the specified id (/cars/5).
-* Additionnaly, for `@PUT` or `@POST`
-    * *TODO FormParam*
-    * *TODO body*
+* Additionnaly, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
+    * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be.
+        ie: `Action<LoginResult> login(@FormParam("username") String username, @FormParam("password") String password);` will output the following request body: `username=admin&amp;password=iaintgonnagiveyouthis`.
+    * Or you can give a single object without any annotation and it will be serialized and sent as your request body.
+        ie: `Action<CarResult> saveCar(@PahParam("id") int id, Car car);`
+        It must match the following rules to be considered your request body:
+        + This parameter can be at any position.
+        + There must be only one request body (so *only one* parameter without annotations).
+        + It must not be annotated by any of the previous annotations.
+        + It must not be combined with any `@FormParam`.
 
 ###Use your services
 *TODO*
