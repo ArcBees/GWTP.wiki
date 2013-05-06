@@ -28,4 +28,4 @@ protected void configure() {
 }
 ```
 
-And you're all done! For more information please view [gwtp-carstore] example inside GWTP
+And you're all done! For more information please view [GWTP-Carstore] (https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore) example inside GWTP
