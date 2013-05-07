@@ -1,5 +1,5 @@
 #REST Dispatch
-REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows your client code to send REST requests to a any server through a simple syntax similar to the one being used by [[RPC Dispatch]].
+REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows your client code to send REST requests to a any server through a syntax similar to the one being used by [[RPC Dispatch]].
 
 *Currently, only JSON serialization is supported!*
 
@@ -47,14 +47,14 @@ REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is poss
 *See files under [https://github.com/ArcBees/GWTP/blob/master/gwtp-carstore/src/main/java/com/gwtplatform/carstore/client/rest/](com.gwtplatform.carstore.client.rest) for REST service examples.*
 
 ####Services
-Within REST Dispatch, services are considered like *action factories*. They also are boud as singleton through Gin.
+Within REST Dispatch, services are considered like *action factories*. They also are bound as singleton through Gin.
 
-REST Services are easy to create using the simple steps below:
-* Your REST services **must** be interfaces and implement `RestService`.
+You can create REST Services by following the steps below:
+* All REST services must be interfaces and implement `RestService`.
 * You can annotate your service with `@Path`. All actions under this service will be prepended with this path. If you don't provide a path, the application path provided in your gin module will be considered the root of this service.
 
 ####Actions
-Actions are also as simple to create. In [[RPC Dispatch]], you would need to create custom implementations for every single actions. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface and your action will be generated at compile-time. The generated result will be customized through annotations, parameters and the `Result` type.
+In [[RPC Dispatch]], you would need to create custom implementations for every single actions. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface and your action will be generated at compile-time. The generated result will be customized through annotations, parameters and the `Result` type.
 
 Following the steps below, you can create and customize your actions:
 * All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your service's path. You can optionally specify path parameters by enclosing them between `{`curly braces`}`.
@@ -83,10 +83,10 @@ Following the steps below, you can create and customize your actions:
             + It must not be combined with any `@FormParam`.
 
 ###Use your REST services
-Using your services is probably going the most straight-forward step:
+Using your services is probably the most straight-forward step:
 
 1. You need to inject both `RestDispatch` and your service.
-        - ie: `@Inject CarPresenter(DispatchAsync dispatcher, CarService carService) { /*  Assignations */ }`
+        - ie: `@Inject CarPresenter(DispatchAsync dispatcher, CarService carService) { /*  Assign to fields */ }`
 
 2. Call the dispatcher `execute()` method by providing an action instance from your service and a custom callback. ie:
         ```java
