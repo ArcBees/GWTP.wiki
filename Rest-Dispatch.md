@@ -83,7 +83,7 @@ Following the steps below, you can create and customize your actions:
         ```
         <p>will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
 
-* Additionally, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
+* </p>Additionally, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
     * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be.
         ```java
         Action<LoginResult> login(@FormParam("username") String username, @FormParam("password") String password);
@@ -103,7 +103,9 @@ Following the steps below, you can create and customize your actions:
 Using your services is probably the most straight-forward step:
 
 1. You need to inject both `RestDispatch` and your service.
-    `@Inject CarPresenter(DispatchAsync dispatcher, CarService carService) { /*  Assign to fields */ }`
+    ```java
+    @Inject CarPresenter(DispatchAsync dispatcher, CarService carService) { /*  Assign to fields */ }
+    ```
 
 2. Call the dispatcher `execute()` method by providing an action instance from your service and a custom callback. ie:
         ```java
