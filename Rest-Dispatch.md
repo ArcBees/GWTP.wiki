@@ -102,7 +102,7 @@ Following the steps below, you can create and customize your actions:
 ###Use your REST services
 Using your services is probably the most straight-forward step:
 
-1. You need to inject both `RestDispatch` and your service.
+1. You need to inject both `DispatchAsync` and your service.
     ```java
     @Inject CarPresenter(DispatchAsync dispatcher, CarService carService) { /*  Assign to fields */ }
     ```
