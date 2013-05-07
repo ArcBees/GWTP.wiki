@@ -28,7 +28,8 @@ To ensure the REST Dispatch can work properly, you need to install the `RestDisp
 public class DispatchModule extends AbstractGinModule {
     @Override
     protected void configure() {
-        RestDispatchAsyncModule.Builder dispatchBuilder = new RestDispatchAsyncModule.Builder().applicationPath("rest");
+        RestDispatchAsyncModule.Builder dispatchBuilder =
+                new RestDispatchAsyncModule.Builder().applicationPath("rest");
         install(dispatchBuilder.build());    }
 }
 ```
@@ -74,7 +75,8 @@ Following the steps below, you can create and customize your actions:
         will send the Pragma header along with any value you specify at runtime.
     * You can add query parameters to your request URI via the `@QueryParam` annotation.
         ```java
-        Action<CarsResult> getCars(@QueryParam("start") int start, @QueryParam("length") int length);
+        Action<CarsResult> getCars(@QueryParam("start") int start,
+                @QueryParam("length") int length);
         ```
         will create send the request to a URI with the start and length parameters (`?start=3&length=25`).
     * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`.
@@ -86,7 +88,8 @@ Following the steps below, you can create and customize your actions:
 * </p>Additionally, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
     * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be.
         ```java
-        Action<LoginResult> login(@FormParam("username") String username, @FormParam("password") String password);
+        Action<LoginResult> login(@FormParam("username") String username,
+                @FormParam("password") String password);
         ```
         will output the following request body: `username=admin&amp;password=s3cr3t`.
     * Or you can give a single object without any annotation and it will be serialized and sent as your request body.
@@ -104,7 +107,10 @@ Using your services is probably the most straight-forward step:
 
 1. You need to inject both `DispatchAsync` and your service.
     ```java
-    @Inject CarPresenter(DispatchAsync dispatcher, CarService carService) { /*  Assign to fields */ }
+    @Inject
+    CarPresenter(DispatchAsync dispatcher, CarService carService) {
+        /*  Assign to fields */
+    }
     ```
 
 2. Call the dispatcher `execute()` method by providing an action instance from your service and a custom callback. ie:
