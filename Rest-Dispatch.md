@@ -67,13 +67,13 @@ Following the steps below, you can create and customize your actions:
     * You can specify specific header parameters via the `@HeaderParam` annotation.
         - ie: `Action<CarsResult> getCars(@HeaderParam("Pragma") String pragma);` will send the Pragma header along with any value you specify at runtime.
     * You can add query parameters to your request URI via the `@QueryParam` annotation.
-        - ie: `Action<CarsResult> getCars(@QueryParam("start") int start, @QueryParam("length") int length);` will create send the request to a URI with the start and length parameters (?start=3&length=25).
+        - ie: `Action<CarsResult> getCars(@QueryParam("start") int s, @QueryParam("length") int l);` will create send the request to a URI with the start and length parameters (`?start=3&length=25`).
     * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`.
-        - <p>ie: `Action<CarResult> getCar(@PahParam("id") int id);` will replace the `{id}` parameter in your path by the specified id (/cars/5).</p>
+        - <p>ie: `Action<CarResult> getCar(@PahParam("id") int id);` will replace the `{id}` parameter in your path by the specified id (`/cars/5`).</p>
 
 * </p>Additionnaly, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
     * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be.
-        - ie: `Action<LoginResult> login(@FormParam("username") String username, @FormParam("password") String password);` will output the following request body: `username=admin&amp;password=iaintgonnagiveyouthis`.
+        - ie: `Action<LoginResult> login(@FormParam("username") String u, @FormParam("password") String p);` will output the following request body: `username=admin&amp;password=iaintgonnagiveyouthis`.
     * Or you can give a single object without any annotation and it will be serialized and sent as your request body.
         - ie: `Action<CarResult> saveCar(@PahParam("id") int id, Car car);`
         - It must match the following rules to be considered your request body:
