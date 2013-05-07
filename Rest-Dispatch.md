@@ -88,7 +88,7 @@ Following the steps below, you can create and customize your actions:
         ```java
         Action<LoginResult> login(@FormParam("username") String username, @FormParam("password") String password);
         ```
-        will output the following request body: `username=admin&amp;password=iaintgonnagiveyouthis`.
+        will output the following request body: `username=admin&amp;password=s3cr3t`.
     * Or you can give a single object without any annotation and it will be serialized and sent as your request body.
         ```java
         Action<CarResult> saveCar(@PahParam("id") int id, Car car);
