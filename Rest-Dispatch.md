@@ -6,7 +6,7 @@ REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows y
 ##Reference
 The example snippets are being taken from the [Car Store](https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore), a sample project used for integration tests within GWTP.
 
-*TODO: mention serialization using [piriti](https://github.com/hpehl/piriti)*
+The serialization depends on the [piriti](https://github.com/hpehl/piriti) project. Whenever you create a `Result` implementation, you can use the piriti annotations to configure the serialization process!
 
 ##Setup
 Setting up your application to use REST Dispatch requires a few steps:
