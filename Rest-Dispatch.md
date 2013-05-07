@@ -36,9 +36,9 @@ public class DispatchModule extends AbstractGinModule {
 The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
 * `applicationPath`: The REST Dispatcher will prepend all your requests with this path before sending it to your server. *TODO update*
 * `xcsrfTokenHeaderName`: *Coming soon*
-* `clientActionHandlerRegistry`: See [[Client Action Handlers]]
-* `exceptionHandler`: *Coming soon*
 * `sessionAccessor`: *Coming soon*
+* `clientActionHandlerRegistry`: See [[Client Action Handlers]]
+* `exceptionHandler`: See [[Exception Handler]]
 
 ## Use REST Dispatch
 REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is possible. When it comes to write services and actions, the REST Dispatch tries to reduce the amount of boilerplate required by doing code generation. The customization is done through interfaces and annotations. The REST specifics are configured by using [JSR 311 annotations](https://jsr311.java.net/nonav/releases/1.0/javax/ws/rs/package-summary.html).
