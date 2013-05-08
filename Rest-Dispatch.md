@@ -81,7 +81,7 @@ Following the steps below, you can create and customize your actions:
         will create send the request to a URI with the start and length parameters (`?start=3&length=25`).
     * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`.
         ```java
-        Action<CarResult> getCar(@PahParam("id") int id);
+        Action<CarResult> getCar(@PathParam("id") int id);
         ```
         <p>will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
 
@@ -94,7 +94,7 @@ Following the steps below, you can create and customize your actions:
         will output the following request body: `username=admin&amp;password=s3cr3t`.
     * Or you can give a single object without any annotation and it will be serialized and sent as your request body.
         ```java
-        Action<CarResult> saveCar(@PahParam("id") int id, Car car);
+        Action<CarResult> saveCar(@PathParam("id") int id, Car car);
         ```
         It must match the following rules to be considered your request body:
         + This parameter can be at any position.
