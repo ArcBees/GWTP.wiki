@@ -1,16 +1,16 @@
 #Project Creation
-Project creation can be started by using a Maven Archetype to generate a project from a template. 
+Create a project by generating a template based on a Maven Archetype. 
 
 ##Reference
 [Find GWTP Archetypes Here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes)
 
-##Using Maven Archetype
+##Using a Maven Archetype
 
 * Start by editing two of the Archetype creation attributes below. 
-* Rename `com.projectname` to the domain of choice. 
-* Rename `new-project-name` to the project name desired. (This has nothing to do with the GWT module name.)
-* Run the maven command like the code below this in the terminal or console on your operating system.
-* Find more Archetype choices [here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes) which has a few different configurations to start from.
+* Replace `com.projectname` with your chosen domain. 
+* Replace `new-project-name` with your actual project name. (This has nothing to do with the GWT module name.)
+* Run the Maven command (example code is pasted below) in the terminal or console of your operating system.
+* Additional Archetypes are available [here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes). There are a few different configurations to start from.
 ```
 mvn archetype:generate -DarchetypeGroupId=com.arcbees.archetypes \
 -DarchetypeRepository=https://oss.sonatype.org/content/repositories/snapshots/ \
