@@ -2,16 +2,16 @@
 [Find the lastest version listed here](https://github.com/ArcBees/GWTP) 
 
 ##Maven Central Jars
-[Download Jars from here](http://search.maven.org/#search%7Cga%7C1%7Ccom.gwtplatform) or follow the manual dependency download. 
+[Download Jars from here](http://search.maven.org/#search%7Cga%7C1%7Ccom.gwtplatform) or follow the manual dependency download procedure. 
 
-##Manual Dependency Download
-For those who want to download the dependencies manually in a easy fashion this is what is suggested. 
+##Manual Dependency Download Procedure
+For those who want to download the dependencies manually, this can be most easily accomplished in the following manner: 
 
-* Create a java project
-* Install maven into IDE if needed.
+* Create a Java project
+* Install Maven in your IDE, if necessary.
 * Download this [pom.xml](https://gist.github.com/4666272)
 * Run 'mvn package' in the pom.xml directory.
-* Copy the jars wanted from the target/project/WEB-INF/lib directory to the desired location.
+* Copy the jars you want from the target/project/WEB-INF/lib directory to the desired location.
 
 ##Archetypes
 Quickly start up a project with an GWTP Archetype or project template. Find them [here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes).
@@ -19,7 +19,7 @@ Quickly start up a project with an GWTP Archetype or project template. Find them
 #Dependencies
 
 ##GWTP Maven Dependencies
-To enable GWTP in your pom.xml add the dependencies below. For more information on the available components see [library overview](https://github.com/ArcBees/GWTP/wiki/Overview-of-the-library). Define the `${gwtp.version}` property in your POM `<properties>`.
+To enable GWTP in your pom.xml, add the dependencies below. For more information on the available components, see [library overview](https://github.com/ArcBees/GWTP/wiki/Overview-of-the-library). Define the `${gwtp.version}` property in your POM `<properties>`.
 
 * Properties:
 ```xml
@@ -79,9 +79,9 @@ To enable GWTP in your pom.xml add the dependencies below. For more information 
 ```
 
 ## Snapshots
-Snapshots of the current version are regularly deployed. If you want to try the bleeding edge changes use the snapshot dependencies. 
+Snapshots of the current version are regularly deployed. If you want to experiment with bleeding edge, evolving versions of the platform, feel free to collaborate in use of these snapshot dependencies. 
 
-* Using snapshot dependencies looks like this. Get the lastest snapshot version from [here](https://github.com/ArcBees/GWTP).
+* Here's how you use the snapshot dependencies. Get the lastest snapshot version from [here](https://github.com/ArcBees/GWTP).
 ```xml
 <properties>
     <gwtp.version>1.0-RC-4-SNAPSHOT</gwtp.version>
@@ -100,7 +100,9 @@ Snapshots of the current version are regularly deployed. If you want to try the 
 #GWT Maven Plugin Configuration
 
 ##JUnit & GWT Testing
-The goal is to skip GWT Test when running `mvn test` and test GWT tests during `mvn integration-test`. Configure the goals so that maven-surefire-plugin skip the GWT Tests. It's important to note it is far faster to use the GWT Test Suite for multiple tests thus switching out the the GWT plugin configuration as noted below will speed up testing.
+The purpose of this configuration is to skip over GWT Test when running `mvn test`; and to test GWT tests during the `mvn integration-test`. Configure your goals so that maven-surefire-plugin skips the GWT Tests. 
+
+Note that it's far faster to use the GWT Test Suite for multiple tests, so switching out the the GWT plugin configuration as noted below will speed up testing.
 
 * Plugin configuration to skip GWT tests during Junit testing.
 ```xml
@@ -124,9 +126,9 @@ The goal is to skip GWT Test when running `mvn test` and test GWT tests during `
 ```
 
 ##GWT Plugin
-Setup the GWT Maven plugin can be done like the below configuration. This configuration cumulates the most common configuration options for the GWT plugin. It's important to note that when testing with multiple GWTTestCases its faster to switch out running individual tests with running a test suite. For more information on this maven plugin see the docs [here](http://mojo.codehaus.org/gwt-maven-plugin/).
+Setting up the GWT Maven plugin can be done using the configuration described below. This configuration is an amalgam of the most common configuration options for the GWT plugin. It's important to note that when testing with multiple GWTTestCases, it is faster to replace the running of individual tests with the running of a test suite. For more information on this maven plugin see the docs [here](http://mojo.codehaus.org/gwt-maven-plugin/).
 
-* Plugin configuration doesn't have to include all these options, but the cumulation should help with the plugin setup.
+* Plugin configuration doesn't have to include all these options, but having a complete overview should help with the plugin setup.
 * `mvn gwt:test` is the same as `mvn integration-test` if the above JUnit configuration is done.
 * `mvn gwt:run` will run web mode from the terminal.
 * `mvn gwt:debug` will run hosted mode from the terminal.
@@ -199,7 +201,7 @@ Setup the GWT Maven plugin can be done like the below configuration. This config
 ```
 
 ##Google App Engine Maven Plugin
-The Google App Engine plugin can automatically run App Engine and deploy it to App Engine. Google is also developing maven plugin but as of yet it doesn't cover all the lifecycle features wanted. To find out more about this plugin see the docs [here](https://github.com/maven-gae-plugin/maven-gae-plugin).
+The Google App Engine plugin can automatically run App Engine and deploy it to App Engine. Google is also developing a maven plugin but as yet it doesn't cover all the necessary lifecycle features. To find out more about this plugin, see the docs [here](https://github.com/maven-gae-plugin/maven-gae-plugin).
 
 * `mvn gae:run` runs the GAE application.
 * `mvn gae:deploy` deploys to GAE.
@@ -359,7 +361,7 @@ Configuring maven to generate the @annotated classes for the boilerplate generat
 To generate the resources simply run `mvn clean generate-resources` or `mvn clean package`.
 
 ###Eclipse Automated Resource Building
-For the Eclipse users the lifecycle mapping plugin has to be added to the pom.xml. This will allow the Eclipse builder to automatically build the annotated resources when the project builds. Although the project may need to be refreshed so the class shows up. If this plugin is used selecting Project > Clean will update the resources directory. During the first project setup, Maven Update may need to be applied twice so the generated sources directories link up automatically. 
+For the Eclipse users the lifecycle mapping plugin has to be added to the pom.xml. This will allow the Eclipse builder to automatically build the annotated resources when the project builds, although the project may need to be refreshed so that the class shows up. If this plugin is used selecting Project > Clean will update the resources directory. During the first project setup, Maven Update may need to be applied twice so the generated source directories link up automatically. 
 
 * Include this in the pom for Eclipse workspace building to update resources. *Refresh* by right clicking on project. 
 ```xml
