@@ -9,7 +9,7 @@ For those who want to download the dependencies manually, this can be most easil
 
 * Create a Java project
 * Install Maven in your IDE, if necessary.
-* Download this [pom.xml](https://gist.github.com/4666272)
+* Download this: [pom.xml](https://gist.github.com/4666272)
 * Run 'mvn package' in the pom.xml directory.
 * Copy the jars you want from the target/project/WEB-INF/lib directory to the desired location.
 
