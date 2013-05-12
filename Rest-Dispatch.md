@@ -1,10 +1,10 @@
 #REST Dispatch
-REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows your client code to send REST requests to a any server through a syntax similar to the one being used by [[RPC Dispatch]].
+REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows your client code to send REST requests to any server through a syntax similar to the one being used by [[RPC Dispatch]].
 
 *Currently, only JSON serialization is supported!*
 
 ##Reference
-The example snippets are being taken from the [Car Store](https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore), a sample project used for integration tests within GWTP.
+The example snippets are taken from the [Car Store](https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore), a sample project used for integration tests within GWTP.
 
 The serialization depends on the [piriti](https://github.com/hpehl/piriti) project. Whenever you create a `Result` implementation, you can use the piriti annotations to configure the serialization process!
 
@@ -12,7 +12,7 @@ The serialization depends on the [piriti](https://github.com/hpehl/piriti) proje
 Setting up your application to use REST Dispatch requires a few steps:
 
 ###Add REST Dispatch to your maven configuration
-To get access to the REST Dispatch classes, you need to add the following dependency to your pom file.
+To access the REST Dispatch classes, you need to add the following dependency to your pom file.
 ```xml
 <dependency>
     <groupId>com.gwtplatform</groupId>
@@ -48,51 +48,51 @@ REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is poss
 *See files under [https://github.com/ArcBees/GWTP/blob/master/gwtp-carstore/src/main/java/com/gwtplatform/carstore/client/rest/](com.gwtplatform.carstore.client.rest) for REST service examples.*
 
 ####Services
-Within REST Dispatch, services are considered like *action factories*. They also are bound as singleton through Gin.
+Within REST Dispatch, services are considered to be like *action factories*. They also are bound as singletons through Gin.
 
 You can create REST Services by following the steps below:
 * All REST services must be interfaces and implement `RestService`.
-* You can annotate your service with `@Path`. All actions under this service will be prepended with this path. If you don't provide a path, the application path provided in your gin module will be considered the root of this service.
+* You can annotate your service with `@Path`. All actions under this service will be prepended with this path. If you don't provide a path, the application path provided in your Gin module will be used as the root for this service.
 
 ####Actions
-In [[RPC Dispatch]], you would need to create custom implementations for every single actions. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface and your action will be generated at compile-time. The generated result will be customized through annotations, parameters and the `Result` type.
+In [[RPC Dispatch]], you needed to create custom implementations for every single action. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface, and your action will be generated at compile-time. The generated result will be customized through annotations, parameters and the `Result` type.
 
 Following the steps below, you can create and customize your actions:
 * All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your service's path. You can optionally specify path parameters by enclosing them between `{`curly braces`}`.
 
 * The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. REST Dispatch currently supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`.
 
-* </p>For all the supported HTTP methods, you can use one or many of the following annotations:
+* For all the supported HTTP methods, you can use one or many of the following annotations:
     * The result is specified in the `Action`'s generic.
         ```java
         Action<CarsResult> getCars();
         ```
-        will deserialize the response and give you a `CarsResult` instance.
+        This will deserialize the response and give you a `CarsResult` instance.
     * You can specify specific header parameters via the `@HeaderParam` annotation.
         ```java
         Action<CarsResult> getCars(@HeaderParam("Pragma") String pragma);
         ```
-        will send the Pragma header along with any value you specify at runtime.
+        This will send the Pragma header along with any value you specify at runtime.
     * You can add query parameters to your request URI via the `@QueryParam` annotation.
         ```java
         Action<CarsResult> getCars(@QueryParam("start") int start,
                 @QueryParam("length") int length);
         ```
-        will create send the request to a URI with the start and length parameters (`?start=3&length=25`).
+        This will create and send the request to a URI with the start and length parameters (`?start=3&length=25`).
     * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`.
         ```java
         Action<CarResult> getCar(@PathParam("id") int id);
         ```
-        <p>will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
+        This will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
 
-* </p>Additionally, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
+* Additionally, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
     * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be.
         ```java
         Action<LoginResult> login(@FormParam("username") String username,
                 @FormParam("password") String password);
         ```
-        will output the following request body: `username=admin&amp;password=s3cr3t`.
-    * Or you can give a single object without any annotation and it will be serialized and sent as your request body.
+        This will output the following request body: `username=admin&amp;password=s3cr3t`.
+    * Or you can provide a single object without any annotation and it will be serialized and sent as your request body.
         ```java
         Action<CarResult> saveCar(@PathParam("id") int id, Car car);
         ```
