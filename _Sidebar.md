@@ -12,8 +12,8 @@ Resources<br/>
 <a href="http://arcbees.github.com/GWTP/javadoc/apidocs/index.html">Javadocs</a><br/>
 
 Basic features<br/>
-[[Project Creation]] <font color="red"><br/>
-[[Bootstrapping]] <font color="red"><br/>
+[[Project Creation]]<br/>
+[[Bootstrapping]]<br/>
 [[Getting started]]<br/>
 
 Features<br/>
@@ -36,8 +36,8 @@ Features<br/>
 Communication<br/>
 [[Action Validators]]<br/>
 [[Client Action Handlers]]<br/>
-Rest-Dispatch (Coming soon, experimental)<br/>
-RPC-Dispatch (Coming soon)<br/>
+[[Rest-Dispatch]] <span style="vertical-align: super; font-size: 0.8em;">(experimental)</span><br/>
+RPC-Dispatch <span style="vertical-align: super; font-size: 0.8em;">(Coming soon)</span><br/>
 
 Advanced Features<br/>
 [[Form Factors]]<br/>
@@ -63,7 +63,7 @@ Sample tutorial<br/>
 
 Versions<br/>
 [[Release Notes]]<br/>
-[[Migration Notes]] (Coming soon)<br/>
+[[Migration Notes]] <span style="vertical-align: super; font-size: 0.8em;">(Coming soon)</span><br/>
 [[Road Map]]<br/>
 
 Contributing<br/>
