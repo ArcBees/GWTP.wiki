@@ -1,20 +1,20 @@
 [![Donate](https://www.paypal.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=SDCQSKDTWZYCQ)
 
 Search<br/>
-<a href="http://www.google.com/cse/home?cx=011138278718949652927:5yuja8xc600">GWTP Custom Docs Search</a><br/>
+[GWTP Custom Docs Search](http://www.google.com/cse/home?cx=011138278718949652927:5yuja8xc600)
 
 About<br/>
 [[Overview of the library]]<br/>
-[[License]]<br/>
+[[License]]
 
 Resources<br/>
-[[Maven Configuration]] <br/>
-<a href="http://arcbees.github.com/GWTP/javadoc/apidocs/index.html">Javadocs</a><br/>
+[[Maven Configuration]]<br/>
+[Javadocs](http://arcbees.github.com/GWTP/javadoc/apidocs/index.html)
 
 Basic features<br/>
 [[Project Creation]]<br/>
 [[Bootstrapping]]<br/>
-[[Getting started]]<br/>
+[[Getting started]]
 
 Features<br/>
 [[Presenter View Creation]]<br/>
@@ -22,9 +22,9 @@ Features<br/>
 [[Presenter Lifecycle]]<br/>
 [[Presenter Proxy]]<br/>
 [[Presenter "Slots"]]<br/>
-[[Presenter Widget]]<br/> 
-[[Popup Presenter]]<br/> 
-[[Tabbed Presenters]]<br/> 
+[[Presenter Widget]]<br/>
+[[Popup Presenter]]<br/>
+[[Tabbed Presenters]]<br/>
 [[PlaceManager]]<br/>
 [[URL Parameters]]<br/>
 [[Route-Place-Tokens]]<br/>
@@ -37,7 +37,7 @@ Communication<br/>
 [[Action Validators]]<br/>
 [[Client Action Handlers]]<br/>
 [[RPC-Dispatch]]<br/>
-[[Rest-Dispatch]] <span style="vertical-align: super; font-size: 0.8em;">(experimental)</span><br/>
+[[Rest-Dispatch]] <sup><small>(experimental)</small></sup>
 
 Advanced Features<br/>
 [[Form Factors]]<br/>
@@ -46,27 +46,27 @@ Advanced Features<br/>
 [[Custom Proxy Class]]<br/>
 [[Google Analytics]]<br/>
 [[Merge Locale]]<br/>
-[[Client Side Caching]]<br/>
+[[Client Side Caching]]
 
 Other useful information<br/>
 [[Best Practices]]<br/>
 [[Resources]]<br/>
 [[GIN Binding]]<br/>
-[[Events]]<br/> 
-[[Website Embedding]]<br/> 
-[[Layout Panels]]<br/> 
-[[Boilerplate Generation]]<br/>
+[[Events]]<br/>
+[[Website Embedding]]<br/>
+[[Layout Panels]]<br/>
+[[Boilerplate Generation]]
 
 Sample tutorial<br/>
-[[Simple Nested Sample]]<br/> 
-<a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
+[[Simple Nested Sample]]<br/>
+[GWTP Samples](https://github.com/ArcBees/GWTP-Samples)
 
 Versions<br/>
 [[Release Notes]]<br/>
-[[Migration Notes]] <span style="vertical-align: super; font-size: 0.8em;">(Coming soon)</span><br/>
+[[Migration Notes]] <sup><small>(Coming soon)</small></sup><br/>
 [[Road Map]]<br/>
 
 Contributing<br/>
 [[Contributing]]<br/>
 [[Compiling and Debugging]]<br/>
-[[Contributing Guidelines]]<br/>
+[[Contributing Guidelines]]
