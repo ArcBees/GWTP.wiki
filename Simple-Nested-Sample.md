@@ -214,7 +214,7 @@ public class MainPageView extends ViewImpl implements MyView {
   }
 
   @Override
-  public void setInSlot(Object slot, Widget content) {
+  public void setInSlot(Object slot, IsWidget content) {
     if (slot == MainPagePresenter.TYPE_SetMainContent) {
       mainContentPanel.setWidget(content);
     } else {
