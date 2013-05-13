@@ -36,8 +36,8 @@ Features<br/>
 Communication<br/>
 [[Action Validators]]<br/>
 [[Client Action Handlers]]<br/>
+[[RPC-Dispatch]]<br/>
 [[Rest-Dispatch]] <span style="vertical-align: super; font-size: 0.8em;">(experimental)</span><br/>
-RPC-Dispatch <span style="vertical-align: super; font-size: 0.8em;">(Coming soon)</span><br/>
 
 Advanced Features<br/>
 [[Form Factors]]<br/>
