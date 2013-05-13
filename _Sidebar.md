@@ -1,72 +1,72 @@
 [![Donate](https://www.paypal.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=SDCQSKDTWZYCQ)
 
-Search
-[GWTP Custom Docs Search](http://www.google.com/cse/home?cx=011138278718949652927:5yuja8xc600)
+Search<br/>
+<a href="http://www.google.com/cse/home?cx=011138278718949652927:5yuja8xc600">GWTP Custom Docs Search</a><br/>
 
-About
-[[Overview of the library]]
-[[License]]
+About<br/>
+[[Overview of the library]]<br/>
+[[License]]<br/>
 
-Resources
-[[Maven Configuration]]
-[Javadocs](http://arcbees.github.com/GWTP/javadoc/apidocs/index.html)
+Resources<br/>
+[[Maven Configuration]] <br/>
+<a href="http://arcbees.github.com/GWTP/javadoc/apidocs/index.html">Javadocs</a><br/>
 
-Basic features
-[[Project Creation]]
-[[Bootstrapping]]
-[[Getting started]]
+Basic features<br/>
+[[Project Creation]]<br/>
+[[Bootstrapping]]<br/>
+[[Getting started]]<br/>
 
-Features
-[[Presenter View Creation]]
-[[UiHandlers]]
-[[Presenter Lifecycle]]
-[[Presenter Proxy]]
-[[Presenter "Slots"]]
-[[Presenter Widget]] 
-[[Popup Presenter]] 
-[[Tabbed Presenters]] 
-[[PlaceManager]]
-[[URL Parameters]]
-[[Route-Place-Tokens]]
-[[Navigation Confirmation]] 
-[[Presenter Gatekeeper]]
-[[Presenter Manual Reveal]]
-[[Gin UiBinder]]
+Features<br/>
+[[Presenter View Creation]]<br/>
+[[UiHandlers]]<br/>
+[[Presenter Lifecycle]]<br/>
+[[Presenter Proxy]]<br/>
+[[Presenter "Slots"]]<br/>
+[[Presenter Widget]]<br/> 
+[[Popup Presenter]]<br/> 
+[[Tabbed Presenters]]<br/> 
+[[PlaceManager]]<br/>
+[[URL Parameters]]<br/>
+[[Route-Place-Tokens]]<br/>
+[[Navigation Confirmation]]<br/> 
+[[Presenter Gatekeeper]]<br/>
+[[Presenter Manual Reveal]]<br/>
+[[Gin UiBinder]]<br/>
 
-Communication
-[[Action Validators]]
-[[Client Action Handlers]]
-[[RPC-Dispatch]]
-[[Rest-Dispatch]] <span style="vertical-align: super; font-size: 0.8em;">(experimental)</span>
+Communication<br/>
+[[Action Validators]]<br/>
+[[Client Action Handlers]]<br/>
+[[RPC-Dispatch]]<br/>
+[[Rest-Dispatch]] <span style="vertical-align: super; font-size: 0.8em;">(experimental)</span><br/>
 
-Advanced Features
-[[Form Factors]]
-[[Phonegap support]]
-[[Crawler Support]]
-[[Custom Proxy Class]]
-[[Google Analytics]]
-[[Merge Locale]]
-[[Client Side Caching]]
+Advanced Features<br/>
+[[Form Factors]]<br/>
+[[Phonegap support]]<br/>
+[[Crawler Support]]<br/>
+[[Custom Proxy Class]]<br/>
+[[Google Analytics]]<br/>
+[[Merge Locale]]<br/>
+[[Client Side Caching]]<br/>
 
-Other useful information
-[[Best Practices]]
-[[Resources]]
-[[GIN Binding]]
-[[Events]] 
-[[Website Embedding]] 
-[[Layout Panels]] 
-[[Boilerplate Generation]]
+Other useful information<br/>
+[[Best Practices]]<br/>
+[[Resources]]<br/>
+[[GIN Binding]]<br/>
+[[Events]]<br/> 
+[[Website Embedding]]<br/> 
+[[Layout Panels]]<br/> 
+[[Boilerplate Generation]]<br/>
 
-Sample tutorial
-[[Simple Nested Sample]] 
-[GWTP Samples](https://github.com/ArcBees/GWTP-Samples)
+Sample tutorial<br/>
+[[Simple Nested Sample]]<br/> 
+<a href="https://github.com/ArcBees/GWTP-Samples">GWTP Samples</a><br/>
 
-Versions
-[[Release Notes]]
-[[Migration Notes]] <span style="vertical-align: super; font-size: 0.8em;">(Coming soon)</span>
-[[Road Map]]
+Versions<br/>
+[[Release Notes]]<br/>
+[[Migration Notes]] <span style="vertical-align: super; font-size: 0.8em;">(Coming soon)</span><br/>
+[[Road Map]]<br/>
 
-Contributing
-[[Contributing]]
-[[Compiling and Debugging]]
-[[Contributing Guidelines]]
+Contributing<br/>
+[[Contributing]]<br/>
+[[Compiling and Debugging]]<br/>
+[[Contributing Guidelines]]<br/>
