@@ -11,7 +11,7 @@ Create a project by generating a template based on a Maven Archetype.
 * Replace `new-project-name` with your actual project name. (This has nothing to do with the GWT module name.)
 * Run the Maven command (example code is pasted below) in the terminal or console of your operating system.
 * Additional Archetypes are available [here](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes). There are a few different configurations to start from.
-```
+```bash
 mvn archetype:generate -DarchetypeGroupId=com.arcbees.archetypes \
 -DarchetypeRepository=https://oss.sonatype.org/content/repositories/snapshots/ \
 -DarchetypeArtifactId=gwtp-basic-archetype \
