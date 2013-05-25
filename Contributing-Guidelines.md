@@ -6,24 +6,24 @@ All GWTP source and pre-built binaries are provided under the Apache 2.0 license
 
 #The GWTP Community
 
-The GWTP community exists primarily through mailing lists, the issue tracker and, to a lesser extent, the source control repository. You are definitely encouraged to contribute to the discussion and you can also help us to keep the effectiveness of the groups high by following and promoting the guidelines listed here.
+The GWTP community exists primarily through mailing lists, the issue tracker and, to a lesser extent, the source control repository. You are definitely encouraged to contribute to the discussion and you can also help us to keep communications effective by following and promoting the guidelines listed here.
 
 ##Please Be Friendly
-We strongly encourage everyone participating in GWTP development to showing courtesy and respect to others. Of course, being courteous is not the same as failing to constructively disagree with each other, but it does mean that we should be respectful of each other when enumerating the 42 technical reasons that a particular proposal may not be the best choice. There's never a reason to be antagonistic or dismissive toward anyone who is sincerely trying to contribute to a discussion.
+We strongly encourage everyone participating in GWTP development to show courtesy and respect to others. Of course, being courteous should not prevent us from constructively disagreeing with each other. But if you are enumerating 42 technical reasons against a particular proposal, please don't make the criticism worse by ridiculing the person who proposed it. State your technical disagreement freely, but respect the person you disagree with. That person may be a great learner who soon will be making the best proposals of us all. 
 
-Sure, web development is serious business and all that, but it's also a lot of fun. Let's keep it that way. Let's strive to be one of the friendliest communities in all of open source.
+Respectful also doesn't mean "serious". Web application development may be hard work, but it's also a lot of fun! Being lighthearted and playful is welcome. Let's enjoy being one of the friendliest communities in the whole open source movement.
 
 ##Where to Discuss GWTP
-As always, discuss using GWTP in the official [http://groups.google.com/group/gwt-platform GWT-Platform developer discussion group]. 
+As always, discuss issues about using GWTP in the official [http://groups.google.com/group/gwt-platform GWT-Platform developer discussion group]. 
 
 ##How to Report a Bug
 See [IssueTracking Issue Tracking].
 
 #Working with the Code#
-If you want to get your hands dirty with the code inside GWTP, this is the section for you.
+If you want to get your hands dirty with GWTP code, this is the section for you.
 
 ##Checking Out the Source from Mercurial
-Checking out the GWTP source is most useful if you plan to compile GWTP yourself. The pre-built GWTP distribution already contains all the Java source, so you don't actually need to check it out from the repository just to debug through it. Just tweak your IDE to read source from the GWTP jars.
+Checking out GWTP source code is most useful if you plan to compile GWTP yourself. The pre-built GWTP distribution already contains all the Java source code, so you don't actually need to check it out from the repository just to go through and debug it. Simply tweak your IDE to read source from the GWTP jars.
 
 GWTP is hosted on Google Code project hosting, so you check out the source for GWTP using a Mercurial client as you would for any other project hosted on Google Code:
 ```
@@ -40,14 +40,14 @@ ant clean all
 ```
 
 #Contributing Code
-As GWTP is open source, it is easy for our users to fix bugs and create new features, and we hope to get great patches from the community. Before you fire up your favorite IDE and begin hammering away at that new feature, though, please take the time to read this section and understand the process. While it seems rigorous, we want to keep a high standard of quality in the code base
+As GWTP is open source, it is easy for our users to fix bugs and create new features, and we always welcome the great patches we get from the community. Before you fire up your favorite IDE and begin hammering away at that new feature, though, please take the time to read this section and understand the process. While it seems rigorous, we want to keep a high standard of quality in the code base.
 
 ##Code Style
 To keep the source consistent, readable, diffable and easy to merge, we use a fairly rigid coding style, and all patches will be expected to conform to the style outlined here. To keep things as simple as possible, many of these style rules will be automatically verified by the GWTP build; style issues that can't be caught by the build system should be addressed during code review. If you're using Eclipse, we strongly recommend that you install and enable the [http://eclipse-cs.sourceforge.net/ Eclipse Checkstyle plugin] that is used by the provided eclipse configuration.
 
 In general, the GWTP style is based on the [http://java.sun.com/docs/codeconv/html/CodeConvTOC.doc.html standard Java conventions], except for the differences spelled out below.
 
-For the record, we know that coding style is often a controversial topic. We acknowledge that plenty of great approaches exist out there. We're simply trying to pick one that is at least somewhat consistent with Sun's Java coding conventions, codify it well, and stick to it.
+For the record, we know that coding style is often a controversial topic. We acknowledge that plenty of great approaches exist out there. We're simply trying to pick one that is at least somewhat consistent with Sun's Java coding conventions, to codify it well, and stick to it.
 
 ###Comments and Javadoc
 
@@ -232,8 +232,9 @@ The use of the parallel test tree has two major advantages:
 
 ###Submitting Patches
 Please do submit code. Here's what you need to do:
-  # Decide which code you want to submit. A submission should be a set of changes that addresses one issue in the GWTP issue tracker. Please don't mix more than one logical change per submittal, because it makes the history hard to follow. If you want to make a change that doesn't have a corresponding issue in the issue tracker, please create one.
-Also, coordinate with team members that are listed on the issue in question. This ensures that work isn't being duplicated and communicating your plan early also generally leads to better patches.
+  # Decide which code you want to submit. A submission should be a set of changes that addresses one issue in the GWTP issue tracker. Please don't mix more than one logical change per submission, because it makes the history hard to follow. If you want to make a change that doesn't correspond to any issue currently listed in the issue tracker, please create one.
+
+Also, coordinate your submission with team members that are listed on the issue in question. This ensures that work isn't being duplicated, and communicating your plan early also generally leads to better patches.
   * Ensure that your code adheres to the GWTP source code style.
   * Ensure that there are unit tests for your code.
   * Remember to hg add any new files, and then upload the patch (using [http://codereview.appspot.com/static/upload.py upload.py]) to the Rietveld instance at http://codereview.appspot.com/, Include the relevant issue tracker number in your Rietveld description.
