@@ -22,6 +22,26 @@ To access the REST Dispatch classes, you need to add the following dependency to
 </dependency>
 ```
 
+###Add REST Dispatch to your .gwt.xml
+You need to add an inherits clause to your project's gwt.xml file
+```xml
+<inherits name="com.gwtplatform.dispatch.DispatchRest"/>
+```
+
+**Important Notes**
+* If you use `<inherits name="com.gwtplatform.mvp.MvpWithFormFactor" />` or `<inherits name="com.gwtplatform.mvp.MvpWithEntryPoint" />`
+The inherits for DispatchRest **needs** to be **before** the MvpWith* inherits
+```xml
+<inherits name="com.gwtplatform.dispatch.DispatchRest"/>
+<inherits name="com.gwtplatform.mvp.MvpWithFormFactor" />
+```
+* If you are using a generated GInjector using something like
+```xml
+<set-configuration-property name="gin.ginjector.modules"
+                            value="com.gwtplatform.carstore.client.gin.SharedModule"/>
+```
+You need to change `set-configuration-property` to `extend-configuration-property`
+
 ###Install the REST Dispatch module
 To ensure the REST Dispatch can work properly, you need to install the `RestDispatchAsyncModule` in your Gin module.
 ```java
