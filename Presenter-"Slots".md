@@ -23,13 +23,15 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
     }
 
     @ContentSlot
-    public static final Type<RevealContentHandler<?>> TYPE_SetMainContent = new Type<RevealContentHandler<?>>();
-    public static final Object TYPE_HeaderPresenter = new Object();
+    public static final Type<RevealContentHandler<?>> MAIN_CONTENT_SLOT = new Type<RevealContentHandler<?>>();
+    public static final Object HEADER_SLOT = new Object();
 
     private final HeaderPresenter headerPresenter;
 
     @Inject
-    ApplicationPresenter(EventBus eventBus, MyView view, MyProxy proxy, HeaderPresenter headerPresenter) {
+    ApplicationPresenter(EventBus eventBus, 
+                         MyView view, MyProxy proxy, 
+                         HeaderPresenter headerPresenter) {
         super(eventBus, view, proxy, RevealType.Root);
 
         this.headerPresenter = headerPresenter;
@@ -39,7 +41,7 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
     protected void onBind() {
         super.onBind();
 
-        setInSlot(TYPE_HeaderPresenter, headerPresenter);
+        setInSlot(MAIN_CONTENT_SLOT, headerPresenter);
     }
 }
 ```
@@ -50,29 +52,31 @@ The child presenters are children of the layout presenters. Setting up a child p
 * Example of a child presenter. Set the slot name and use a slot method to render the presenter in the view.
 ```java
 // slot name
-public static final Object TYPE_LoginPresenter = new Object();
+public static final Object LOGIN_SLOT = new Object();
 
 @Override
 protected void onBind() {
     super.onBind();        
 
-    setInSlot(TYPE_LoginPresenter, loginPresenter);
+    setInSlot(LOGIN_SLOT, loginPresenter);
 }
 ```
 
 * See how it is used [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/widget/header/HeaderPresenter.java).
 ```java
-public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> implements
-        HeaderUiHandlers {
+public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> 
+        implements HeaderUiHandlers {
     public interface MyView extends View, HasUiHandlers<HeaderUiHandlers> {
     }
     
-    public static final Object TYPE_LoginPresenter = new Object();
+    public static final Object LOGIN_SLOT = new Object();
     
     private final LoginPresenter loginPresenter;
     
     @Inject
-    HeaderPresenter(EventBus eventBus, MyView view, LoginPresenter loginPresenter) {
+    HeaderPresenter(EventBus eventBus, 
+                    MyView view, 
+                    LoginPresenter loginPresenter) {
         super(eventBus, view);
 
         this.loginPresenter = loginPresenter;
@@ -84,7 +88,7 @@ public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> imp
     protected void onBind() {
         super.onBind();
 
-        setInSlot(TYPE_LoginPresenter, loginPresenter);
+        setInSlot(LOGIN_SLOT, loginPresenter);
     }
 
     @Override
@@ -111,14 +115,14 @@ Add presenter with in a presenter, define the presenter slot in the parent prese
 ```java
 // In the Presenter
 // Define a slot name for presenter
-private Object Type_MyPresenterSlot = new Object();
+private Object MY_PRESENTER_SLOT = new Object();
 
 //...
 
 private void displayMyPresenter() {
     // Instantiate presenter, use a factory or inject it the through constructor
     PresenterWidget instantiatedPresenter = //...
-    addToSlot(Type_MyPresenter, instantiatedPresenter);
+    addToSlot(MY_PRESENTER_SLOT, instantiatedPresenter);
 }
 ```
 
@@ -127,7 +131,7 @@ private void displayMyPresenter() {
 // In the view
 @Override
 public void addToSlot(Object slot, IsWidget content) {
-    if (slot == ApplicationPresenter.TYPE_SetMainContent) {
+    if (slot == ApplicationPresenter.MY_PRESENTER_SLOT) {
         main.setWidget(content);
     } else {
         super.addToSlot(slot, content);
@@ -142,14 +146,14 @@ When removing a presenter.
 ```java
 // In the Presenter
 // Define a slot name for presenter
-private Object Type_MyPresenterSlot = new Object();
+private Object MY_PRESENTER_SLOT = new Object();
 
 //...
 
 private void displayMyPresenter() {
     // Instantiate a presenter, use a factory or inject it the through constructor
     PresenterWidget instantiatedPresenter = null;
-    removeFromSlot(Type_MyPresenter, instantiatedPresenter);
+    removeFromSlot(MY_PRESENTER_SLOT, instantiatedPresenter);
 }
 ```
 
@@ -157,7 +161,7 @@ private void displayMyPresenter() {
 ```java
 @Override
 public void removeFromSlot(Object slot, IsWidget content) {
-    if (slot == ApplicationPresenter.TYPE_SetMainContent) {
+    if (slot == ApplicationPresenter.MY_PRESENTER_SLOT) {
         main.remove(content);
     } else {
         super.removeFromSlot(slot, content);
@@ -172,13 +176,13 @@ public void removeFromSlot(Object slot, IsWidget content) {
 ```java
 // In the Presenter
 // Define a slot name for presenter
-private Object Type_MyPresenterSlot = new Object();
+private Object MY_PRESENTER_SLOT = new Object();
 
 //...
 
 private void displayMyPresenter() {
     PresenterWidget instantiatedPresenter = null;
-    setInSlot(Type_MyPresenter, instantiatedPresenter);
+    setInSlot(MY_PRESENTER_SLOT, instantiatedPresenter);
 }
 ```
 
@@ -187,7 +191,7 @@ private void displayMyPresenter() {
 // In the view
 @Override
 public void setInSlot(Object slot, IsWidget content) {
-    if (slot == HomePagePresenter.Type_MyItems) {
+    if (slot == HomePagePresenter.MY_PRESENTER_SLOT) {
         panel.setWidget(content);
     } else {
         super.setInSlot(slot, content);
@@ -204,12 +208,12 @@ Clear a child or nested presenter call `clearSlot(slot)`. Remember that calling 
 ```java
 // In the presenter
 // Name of the slot
-private Object Type_MyItems = new Object();
+private Object MY_ITEMS_SLOT = new Object();
 
 //...
 
 private void clearChildPresenter() {
-  clear(Type_MyItems);
+  clear(MY_ITEMS_SLOT);
 }
 ```
 
@@ -218,9 +222,9 @@ private void clearChildPresenter() {
 // In the view
 @Override
 public void setInSlot(Object slot, IsWidget content) {
-    if (slot == HomePagePresenter.Type_MyItems && content == null) {
+    if (slot == HomePagePresenter.MY_ITEMS_SLOT && content == null) {
         panel.clear();
-    } else if (slot == HomePagePresenter.Type_MyItems) {
+    } else if (slot == HomePagePresenter.MY_ITEMS_SLOT) {
         panel.setWidget(content);
     } else {
         super.setInSlot(slot, content);
