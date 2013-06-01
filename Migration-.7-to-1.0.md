@@ -15,6 +15,7 @@ There are a few breaking changes and some changes that are built by the generato
 ##Bootstrapping
 Bootstrapping can be done manually and following some of the steps may not be necessary if. If you want to use the defaults these steps will need to be done. 
 
+###Project Module
 * Change the GWTP inherits in the GWT project module. 1.0 [[Bootstrapping]] Configuration.
  - This adds the new MVP entrypoint and ginjector configuration. 
 
@@ -43,6 +44,7 @@ Bootstrapping can be done manually and following some of the steps may not be ne
 </module>
 ```
 
+###Entrypoint
 * If the application uses the default GWTP configuration, remove the application entrypoint. If the application needs custom [[Bootstrapping]] see more with 1.0 [[Bootstrapping]].
 
 * Remove this type entrypoint. An entrypoint can be used although it has been changed, see more on [[Bootstrapping]].
