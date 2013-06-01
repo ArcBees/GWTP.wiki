@@ -3,10 +3,44 @@ Moving from .7 to 1.0 and the changes that have occurred.
 ## Changes
 There are a few breaking changes and some changes that are built by the generator to make life easier. Listed are a the changes that will affect migration to 1.0. 
 
-1. Bootstrapping
+1. Default Bootstrapping
+ - removed entrypoint
  - added auto Ginjector interfacing
  - application ginjector 
  - entrypoint
 2. Widget to IsWidget Slots
 
 ## Migration Steps
+
+##Bootstrapping
+Bootstrapping can be done manually and following some of the steps may not be necessary if. If you want to use the defaults these steps will need to be done. 
+
+1. Change the GWTP inherits in the GWT project module. 1.0 [[Bootstrapping]] Configuration.
+ - This adds the new MVP entrypoint and ginjector configuration. 
+
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+<module rename-to='project'>
+    <!-- Inherit the core Web Toolkit stuff. -->
+    <inherits name='com.google.gwt.user.User' />
+    <inherits name='com.google.gwt.inject.Inject' />
+
+    <!-- Default css -->
+    <inherits name='com.google.gwt.user.theme.standard.Standard' />
+    <!-- <inherits name='com.google.gwt.user.theme.chrome.Chrome'/> -->
+    <!-- <inherits name='com.google.gwt.user.theme.dark.Dark'/> -->
+
+    <!-- Other module inherits -->
+    <inherits name='com.gwtplatform.dispatch.Dispatch' />
+    
+    <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint' />
+
+    <source path='client' />
+    <source path='shared' />
+
+    <extends-configuration-property name="gin.ginjector.modules"  
+         value="com.arcbees.project.client.gin.ClientModule"/>
+</module>
+```
+
+2. Remove the default entry point.
