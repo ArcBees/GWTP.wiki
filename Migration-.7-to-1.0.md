@@ -8,6 +8,7 @@ There are a few breaking changes and some changes that are built by the generato
  - removed project entrypoint
  - removed ginjector interface
  - added default placemanager
+ - dispatch module configuration change
 2. Changed Widget to IsWidget in Slots
 
 ## Migration Steps
@@ -69,5 +70,25 @@ public interface MyGinjector extends Ginjector {
   Provider<MainPagePresenter> getMainPagePresenter();
   PlaceManager getPlaceManager();
   AsyncProvider<ResponsePresenter> getResponsePresenter();
+}
+```
+
+###Application Module Configuration
+The main application module configuration has slightly changed. GWTP has added a default place manager. Below displays how to setup the basic defaults for GWTP and it can all be overridden as well. Also note the RPC dispatch module configuration has changed. 
+
+```java
+public class ClientModule extends AbstractPresenterModule {
+    @Override
+    protected void configure() {
+        // DefaultModule instantiates a Place Manager
+        install(new DefaultModule());
+        install(new DispatchAsyncModule.Builder().build());
+        install(new ApplicationModule());
+
+        // DefaultPlaceManager Places
+        bindConstant().annotatedWith(DefaultPlace.class).to(NameTokens.home);
+        bindConstant().annotatedWith(ErrorPlace.class).to(NameTokens.home);
+        bindConstant().annotatedWith(UnauthorizedPlace.class).to(NameTokens.home);
+    }
 }
 ```
