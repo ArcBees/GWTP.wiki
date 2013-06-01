@@ -57,3 +57,17 @@ public class Gwtpsample implements EntryPoint {
   }
 }
 ```
+
+##Application Ginjector
+The application default ginjector interface has been removed. It can be extended, see more on [[Bootstrapping].
+
+* This can be removed in replace GWTP will build it with a generator. 
+```java
+@GinModules({DispatchAsyncModule.class, MyModule.class})
+public interface MyGinjector extends Ginjector {
+  EventBus getEventBus();
+  Provider<MainPagePresenter> getMainPagePresenter();
+  PlaceManager getPlaceManager();
+  AsyncProvider<ResponsePresenter> getResponsePresenter();
+}
+```
