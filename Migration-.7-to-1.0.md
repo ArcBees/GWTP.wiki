@@ -13,7 +13,7 @@ There are a few breaking changes and some changes that are built by the generato
 ## Migration Steps
 
 ##Bootstrapping
-Bootstrapping can be done manually and following some of the steps may not be necessary if. If you want to use the defaults these steps will need to be done. 
+Bootstrapping can be done manually and following some of the steps may not be necessary. If you want to use the GWTP default configuration which sets up the most commonly used configuration, these steps may need to be done depending on the application configuration. 
 
 ###Project Module
 * Change the GWTP inherits in the GWT project module. 1.0 [[Bootstrapping]] Configuration.
