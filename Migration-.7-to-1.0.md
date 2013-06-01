@@ -11,7 +11,8 @@ There are a few breaking changes and some changes that are built by the generato
  - dispatch module configuration change
 2. Changed Widget to IsWidget in Slots
 
-## Migration Steps
+##Migration Changes
+When using the GWTP defaults many changes have occurred to eliminate boiler plate.  
 
 ##Bootstrapping
 Bootstrapping can be done manually and following some of the steps may not be necessary. If you want to use the GWTP default configuration which sets up the most commonly used configuration, these steps may need to be done depending on the application configuration. 
@@ -87,8 +88,8 @@ public class ClientModule extends AbstractPresenterModule {
 
         // DefaultPlaceManager Places
         bindConstant().annotatedWith(DefaultPlace.class).to(NameTokens.home);
-        bindConstant().annotatedWith(ErrorPlace.class).to(NameTokens.home);
-        bindConstant().annotatedWith(UnauthorizedPlace.class).to(NameTokens.home);
+        bindConstant().annotatedWith(ErrorPlace.class).to(NameTokens.error);
+        bindConstant().annotatedWith(UnauthorizedPlace.class).to(NameTokens.unauthorized);
     }
 }
 ```
