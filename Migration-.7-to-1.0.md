@@ -11,6 +11,7 @@ There are a few breaking changes and some changes that are built by the generato
  - dispatch module configuration change
 2. Changed Widget to IsWidget in Slots
 3. Removed uber-jar gwtp-all
+4. PlaceRequest uses upgraded to use builder
 
 ##Migration Changes
 When using the GWTP defaults many changes have occurred to eliminate boiler plate.  
