@@ -16,9 +16,9 @@ There are a few breaking changes and some changes that are built by the generato
 ##Migration Changes
 When using the GWTP defaults many changes have occurred to eliminate boiler plate.  
 
-###Entrypoint
-1. Remove inherits MVP
-2. Add:
+###Entrypoint (TODO)
+1. Remove inherits MVP (TODO)
+2. Add:(TODO)
 
 ```xml
     <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
