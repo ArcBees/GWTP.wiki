@@ -17,6 +17,15 @@ There are a few breaking changes and some changes that are built by the generato
 When using the GWTP defaults many changes have occurred to eliminate boiler plate.  
 
 ###Entrypoint
+1. Remove inherits MVP
+2. Add:
+
+```xml
+    <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
+    <!-- Replace com.arcbees.project... to project package path -->
+    <extends-configuration-property name="gin.ginjector.modules"
+                                    value="com.arcbees.project.client.gin.ClientModule"/>
+```
 
 ```java
 private static final ApplicationController controller = GWT.create(ApplicationController.class);
