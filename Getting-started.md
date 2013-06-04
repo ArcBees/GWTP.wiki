@@ -28,6 +28,8 @@ A good way to learn advanced GWTP features is to look at the included sample app
 
 You can take a look to this great enterprise level project named [Kiahu CX](http://kiahu.com/) done using GWTP. You can have the [source code](https://code.google.com/p/gwt-cx/) and can read the [blog](http://uptick.com.au/blog).
 
+You can also take a look at this awesome time management application named [Karaka](https://github.com/hpehl/karaka).
+
 Another example of web-page-like applications built with GWTP is [ArcBees website](https://github.com/ArcBees/arcbees-website), [GWTP website](https://github.com/ArcBees/gwtp-website), [Jukito website](https://github.com/ArcBees/jukito-website) and [GAE-Studio website](https://github.com/ArcBees/gaestudiowebsite). 
 
 [Back to top](#top)
