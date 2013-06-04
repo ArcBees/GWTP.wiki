@@ -16,3 +16,11 @@ There are a few breaking changes and some changes that are built by the generato
 ##Migration Changes
 When using the GWTP defaults many changes have occurred to eliminate boiler plate.  
 
+###Entrypoint
+
+```java
+private static final ApplicationController controller = GWT.create(ApplicationController.class);
+public void onModuleLoad() {
+  controller.init();
+}
+```
