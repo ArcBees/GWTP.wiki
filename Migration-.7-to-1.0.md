@@ -16,7 +16,12 @@ There are a few breaking changes and some changes that are built by the generato
 ##Migration Changes
 When using the GWTP defaults many changes have occurred to eliminate boiler plate.  
 
-###Entrypoint (TODO)
+###Dependencies
+Update the project to the latest version. Find more on how to setup maven here [[Maven-Configuration]].
+
+###Entrypoint
+Switching straight over from 0.7 doesn't need any special modifications other than incrementing the dependency. But to take advantage of the new default features, to the [[Bootstrapping]] and we will over the basics here. 
+
 1. Remove inherits MVP (TODO)
 2. Add:(TODO)
 
