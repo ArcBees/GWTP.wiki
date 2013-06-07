@@ -1,12 +1,3 @@
-Using events in GWTP.
-
-##UiHandlers
-See more on [[UiHandlers]]
-
-##Event Generation
-See more on event [[Boilerplate Generation]].
-
-##Events
 Creating events fired on the `EventBus`. This helps decouple widgets and presenters. 
 
 ###Global event without a data member.
