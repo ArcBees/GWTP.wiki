@@ -46,4 +46,4 @@ A simple place manager has been added by default, but easily modified. Refer to 
 Slot methods signature in views will have to be upgrade from Widget to IsWidget. This change will not affect any pre-existing designs, widgets or composites that are widgets. It will give you the option to build your widgets as an IsWidget. 
 
 ##Hired Migration
-Another option is hire a specialist from ArcBees to migrate your project with ease. Get a bid or costs from [ArcBees.com][http://arcbees.com].
+Another option is hire a specialist from ArcBees to migrate your project with ease. Get a bid or costs from [ArcBees.com](http://arcbees.com).
