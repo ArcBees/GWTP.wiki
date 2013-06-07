@@ -24,8 +24,8 @@ Switching straight over from 0.7 doesn't need any special modifications other th
 
 Upgrading the entry point to the default entry point. 
 
-1. Remove inherits MVP `com.gwtplatform.mvp.Mvp`
-2. Add default entrypoint: `<inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>`
+* Remove inherits MVP `com.gwtplatform.mvp.Mvp`
+* Add default entrypoint: `<inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>`
 
 ```xml
     <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
@@ -34,7 +34,7 @@ Upgrading the entry point to the default entry point.
              value="com.arcbees.project.client.gin.ClientModule"/>
 ```
 
-3. Update the projects client module. Here is a good [example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/client/gin/ClientModule.java) to follow after. For more advanced configurations refer to [[Bootstrapping]] for loading and instantiating objects after application loads. 
+* Update the projects client module. Here is a good [example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/client/gin/ClientModule.java) to follow after. For more advanced configurations refer to [[Bootstrapping]] for loading and instantiating objects after application loads. 
 
 ##Hired Migration
 Another option is hire a specialist from ArcBees to migrate your project with ease. Get a bid or costs from [ArcBees.com][http://arcbees.com].
