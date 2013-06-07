@@ -105,18 +105,15 @@ public class ParentWidget extends ViewImpl implements HeaderPresenter.MyView {
 ## How to use it
 1. Make sure GWTP is in your classpath ***before*** GWT. If you use Maven, make sure the GWTP dependencies are declare ***before*** GWT dependencies in your pom.xml
 2. Inherit the GinUiBinder GWT module. Add this to your GWT module: 
-
 ```xml
 <inherits name="com.google.gwt.uibinder.GinUiBinder"/>
 ```
-
 3. Create a custom Ginjector that defines one interface method for each of your custom composites:
 ```java
 public interface MyGinjector extends Ginjector {
     TwitterShareButton getTwitterShareButton();
 }
 ```
-
 4. Extend property `gin.ginjector.extensions` with your custom Ginjector. In your GWT module file, add:
 ```xml
 <extend-configuration-property name="gin.ginjector.extensions"
