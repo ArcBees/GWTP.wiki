@@ -1,23 +1,17 @@
-If:
+If, like me:
 * You like Google Gin
 * You like injecting dependencies into your custom composites
 * You love declaring your widgets in UiBinder
 
-Then GWTP has something for you! GinUiBinder allows you to instatiate your custom, Gin-powered widgets into UiBinder easily.
-Let's have this class, for example:
+then GWTP has something for you! GinUiBinder allows you to instatiate your custom, Gin-powered widgets into UiBinder easily.
+
+## Why it's cool
+Let's define our own Gin-powered composite, for example:
 
 ```java
-import javax.inject.Inject;
-
-import com.google.gwt.event.dom.client.ClickEvent;
-import com.google.gwt.uibinder.client.UiBinder;
-import com.google.gwt.uibinder.client.UiField;
-import com.google.gwt.uibinder.client.UiHandler;
-import com.google.gwt.user.client.ui.Composite;
-import com.google.gwt.user.client.ui.InlineHyperlink;
-import com.myproject.client.api.share.SharingService;
-import com.myproject.client.api.share.urlbuilder.TwitterUrlBuilder;
-import com.myproject.client.api.share.urlbuilder.UrlBuilderFactory;
+import com.myproject.client.SharingService;
+import com.myproject.client.TwitterUrlBuilder;
+import com.myproject.client.UrlBuilderFactory;
 
 public class TwitterShareButton extends Composite {
     interface Binder extends UiBinder<InlineHyperlink, TwitterShareButton> {
@@ -106,4 +100,25 @@ public class ParentWidget extends ViewImpl implements HeaderPresenter.MyView {
         initWidget(uiBinder.createAndBindUi(this)); // phew, no more pesky initializations!
     }
 }
+```
+
+## How to use it
+1. Make sure GWTP is in your classpath ***before*** GWT. If you use Maven, make sure the GWTP dependencies are declare ***before*** GWT dependencies in your pom.xml
+2. Inherit the GinUiBinder GWT module. Add this to your GWT module: 
+
+```xml
+<inherits name="com.google.gwt.uibinder.GinUiBinder"/>
+```
+
+3. Create a custom Ginjector that defines one interface method for each of your custom composites:
+```java
+public interface MyGinjector extends Ginjector {
+    TwitterShareButton getTwitterShareButton();
+}
+```
+
+4. Extend property `gin.ginjector.extensions` with your custom Ginjector. In your GWT module file, add:
+```xml
+<extend-configuration-property name="gin.ginjector.extensions"
+                               value="com.myproject.client.gin.MyGinjector"/>
 ```
