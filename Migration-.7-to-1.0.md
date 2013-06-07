@@ -23,8 +23,9 @@ Update the project to the latest version. Find more on how to setup maven here [
 Switching straight over from 0.7 doesn't need any special modifications other than incrementing the dependency. But to take advantage of the new default features, to the [[Bootstrapping]] and we will over the basics here. GWTP is quite flexible, it provides defaults but each default is flexible and can be overridden. 
 
 Upgrading the entry point to the default entry point. 
-1. Remove inherits MVP `com.gwtplatform.mvp.Mvp`
-2. Add default entrypoint: `<inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>`
+
+ 1. Remove inherits MVP `com.gwtplatform.mvp.Mvp`
+ 2. Add default entrypoint: `<inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>`
 
 ```xml
     <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
