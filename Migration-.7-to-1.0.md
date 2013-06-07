@@ -34,7 +34,14 @@ Upgrading the entry point to the default entry point.
              value="com.arcbees.project.client.gin.ClientModule"/>
 ```
 
+###ClientModule
 Update the projects client module. Here is a good [example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/client/gin/ClientModule.java) to follow after. For more advanced configurations refer to [[Bootstrapping]] for loading and instantiating objects after application loads. 
+
+###PlaceManager
+A simple place manager has been added by default, but easily modified. Refer to the [[PlaceManager]] guide for more information. 
+
+###IsWidget
+Slot methods signature in views will have to be upgrade from Widget to IsWidget. This change will not affect any pre-existing designs, widgets or composites that are widgets. It will give you the option to build your widgets as an IsWidget. 
 
 ##Hired Migration
 Another option is hire a specialist from ArcBees to migrate your project with ease. Get a bid or costs from [ArcBees.com][http://arcbees.com].
