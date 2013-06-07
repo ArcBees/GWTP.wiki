@@ -68,15 +68,42 @@ public class ParentWidget extends ViewImpl implements HeaderPresenter.MyView {
     interface Binder extends UiBinder<Widget, ParentWidget> {
     }
 
-    @UiField(provided = true)
+    @UiField(provided = true) // this ...
     TwitterShareButton twitterShareButton;
 
     @Inject
     ParentWidget(Binder uiBinder, 
                  TwitterShareButton twitterShareButton) {
-        this.twitterShareButton = twitterShareButton;
+        this.twitterShareButton = twitterShareButton; // and this is required!
 
         initWidget(uiBinder.createAndBindUi(this));
+    }
+}
+```
+With UiBinder, we'll get rid of the reference to TwitterShareButton that is shared between the UiBinder and the view. This will allow us to remove the `ui:field` tag in the UiBinder:
+```html
+<ui:UiBinder xmlns:ui='urn:ui:com.google.gwt.uibinder'
+             xmlns:g='urn:import:com.google.gwt.user.client.ui'
+             xmlns:share='urn:import:com.myproject.client.api.share.button'>
+    <g:HTMLPanel>
+        <share:TwitterShareButton tweet="@ArcBees GinUiBinder is #awesome!"/> <!-- No more ui:field, yay! -->
+    </g:HTMLPanel>
+</ui:UiBinder>
+```
+
+and to remove the `(provided = true)` parameter in the `@UiField` annotation and the `TwitterShareButton` field initialization before binding the ui:
+
+```
+public class ParentWidget extends ViewImpl implements HeaderPresenter.MyView {
+    interface Binder extends UiBinder<Widget, ParentWidget> {
+    }
+
+    @UiField // ah, this is better!
+    TwitterShareButton twitterShareButton;
+
+    @Inject
+    ParentWidget(Binder uiBinder) {
+        initWidget(uiBinder.createAndBindUi(this)); // phew, no more pesky initializations!
     }
 }
 ```
