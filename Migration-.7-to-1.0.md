@@ -1,6 +1,8 @@
 Moving from .7 to 1.0 and the changes that have occurred. 
 
-## Changes
+Before you try to migrate the project, be sure to sample an archetype with the latest and greatest additions to GWTP. This should help give you a feel for how things fit together. Most of the changes regard how the defaults are setup so its easier to get off the ground quicker and won't affect preexisting application designs. 
+
+## Notable Changes
 There are a few breaking changes and some changes that are built by the generator to make life easier. Listed are a the changes that will affect migration to 1.0. 
 
 1. Default GWTP Bootstrapping
