@@ -198,6 +198,23 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
 }
 ```
 
+###Handle an event only when the presenter is visible
+Sometimes several presenters listen to a same event. But you may want that when the event fires, only the current visible presenter handles the event. GWTP offers the ability to define handlers that will automatically register when the presenter is revealed and unregister when the presenter is hidden :
+ * Use `addVisibleHandler(eventBus.addHandler(GlobalDataEvent.getType(), this));` to onBind.
+
+The onBind method of the example above becomes :
+
+```java
+    @Override
+    protected void onBind() {
+        super.onBind();
+
+        setInSlot(TYPE_HeaderPresenter, headerPresenter);
+        
+        addVisibleHandler(GlobalDataEvent.getType(), this);
+    }
+```
+
 #The Observer
 
 ##Grouped Events Observing
