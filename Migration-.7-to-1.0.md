@@ -20,24 +20,16 @@ More defaults to GWTP have been added and those changes have occurred to elimina
 
 Switching from GWTP 0.7 to 1.0 doesn't need any special modifications other than incrementing the dependency and modifying the slot method signatures Widget to IsWidget. To take advantage of some of the new default features checkout [[Bootstrapping]] for more information. GWTP is quite flexible and provides many defaults to get up and going quickly and all of them can be overridden. 
 
+When upgrading your project, branch or back it up before you start. It's possible to get lost in errors if you don't step through the process methodically. 
+
 ###Dependencies
-Start by updating the GWTP dependency to the latest version. Be sure to update GWT, gin and guice if needed. Don't forget to check for other possibile dependency updates. Find out more on how to setup maven here [[Maven-Configuration]].
+Start by updating the GWTP dependency to 1.0. Be sure to update GWT, gin and guice if needed. Don't forget to check for other possibile dependency updates. Find out more on how to setup maven here [[Maven-Configuration]].
 
 ###Entrypoint
-Upgrading the entry point to the default entry point. 
-
-* Remove inherits MVP `com.gwtplatform.mvp.Mvp`
-* Add default entrypoint: `<inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>`
-
-```xml
-    <inherits name='com.gwtplatform.mvp.MvpWithEntryPoint'/>
-    <!-- Replace com.arcbees.project... to project package path -->
-    <extends-configuration-property name="gin.ginjector.modules"
-             value="com.arcbees.project.client.gin.ClientModule"/>
-```
+The entry point can be changed to a default GWTP entry point. See [[Bootstrapping]] for entry point options. Update the Client module if you update the entry point. 
 
 ###ClientModule
-Update the projects client module. Here is a good [example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/client/gin/ClientModule.java) to follow after. For more advanced configurations refer to [[Bootstrapping]] for loading and instantiating objects after application loads. 
+The client module can be updated depending on the configuration. See [[Bootstrapping]] for more information. Here is a good [example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/client/gin/ClientModule.java).
 
 ###PlaceManager
 A simple place manager has been added by default, but easily modified. Refer to the [[PlaceManager]] guide for more information. 
