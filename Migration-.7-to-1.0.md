@@ -40,5 +40,5 @@ This is a breaking change and has to be updated in GWTP 1.0. The views slot meth
 ##Hired Migration
 Another option is hire a specialist from ArcBees to migrate your project with ease. Contact and get a bid from [ArcBees.com](http://arcbees.com) and find out what your options are.
 
-##Community Help
+###Community Help
 Ask for help in the [GWTP Community](https://plus.google.com/communities/113139554133824081251) if you get stuck. 
