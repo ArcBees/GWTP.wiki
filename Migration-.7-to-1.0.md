@@ -1,6 +1,6 @@
 Moving from .7 to 1.0 and the changes that have occurred. 
 
-Before you try to migrate the project, be sure to sample an archetype with the latest and greatest additions to GWTP. This should help give you a feel for how things fit together. Most of the changes regard how the defaults are setup so its easier to get off the ground quicker and won't affect preexisting application designs. 
+Before you try to migrate the project, be sure to sample an archetype with the latest and greatest additions to GWTP. This guide should help give you a feel for how things fit together. Most of the changes regard how the defaults are setup so its easier to get off the ground quicker and won't affect preexisting application designs.
 
 ## Notable Changes
 There are a few breaking changes and some changes that are built by the generator to make life easier. Listed are a the changes that will affect migration to 1.0. 
@@ -16,14 +16,14 @@ There are a few breaking changes and some changes that are built by the generato
 4. PlaceRequest upgraded to use builder
 
 ##Migration Changes
-When using the GWTP defaults many changes have occurred to eliminate boiler plate.  
+More defaults to GWTP have been added and those changes have occurred to eliminate boiler plate and help get projects up in going quickly.  
+
+Switching from GWTP 0.7 to 1.0 doesn't need any special modifications other than incrementing the dependency and modifying the slot method signatures Widget to IsWidget. To take advantage of some of the new default features checkout [[Bootstrapping]] for more information. GWTP is quite flexible and provides many defaults to get up and going quickly and all of them can be overridden. 
 
 ###Dependencies
-Update the project to the latest version. Find more on how to setup maven here [[Maven-Configuration]].
+Start by updating the GWTP dependency to the latest version. Be sure to update GWT, gin and guice if needed. Don't forget to check for other possibile dependency updates. Find out more on how to setup maven here [[Maven-Configuration]].
 
 ###Entrypoint
-Switching straight over from 0.7 doesn't need any special modifications other than incrementing the dependency. But to take advantage of the new default features, to the [[Bootstrapping]] and we will over the basics here. GWTP is quite flexible, it provides defaults but each default is flexible and can be overridden. 
-
 Upgrading the entry point to the default entry point. 
 
 * Remove inherits MVP `com.gwtplatform.mvp.Mvp`
@@ -43,7 +43,7 @@ Update the projects client module. Here is a good [example](https://github.com/A
 A simple place manager has been added by default, but easily modified. Refer to the [[PlaceManager]] guide for more information. 
 
 ###IsWidget
-Slot methods signature in views will have to be upgrade from Widget to IsWidget. This change will not affect any pre-existing designs, widgets or composites that are widgets. It will give you the option to build your widgets as an IsWidget. 
+Slot methods signature has changed for the views will have to be upgraded from Widget to IsWidget in the method signature. This change will not affect any pre-existing designs, widgets or composites that are widgets. It will give you the option to build your widgets as an IsWidget. 
 
 ##Hired Migration
 Another option is hire a specialist from ArcBees to migrate your project with ease. Contact and get a bid from [ArcBees.com](http://arcbees.com) and find out what your options are.
