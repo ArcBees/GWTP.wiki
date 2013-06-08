@@ -32,10 +32,10 @@ The entry point can be changed to a default GWTP entry point. See [[Bootstrappin
 The client module can be updated depending on the configuration. See [[Bootstrapping]] for more information. Here is a good [example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/client/gin/ClientModule.java).
 
 ###PlaceManager
-A simple place manager has been added by default, but easily modified. Refer to the [[PlaceManager]] guide for more information. 
+A simple place manager has been added by default, and can easily modified. Refer to the [[PlaceManager]] guide for more information. 
 
 ###IsWidget
-Slot methods signature has changed for the views will have to be upgraded from Widget to IsWidget in the method signature. This change will not affect any pre-existing designs, widgets or composites that are widgets. It will give you the option to build your widgets as an IsWidget. 
+This is a breaking change and has to be updated in GWTP 1.0. The views slot method signatures have changed for to use IsWidget in the signature. This change will not affect any pre-existing designs, widgets or composites that are widgets. It will give you the option to build your widgets as an IsWidget. 
 
 ##Hired Migration
 Another option is hire a specialist from ArcBees to migrate your project with ease. Contact and get a bid from [ArcBees.com](http://arcbees.com) and find out what your options are.
