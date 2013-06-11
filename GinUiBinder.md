@@ -9,7 +9,7 @@ then GWTP has something for you! GinUiBinder allows you to instatiate your custo
 
 GinUiBinder is a feature that has been around since ages in GWTP but that has never been documented. This feature let you use widgets inside your UiBinder without using @UiField(provided = true). This is only works on widgets that use @Inject.
 
-This feature is highly unstable as we hack our way through UiBinder. Each time that a new release of GWT is out, there's a hight possibility that the tool will be broken. There's no backward compatibility as well, you will have to both update GWT and GWTP to the most recent version to be able to use this feature continuously.
+This feature is highly unstable as we hack our way through UiBinder. Each time that a new release of GWT is out, there's a high possibility that the tool will be broken. There's no backward compatibility as well, you will have to both update GWT and GWTP to the most recent version to be able to use this feature continuously.
 
 ## Quick setup
 There's only three things to do in order to use this feature.
