@@ -48,7 +48,7 @@ Advanced Features<br/>
 [[Google Analytics]]<br/>
 [[Merge Locale]]<br/>
 [[Client Side Caching]]<br/>
-[[GinUiBinder]]
+[[GinUiBinder]] <sup><small>(experimental)</small></sup>
 
 Other useful information<br/>
 [[Best Practices]]<br/>
