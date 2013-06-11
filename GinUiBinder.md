@@ -5,32 +5,11 @@ If, like me:
 
 then GWTP has something for you! GinUiBinder allows you to instatiate your custom, Gin-powered widgets into UiBinder easily.
 
-## Disclaimer
+## Important note
 
 GinUiBinder is a feature that has been around since ages in GWTP but that has never been documented. This feature let you use widgets inside your UiBinder without using @UiField(provided = true). This is only works on widgets that use @Inject.
 
 This feature is highly unstable as we hack our way through UiBinder. Each time that a new release of GWT is out, there's a high possibility that the tool will be broken. There's no backward compatibility as well, you will have to both update GWT and GWTP to the most recent version to be able to use this feature continuously.
-
-## Quick setup
-There's only three things to do in order to use this feature.
-
-First, you must add this line as the first one in your gwt.xml:
-```xml
- <inherits name="com.google.gwt.uibinder.GinUiBinder"/>
-```
-
-Then you must add a Ginjector extension to you gwt.xml to add every single type that will be injected in UiBinders:
-```xml
-    <extend-configuration-property name="gin.ginjector.extensions"
-                                   value="com.gwtplatform.carstore.client.gin.MyGinjector"/>
-```
-
-And finally, you must add the type you want to your Ginjector extension:
-```java
-public interface MyGinjector extends Ginjector {
-    CarPropertiesEditor getPropertiesEditor();
-}
-```
 
 ## Why it's cool
 Let's define our own Gin-powered composite, for example:
@@ -146,8 +125,3 @@ public interface MyGinjector extends Ginjector {
 <extend-configuration-property name="gin.ginjector.extensions"
                                value="com.myproject.client.gin.MyGinjector"/>
 ```
-
-## Important Note
-This feature overrides GWT default behavior and each time there's a new version of GWT a new version of this feature must be released and cannot be backward compatible.
-
-You must both keep the latest GWT and latest GWTP if you want to keep this feature.
