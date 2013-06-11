@@ -1,5 +1,12 @@
 #Release Notes
 
+#Version 1.0 (6/11/2013)
+ * Added new [visibility handler](https://github.com/ArcBees/GWTP/wiki/Events#registerhandler-in-presenters)
+ * Added an experimental API [[Rest-Dispatch]] 
+ * Updated GinUiBinder to work with GWT 2.5+
+ * Fixed https://github.com/ArcBees/GWTP/issues/252
+ * Fixed https://github.com/ArcBees/GWTP/issues/243
+
 #Version 1.0-RC-3 (4/13/2013)
  * Testing application carstore was added
  * More documentation has been added. 
