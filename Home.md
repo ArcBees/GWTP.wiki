@@ -42,7 +42,7 @@ to your class:
 ```
 
 ##Goals
-The goal of **GWTP** is: *to offer an easy-to-use MVP architecture with minimal boilerplate, without sacrificing GWT's best features*. Here are some of the features currently supported by **GWTP**:
+The goal of **GWTP** is: *to offer an easy-to-use MVP architecture with minimal boilerplate, without compromising GWT's best features*. Here are some of the features currently supported by **GWTP**:
 
 * Dependency injection through GIN and Guice;
 * Simple but powerful history management mechanism;
