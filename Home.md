@@ -50,7 +50,7 @@ The goal of **GWTP** is: *to offer an easy-to-use MVP architecture with minimal 
 * Lazy instantiation for presenter and view;
 * Effortless and efficient code splitting;
 * Integrated command pattern supporting undo/redo;
-* Plus other cool PlannedFeatures soon!
+* Plus many other cool Planned Features, coming soon!
 
 ##Features
 **GWTP** strives to use the event bus in a clear and efficient way. Events are used to decouple loosely related objects, while program flow between strongly coupled components is kept clear using direct method invocations. The result is an application that is easy to understand, and can be scaled up over time.
