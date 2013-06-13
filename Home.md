@@ -26,18 +26,12 @@ Get it from the download section or Maven central. See the Release Notes and the
 [Eclipse Plugin source](https://github.com/ArcBees/gwtp-eclipse-plugin) - Un-official
 
 ##Why Use GWTP
-GWT makes programming web apps look deceptively simple. However, building an efficient application that you 
-can easily expand is far from being a trivial task. A good way to start your project on a strong footing is 
-to adhere to a well-established architecture molded around GWT's best features.
+Programming web apps in GWT looks easy at first. However, once you get into it, it becomes clear that building an efficient, easily scalable application remains a difficult task. The best approach is to design your application for scalability from the start, using a proven architecture molded around GWT's best features.
 
-GWTP (goo-teepee for short), is a collection of components that build up such an architecture. 
-You can pick the components you need or build your new project from the ground up using the entire package. 
-No matter which approach you choose, GWT optimized compilation will make sure only the features you really use 
-are part of your final code. Read on for more details or get started right away!
+**GWTP** (we pronounce it "goo-teepee"), is a collection of components for this kind of architecture. 
+You can pick and choose the components you need as you work, or build your new project from the ground up using the entire package. No matter which approach you choose, GWT-optimized compilation will make sure only the features you really use are part of your final code. Read on for more details or get started right away!
 
-At the heart of GWTP is a model-view-presenter architecture (MVP). Although this model has been lauded as one of 
-the best approach to GWT development, it is still hard to find an out-of-the-box solution that supports all the 
-requirements of modern web apps. GWTP aims to provide such a solution.
+At the heart of **GWTP** is a model-view-presenter architecture (MVP). Although this model has been lauded as one of the best approach to GWT development, it is still hard to find an out-of-the-box MVP solution that supports all the requirements of modern web apps. **GWTP** aims to provide such a solution.
 
 For example, adding history management and code splitting to your presenter is as simple as adding these lines 
 to your class:
@@ -48,7 +42,7 @@ to your class:
 ```
 
 ##Goals
-his summarizes the goal of GWTP: to offer a simple to use MVP architecture with minimal boilerplate, without sacrificing GWT's best features. Here are some of the features currently supported by GWTP:
+The goal of **GWTP** is: *to offer an easy-to-use MVP architecture with minimal boilerplate, without sacrificing GWT's best features*. Here are some of the features currently supported by **GWTP**:
 
 * Dependency injection through GIN and Guice;
 * Simple but powerful history management mechanism;
@@ -59,11 +53,9 @@ his summarizes the goal of GWTP: to offer a simple to use MVP architecture with 
 * Plus other cool PlannedFeatures soon!
 
 ##Features
-Moreover, GWTP strives to use the event bus in a clear and efficient way. Events are used to decouple loosely 
-related objects, while direct method invocation is used to clarify the program flow between strongly coupled 
-components. The result is an application that is easy to understand and that can grow with time.
+**GWTP** strives to use the event bus in a clear and efficient way. Events are used to decouple loosely related objects, while program flow between strongly coupled components is kept clear using direct method invocations. The result is an application that is easy to understand, and can be scaled up over time.
 
-In addition, GWTP offers components that let you:
+In addition, **GWTP** offers components that let you:
 
 * Efficiently implement a Command pattern in your application ;
 * Organize your internationalization strings ;
@@ -76,7 +68,9 @@ In addition, GWTP offers components that let you:
 See the [GettingStarted](https://github.com/ArcBees/GWTP/wiki/Getting-started) page for details. You can also get plenty of support from developers and fellow users 
 in the [Forum](https://groups.google.com/forum/?fromgroups#!forum/gwt-platform), cheer for us on [ohloh](https://www.ohloh.net/p/gwt-platform), or follow us on [Google+](https://plus.google.com/communities/113139554133824081251)!
 
-GWTP is a fork of gwt-dispatch and gwt-presenter, many thanks to the original authors of these packages. If you're used to gwt-presenter, you might like to see how it compares to GWTP. GWTP is actively used in various projects, including the open source PuzzleBazar and large-scale commercial products. If you like this project and would like to contribute, send an email to philippe.beaudoin@gmail.com or christian.goudreau@arcbees.com. You can also take a look at good starting issues for new contributors. In all cases, join the discussion.
+**GWTP** is a fork of gwt-dispatch and gwt-presenter, many thanks to the original authors of these packages. If you're used to gwt-presenter, you might like to see how it compares to **GWTP**.
+
+**GWTP** is actively used in various projects, including the open source PuzzleBazar and large-scale commercial products. If you like this project and would like to contribute, send an email to philippe.beaudoin@gmail.com or christian.goudreau@arcbees.com. You can also take a look at good starting issues for new contributors. In all cases, join the discussion.
 
 ##Moved From
 We have moved GWTP from [here](http://gwt-platform.googlecode.com).
