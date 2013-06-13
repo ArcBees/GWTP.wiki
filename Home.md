@@ -31,7 +31,7 @@ Programming web apps in GWT looks easy at first. However, if you just jump in an
 **GWTP** (we pronounce it "goo-teepee"), is a collection of components for this kind of architecture. 
 You can pick and choose the components you need as you work, or build your new project from the ground up using the entire package. No matter which approach you choose, GWT-optimized compilation will make sure only the features you really use are part of your final code. Read on for more details or get started right away!
 
-At the heart of **GWTP** is a model-view-presenter architecture (MVP). Although this model has been lauded as one of the best approach to GWT development, it is still hard to find an out-of-the-box MVP solution that supports all the requirements of modern web apps. **GWTP** aims to provide such a solution.
+At the heart of **GWTP** is a model-view-presenter architecture (MVP). Although this model [has been lauded as one of the best approaches to GWT development](http://code.google.com/events/io/2009/sessions/GoogleWebToolkitBestPractices.html), it is still hard to find an out-of-the-box MVP solution that supports all the requirements of modern web apps. **GWTP** aims to provide such a solution.
 
 For example, adding history management and code splitting to your presenter is as simple as adding these lines 
 to your class:
