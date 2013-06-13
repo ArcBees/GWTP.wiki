@@ -26,7 +26,7 @@ Get it from the download section or Maven central. See the Release Notes and the
 [Eclipse Plugin source](https://github.com/ArcBees/gwtp-eclipse-plugin) - Un-official
 
 ##Why Use GWTP
-Programming web apps in GWT looks easy at first. However, once you get into it, building an truly efficient, easily scalable application starts to look a lot harder. Your best bet is to design your application for scalability from the start, based on a proven architecture that leverages GWT's best features.
+Programming web apps in GWT looks easy at first. However, if you just jump in and start coding, building a truly efficient and scalable app proves to be a lot harder. Your best bet is to design your application for scalability from the start, based on a proven architecture that leverages GWT's best features.
 
 **GWTP** (we pronounce it "goo-teepee"), is a collection of components for this kind of architecture. 
 You can pick and choose the components you need as you work, or build your new project from the ground up using the entire package. No matter which approach you choose, GWT-optimized compilation will make sure only the features you really use are part of your final code. Read on for more details or get started right away!
