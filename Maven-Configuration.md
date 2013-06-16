@@ -314,7 +314,7 @@ Configuring maven to generate the @annotated classes for the boilerplate generat
     <plugin>
         <groupId>org.bsc.maven</groupId>
         <artifactId>maven-processor-plugin</artifactId>
-        <version>2.1.0</version>
+        <version>2.2.4</version>
         <executions>
             <execution>
                 <id>process</id>
