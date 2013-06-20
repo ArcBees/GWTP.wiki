@@ -50,7 +50,8 @@ public class DispatchModule extends AbstractGinModule {
     protected void configure() {
         RestDispatchAsyncModule.Builder dispatchBuilder =
                 new RestDispatchAsyncModule.Builder().applicationPath("rest");
-        install(dispatchBuilder.build());    }
+        install(dispatchBuilder.build());    
+    }
 }
 ```
 
