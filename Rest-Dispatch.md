@@ -66,7 +66,7 @@ The `RestDispatchAsyncModule.Builder` can accept the following configuration pro
 REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is possible. When it comes to write services and actions, the REST Dispatch tries to reduce the amount of boilerplate required by doing code generation. The customization is done through interfaces and annotations. The REST specifics are configured by using [JSR 311 annotations](https://jsr311.java.net/nonav/releases/1.0/javax/ws/rs/package-summary.html).
 
 ###Write services and actions
-*See files under [https://github.com/ArcBees/GWTP/blob/master/gwtp-carstore/src/main/java/com/gwtplatform/carstore/client/rest/](com.gwtplatform.carstore.client.rest) for REST service examples.*
+*See files under [com.gwtplatform.carstore.client.rest](https://github.com/ArcBees/GWTP/blob/master/gwtp-carstore/src/main/java/com/gwtplatform/carstore/client/rest/) for REST service examples.*
 
 ####Services
 Within REST Dispatch, services are considered to be like *action factories*. They also are bound as singletons through Gin.
