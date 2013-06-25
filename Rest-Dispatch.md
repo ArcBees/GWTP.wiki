@@ -136,7 +136,7 @@ Using your services is probably the most straight-forward step:
 
 2. Call the dispatcher `execute()` method by providing an action instance from your service and a custom callback. ie:
         ```java
-        dispatcher.execute(carId, carService.save(car), new AsyncCallback<CarResult>(this) {
+        dispatcher.execute(carId, carService.save(car), new AsyncCallback<CarResult>() {
             @Override
             public void onSuccess(CarResult carResult) {
                 onCarSaved(carResult);
@@ -144,5 +144,17 @@ Using your services is probably the most straight-forward step:
         });
         ```
 
-##Good Practices
-*Coming soon*
+    Additionally <sup>(1.1-SNAPSHOT)</sup>, you can retrieve the raw [Response](http://www.gwtproject.org/javadoc/latest/com/google/gwt/http/client/Response.html) object received from the server. To do so, use the `RestCallback` interface. It will force the `setResponse` method to be implemented. This method will be called before `onSuccess` and `onFailure`. Your service call would then look like:
+        ```java
+        dispatcher.execute(carId, carService.save(car), new RestCallback<CarResult>() {
+            @Override
+            public void setResponse(Response response) {
+                logger.debug("Response received > "+ response.getStatusCode() + ": "+ response.getStatusText());
+            }
+
+            @Override
+            public void onSuccess(CarResult carResult) {
+                onCarSaved(carResult);
+            }
+        });
+        ```
