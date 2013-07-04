@@ -28,10 +28,10 @@ public interface MyProxy extends ProxyPlace<MainPagePresenter> {}
 #Gatekeeper Annotations
 You must make sure that the presenter handling errors is not using a Gatekeeper otherwise you risk running in an error. For this reason, it's good practice to annotate this presenter's proxy with @NoGatekeeper. The presenter handling errors is the one revealed by your custom PlaceManager's revealErrorPlace method. If you do not override that method, then it's the one revealed by your revealDefaultPlace method.
 
-###DefaultGatekeeper
+##DefaultGatekeeper
 Sets the default gatekeeper.
 
-##$ If you're using the Ginjector generator
+### If you're using the Ginjector generator
 Simply annotate your Gatekeeper with @DefaultGatekeeper.
 
 ### If you're not using the Ginjector generator
