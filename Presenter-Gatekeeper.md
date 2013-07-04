@@ -2,7 +2,6 @@ Blocking some presenters using the gatekeeper.
 
 * Setup example of a gatekeeper:
 ```java
-@Singleton
 public class LoggedInGatekeeper implements Gatekeeper {  
   private final CurrentUser currentUser;
 
@@ -29,7 +28,7 @@ public interface MyProxy extends ProxyPlace<MainPagePresenter> {}
 #Gatekeeper Annotations
 You must make sure that the presenter handling errors is not using a Gatekeeper otherwise you risk running in an error. For this reason, it's good practice to annotate this presenter's proxy with @NoGatekeeper. The presenter handling errors is the one revealed by your custom PlaceManager's revealErrorPlace method. If you do not override that method, then it's the one revealed by your revealDefaultPlace method.
 
-##@DefaultGatekeeper
+###DefaultGatekeeper
 Sets the default gatekeeper.
 
 ##$ If you're using the Ginjector generator
