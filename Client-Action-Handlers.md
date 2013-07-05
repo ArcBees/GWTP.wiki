@@ -84,7 +84,7 @@ public class MyClientActionHandlerRegistry extends
   DefaultClientActionHandlerRegistry {
 
   @Inject
-  public ClientActionHandlerRegistry(
+  public MyClientActionHandlerRegistry(
       MyFirstClientActionHandler handler
       Provider<MySecondClientActionHandler> handlerProvider,
       AsyncProvider<MyThirdClientActionHandler> asyncHandlerProvider) {
