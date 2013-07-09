@@ -49,7 +49,7 @@ GWTP makes bootstrapping initialization even easier by taking care of the `Entry
 ```
 
 * `Project.gwt.xml` example. [Here's the actual file](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-basic/src/main/java/com/arcbees/project/Project.gwt.xml). 
-```
+```xml
 <?xml version='1.0' encoding='UTF-8'?>
 <module rename-to='project'>
     <!-- Inherit the core Web Toolkit stuff. -->
@@ -161,7 +161,7 @@ For instance, if your application has an admin section, a normal user won't have
 * Example use of the @ProxyCodeSplitBundle annotation. Setup the bundle. 
 ```java
 @ProxyCodeSplitBundle("MyBundle1")
-public interface MyProxy extends ProxyPlace<Presenter1>; {
+public interface MyProxy extends ProxyPlace<Presenter1> {
 }
 ```
 * To keep your bundles in order an interface with all possible bundle id's can be created and than used with the `@ProxyCodeSplitBundle` annotation:
@@ -172,7 +172,7 @@ public interface Bundles {
 }
 
 @ProxyCodeSplitBundle(Bundles.BUNDLE1)
-public interface MyProxy extends ProxyPlace<Presenter1>; {
+public interface MyProxy extends ProxyPlace<Presenter1> {
 }
 ```
 
@@ -197,7 +197,7 @@ public class MyPresenterBundle extends ProviderBundle {
 * After that the bundle can be used when declaring a proxy by using `@ProxyCodeSplitBundle`:
 ```java
 @ProxyCodeSplitBundle(bundleClass = MyPresenterBundle.class, id = MyPresenterBundle.ID_PRESENTER1)
-public interface MyProxy extends ProxyPlace<Presenter1>; {
+public interface MyProxy extends ProxyPlace<Presenter1> {
 }
 ```
 
