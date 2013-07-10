@@ -7,7 +7,7 @@ public class MyRootPresenter extends RootPresenter {
 
   public static final class MyRootView extends RootView {
     @Override
-    public void setInSlot(Object slot, Widget widget) {
+    public void setInSlot(Object slot, IsWidget widget) {
       RootPanel.get("mainContent").add(widget);
     }
   }
