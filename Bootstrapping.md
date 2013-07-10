@@ -146,7 +146,7 @@ public class PreBootstrapperImpl implements PreBootstrapper {
         GWT.setUncaughtExceptionHandler(new UncaughtExceptionHandler() {
             @Override
             public void onUncaughtException(final Throwable e) {
-                Window.alert(e.getMessage());
+                Window.alert("There was a problem loading your application");
             }
         }
     });
