@@ -100,3 +100,60 @@ public abstract class AsyncCallbackImpl<T> implements AsyncCallback<T> {
     }
 }
 ```
+
+##Notes on implementing a ActionHandler
+There are essentially two ways to implement an ActionHandler for your Actions/Results
+
+* Method 1: Simply implement the com.gwtplatform.dispatch.server.actionhandler.ActionHandler interface 
+```java
+public class FetchAdminTaskCountHandler implements ActionHandler<FetchAdminTaskCountAction, FetchAdminTaskCountResult> {
+    @Inject
+    public FetchAdminTaskCountHandler() {
+    }
+
+    @Override
+    public FetchAdminTaskCountResult execute(FetchAdminTaskCountAction action, ExecutionContext context) throws ActionException {
+        return null;
+    }
+
+    @Override
+    public void undo(FetchAdminTaskCountAction action, FetchAdminTaskCountResult result, ExecutionContext context) throws ActionException {
+    }
+
+    @Override
+    public Class<FetchAdminTaskCountAction> getActionType() {
+        return FetchAdminTaskCountAction.class;
+    }
+}
+```
+
+* Method 2: If you have been browsing the GWTP examples, you will notice that the ActionHandlers extends a AbstractAction class rather than implementing the ActionHandler like the above example. This is just a base class implementing the com.gwtplatform.dispatch.server.actionhandler.ActionHandler interface and doing some wire up to reduce boilerplate. Here is an example of creating a base class implementing the ActionHandler class: [Example](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/server/dispatch/AbstractAction.java)
+
+##Configuring Actions/ActionHandlers on the Server  
+Before you can start using your ActionHandlers on the server. You need to tell Guice which ActionHandler is responsible for responding to which Action. This is done in the Guice ServerModule
+```java
+public class ServerModule extends HandlerModule {
+    @Override
+    protected void configureHandlers() {
+        bindHandler(FetchAdminTaskCountAction.class, FetchAdminTaskCountHandler.class); // Bind Action: FetchAdminTaskCountAction to ActionHandler: FetchAdminTaskCountHandler
+    }
+}
+```
+
+##Configuring the Dispatch Module on the Client
+Before you can start using the RPC Dispatcher you have to install an implementation of the Dispatcher in your client gin configuration. In most cases, the default DispatchAsyncModule (included in GWTP) will be sufficient to install in the ClientModule 
+```java
+public class ClientModule extends AbstractPresenterModule {
+    @Override
+    protected void configure() {
+        install(new DefaultModule());
+        install(new ApplicationModule());
+        install(new DispatchAsyncModule()); // Default DispatchAsyncModule
+
+        // DefaultPlaceManager Places
+        bindConstant().annotatedWith(DefaultPlace.class).to(NameTokens.home);
+        bindConstant().annotatedWith(ErrorPlace.class).to(NameTokens.home);
+        bindConstant().annotatedWith(UnauthorizedPlace.class).to(NameTokens.home);
+    }
+}
+```
