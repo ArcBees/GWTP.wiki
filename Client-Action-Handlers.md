@@ -226,9 +226,6 @@ public class TestMyPresenter {
 
 #Examples
 
-##Caching Example
-_coming soon_
-
 ### Geocoding Example ###
 The following code demonstrates a client action handler that communicate directly with a server using a different mechanism than gwt-rpc.
 ```java
