@@ -45,4 +45,8 @@ placeManager.revealPlace(
         .with("albumId", targetAlbumId)
         .with("photoId", targetPhotoId)
         .build());
- ````
+ ```
+
+## Resulting URL
+Note that, due to the fact that GWT is a webapp the final URL will contain a # before the place token. Therefore, the place token ``/users`` will become ``/#/users``
+or, a full example URL: ``http://www.example.com/#/users``
