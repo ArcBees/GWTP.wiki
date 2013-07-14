@@ -9,80 +9,100 @@ Unlike "normal" action handlers which are run on the server, and receive request
   * The result can be modified or processed after it is returned from the server.
   * The client action handler can take over and communicate directly with the server, possibly using a different mechanism than gwt-rpc.
 
-#Client action handlers
+#Client Action Handlers HOWTO
+Before you begin, make sure you have read and understood the [RPC-Dispatch](https://github.com/ArcBees/GWTP/wiki/RPC-Dispatch)
 
-###Example Client Action Handler
+In the following example we will implement a ClientActionHandler that caches the result on the client so that subsequent calls doesn't have to contact the server as long as the fetched object is in the cache. Note that once the ClientActionHandler is implemented, you use the dispatcher normally. The code below will automatically 'inject' your ClientActionHandler into the dispatch call.
+
+###Creating the ClientActionHandler
+The first thing we need to do is to create the actual ClientActionHandler. Think of this as a client-side version of a normal server-side ActionHandler. Once this ClientActionHandler is installed, this class will be called instead of the ActionHandler on the server.
+
 ```java
-public class FooRetrieveClientActionHandler extends
-  AbstractClientActionHandler<FooRetrieveAction, FooRetrieveResult> {
+public class FooRetrieveClientActionHandler extends AbstractClientActionHandler<FooRetrieveAction, FooRetrieveResult> {
+    private final Cache cache; // Use the built-in GWTP cache
 
-  private Cache cache;
-
-  @Inject
-  FooRetrieveClientActionHandler(Cache cache) {
-    super(FooRetrieveAction.class);
-    this.cache = cache;
-  }
-
-  @Override
-  public void execute(
-      FooRetrieveAction action,
-      final AsyncCallback<FooRetrieveResult> resultCallback,
-      AsyncExecute<FooRetrieveAction, FooRetrieveResult> dispatch) {
-    FooRetrieveResult result = this.cache.get(getActionType(), action);
-    if (result != null) {
-      resultCallback.onSuccess(result);
-    } else {
-      dispatch.execute(action, new AsyncCallback<FooRetrieveResult>() {
-        void onSuccess(FooRetrieveResult result) {
-          this.cache.put(getActionType(), action, result);
-          resultCallback.onSuccess(result);
-        }
-        void onFailure(Throwable caught) {
-          resultCallback.onFailure(caught);
-        }
-      });
+    @Inject
+    public FooRetrieveClientActionHandler(Cache cache) {
+        super(FooRetrieveAction.class);
+        this.cache = cache;
     }
-  }
 
-  @Override
-  public void undo(FooRetrieveAction action,
-      FooRetrieveResult result, AsyncCallback<Void> callback,
-      AsyncUndo<FooRetrieveAction, FooRetrieveResult> dispatch) {
-    dispatch.undo(action, result, callback);    
-  }
+    @Override
+    public DispatchRequest execute(final FooRetrieveAction action,
+                                   final AsyncCallback<FooRetrieveResult> resultCallback,
+                                   ExecuteCommand<FooRetrieveAction, FooRetrieveResult> dispatch) {
+
+        // Check cache
+        FooRetrieveResult result = (FooRetrieveResult) this.cache.get(getActionType());
+
+        if (result != null) {
+            // We found a FooRetrieveResult in the cache, return without contacting the server
+            resultCallback.onSuccess(result);
+        } else {
+            // Nothing found in cache, get result from server
+            dispatch.execute(action, new AsyncCallback<FooRetrieveResult>() {
+                public void onSuccess(FooRetrieveResult result) {
+                    // Save FooRetrieveResult in cache for use the next time FooRetrieveActionHandler is called
+                    cache.put(getActionType(), result);
+                    resultCallback.onSuccess(result);
+                }
+                public void onFailure(Throwable caught) {
+                    resultCallback.onFailure(caught);
+                }
+            });
+        }
+
+        return new CompletedDispatchRequest();
+    }
+
+    @Override
+    public DispatchRequest undo(FooRetrieveAction action,
+                                FooRetrieveResult result,
+                                AsyncCallback<Void> callback,
+                                UndoCommand<FooRetrieveAction, FooRetrieveResult> dispatch) {
+        dispatch.undo(action, result, callback);
+        return new CompletedDispatchRequest();
+    }
 }
 ```
 
-#Registering client action handlers
+### Registering client action handlers
 
-To register a client action handler, extend the !DefaultClientActionHandlerRegistry and call register in the constructor.   You handlers should be injected into the constructor of your registry.
+To register a client action handler, extend the !DefaultClientActionHandlerRegistry and call register in the constructor.   Your handlers should be injected into the constructor of your registry.
   * Pass a handler object.  The code for the client action handler will be part of the initial download, and handler construction overhead will occur at application startup. 
   * Pass a handler Provider.  The code for the client action handler will be part of the initial download, and but the object constructor overhead will be delayed until the first time the client action handler is used.  
   * pass a handler !AsyncProvider. The code for this client action handler will be in a separate split point. This code wont be retrieved and the handler wont be constructed until the first time the client action handler is used.  
 
-You need to specify that gwtp should use your registry by:
-  * Creating a new module that extends `AbstractGinModule`.
-  * Installing a new `DispatchAsyncModule` object, passing the name of your registry class to the `DispatchAsyncModule`.
-
-###Source code to register client action handlers
-
+Below is an example of how to extend the ``DefaultClientActionHandlerRegistry``
 ```java
-@GinModules({..., ClientDispatchModule.class})
-public interface ClientGinjector extends Ginjector {
-  //...
+public class MyClientActionHandlerRegistry extends DefaultClientActionHandlerRegistry {
+    // Direct Inject
+    @Inject
+    public MyClientActionHandlerRegistry(FooRetrieveClientActionHandler fooRetrieveClientActionHandler) {
+        register(fooRetrieveClientActionHandler);
+    }
+    
+    // Example of Provider inject
+/*
+    @Inject
+    public MyClientActionHandlerRegistry(Provider<FooRetrieveClientActionHandler> fooRetrieveClientActionHandlerProvider) {
+        register(FooRetrieveAction.class, fooRetrieveClientActionHandlerProvider);
+    }
+*/
+  
+    // Example of AsyncProvider Inject
+/*
+    @Inject
+    public MyClientActionHandlerRegistry(AsyncProvider<FooRetrieveClientActionHandler> fooRetrieveClientActionHandler) {
+        register(FooRetrieveAction.class, fooRetrieveClientActionHandler);
+    }
+*/    
 }
+```
 
-public class ClientDispatchModule extends AbstractGinModule {
-  @Override
-  protected void configure() {
-    install(new DispatchAsyncModule(MyClientActionHandlerRegistry.class));		
-  }
-}
 
-public class MyClientActionHandlerRegistry extends
-  DefaultClientActionHandlerRegistry {
-
+Note that you can supply as many ClientActionHandlers as needed to the constructor and you can also mix in what way they are provided. Below is an example of a constructor with three different ClientActionHandlers, all provided in different ways
+```java
   @Inject
   public MyClientActionHandlerRegistry(
       MyFirstClientActionHandler handler
@@ -93,8 +113,46 @@ public class MyClientActionHandlerRegistry extends
       register(MySecondAction.class, handlerProvider);
       register(MyThirdAction.class, asyncHandlerProvider);
     }
+```
+
+
+### Wiring up Gin to use your ClientActionHandlers
+Now we have everything we need. All that is left is to wire up Gin to use your ClientActionHandlerRegistry
+
+To do this, you need to create a custom DispatchModule that uses your ClientActionHandlerRegistry. This is how you create such a module
+```java
+public class ClientDispatchModule extends AbstractGinModule {
+    @Override
+    protected void configure() {
+        install(new DispatchAsyncModule.Builder().clientActionHandlerRegistry(MyClientActionHandlerRegistry.class).build());
+    }
 }
 ```
+
+Once this is done, replace the GWTP default DispatchModule with your custom-made ClientDispatchModule
+```java
+public class ClientModule extends AbstractPresenterModule {
+    @Override
+    protected void configure() {
+        install(new DefaultModule());
+        install(new ApplicationModule());
+//        install(new DispatchAsyncModule()); // Remove GWTP's default dispatch module
+        install(new ClientDispatchModule()); // Use our own dispatch module (that uses ClientActionHandlers)
+
+        // It's vitally important to bind GWTP's cache interface in a singleton
+        bind(Cache.class).to(DefaultCacheImpl.class).in(Singleton.class);
+
+        // DefaultPlaceManager Places
+        bindConstant().annotatedWith(DefaultPlace.class).to(NameTokens.home);
+        bindConstant().annotatedWith(ErrorPlace.class).to(NameTokens.home);
+        bindConstant().annotatedWith(UnauthorizedPlace.class).to(NameTokens.home);
+    }
+}
+```
+Note that since our example is all about caching the result from the server, we must bind GWTP's cache interface to an implementation. We must also take great care to bind the cache in a Singleton, otherwise the Cache will be re-instantiated everytime the ClientActionHandler is executed and will thus not contain any cached results and the ClientActionHandler will always contact the server, making the caching completely useless.
+
+Congratulations, now, when you call the FooRetrieveAction, the ClientActionHandler will be called instead
+
 
 ##Testing Presenters that use client action handlers
 ```java
