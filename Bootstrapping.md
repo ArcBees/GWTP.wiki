@@ -148,8 +148,8 @@ public class PreBootstrapperImpl implements PreBootstrapper {
             public void onUncaughtException(final Throwable e) {
                 Window.alert("There was a problem loading your application");
             }
-        }
-    });
+        });
+    }
 }
 ```
 
