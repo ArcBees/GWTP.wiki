@@ -37,6 +37,7 @@ Communication<br/>
 [[Action Validators]]<br/>
 [[Client Action Handlers]]<br/>
 [[RPC-Dispatch]]<br/>
+[[XSRF Protection]]<br />
 [[Rest-Dispatch]] <sup><small>(experimental)</small></sup>
 
 Advanced Features<br/>
