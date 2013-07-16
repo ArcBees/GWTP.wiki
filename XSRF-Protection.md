@@ -6,15 +6,15 @@ You have to specify the name of the security cookie you want to use. Do this by 
 
 ## Configuring the Client
 Setup gin to bind the name of the security cookie to use by adding the following line in your `ClientModule`
-`java
+```java
 bindConstant().annotatedWith( SecurityCookie.class ).to("MYCOOKIE");
-`
+```
 
 ## Configuring the Server
 Setup Guice to bind the same security cookie name in your `DispatchServletModule`
-`java
+```java
 bindConstant().annotatedWith( SecurityCookie.class ).to("MYCOOKIE");
-`
+```
 ## Configuring your RPC Actions
 To protect an Action against XSRF attacks, extend the `ActionImpl` class like so:
 ```java
