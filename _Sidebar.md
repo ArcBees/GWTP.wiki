@@ -65,7 +65,6 @@ Sample tutorial<br/>
 
 Versions<br/>
 [[Release Notes]]<br/>
-[[Migration Notes]] <sup><small>(Coming soon)</small></sup><br/>
 [[Road Map]]<br/>
 
 Contributing<br/>
