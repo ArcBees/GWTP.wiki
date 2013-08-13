@@ -71,7 +71,7 @@ public HomePagePresenter(final EventBus eventBus, final MyView view, final MyPro
 }
 ```
 
-* Then create a request using the `PlaceRequest` with a mandatory NameToken and add parameters using `.with`.
+* Then create a request using the `PlaceRequest` Builder with a mandatory NameToken and add parameters using `.with`.
 ```java
 private void goSomeWhere() {
   PlaceRequest request = new PlaceRequest.Builder().
@@ -80,5 +80,16 @@ private void goSomeWhere() {
     .with("key2", "value2")
     .build();
   placeManager.revealPlace(request);
+}
+```
+
+* Sometimes you already have an existing `PlaceRequest` at hand and only want to add some additional parameters before revealing the place.
+```java
+private void goSomeWhereElse() {
+  PlaceRequest request = placeManager.getCurrentPlaceRequest();
+  PlaceRequest newRequest = new PlaceRequest.Builder(request)
+    .with("newParameter", "newValue")
+    .build();
+  placeManager.revealPlace(newRequest);
 }
 ```
