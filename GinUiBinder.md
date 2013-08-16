@@ -1,4 +1,4 @@
-If, like me:
+If you're like me:
 * You like Google Gin
 * You like injecting dependencies into your custom composites
 * You love declaring your widgets in UiBinder
@@ -7,9 +7,9 @@ then GWTP has something for you! GinUiBinder allows you to instatiate your custo
 
 ## Important note
 
-GinUiBinder is a feature that has been around since ages in GWTP but that has never been documented. This feature let you use widgets inside your UiBinder without using @UiField(provided = true). This is only works on widgets that use @Inject.
+GinUiBinder is a feature that has been around for ages in GWTP but that has never been documented. This feature let you use widgets inside your UiBinder without using @UiField(provided = true). This only works on widgets that use @Inject.
 
-This feature is highly unstable as we hack our way through UiBinder. Each time that a new release of GWT is out, there's a high possibility that the tool will be broken. There's no backward compatibility as well, you will have to both update GWT and GWTP to the most recent version to be able to use this feature continuously.
+This **feature is highly unstable** as we hack our way through UiBinder. With each new release of GWT, there's a high possibility that the tool will be broken. There's no backward compatibility as well, you will have to both update GWT and GWTP to the most recent version to be able to use this feature continuously. Ack.
 
 ## Why it's cool
 Let's define our own Gin-powered composite, for example:
