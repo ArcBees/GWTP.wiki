@@ -1,7 +1,7 @@
-#Introduction
+##Introduction
 Since version 0.6, GWTP makes it easy for your website to be crawlable by search engines that follow Google's [AJAX crawling](http://code.google.com/web/ajaxcrawling/) specification, so they can be well-indexed by search engines. This page details how you can do this.
 
-#Before you begin...
+##Before you begin...
 Before you begin, make sure you read [Google's specification](http://code.google.com/web/ajaxcrawling/). In particular, your page's name tokens should all start with a bang (i.e. `http://myapp.myself.com#!homePage` rather than `http://myapp.myself.com#homePage`). Also, you will probably need to add fragment tag to your HTML page.
 
 ```html
@@ -10,7 +10,7 @@ Before you begin, make sure you read [Google's specification](http://code.google
 
 Once you've read the documentation, take a look at http://hplacedemo.appspot.com/ and try using `_escaped_fragment_` URLs (they may not work all the time since the application is not using !AppEngine "always on"). This application is the deployed version of [gwtp-hplace-sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-hplace).
 
-#Crawl service
+##Crawl service
 In order to make your app crawlable by a search engine you will first need a service that is able to render your page, running any javascript it contains. GWTP makes it trivial to setup such a service on !AppEngine using the `gwtp-crawler-service` project. Once the service is setup it should respond to requests of that form:
 ```
   http://crawlservice.appspot.com/?key=123456&url=http://google.com
@@ -19,7 +19,7 @@ by rendering the page `http://google.com` and returning the result as text.
 
 Note that the above URL works since `crawlservice.appspot.com` is the deployed version of the corresponding GWTP sample. You can try to use this particular service for debugging, but since it's a free !AppEngine application it will likely not work well. (See _Maximizing efficiency_ below.)
 
-##Using `gwtp-crawler-service`
+###Using `gwtp-crawler-service`
 It's easy to roll out your own personalized crawl service. Simply take a look at [gwtp-sample-crawler-service](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-crawler-service). In particular you want to look at `CrawlerModule.java` which simply sets-up your service's key and installs GWTP's `CrawlServiceModule`. Your version should look somewhat like this:
 ```
 public class MyCrawlerModule extends AbstractModule {
@@ -35,7 +35,7 @@ Naturally you'll have to setup your !AppEngine application name and version in `
 
 (Careful: in the code snippet above you need to bind `com.gwtplatform.crawlerservice.server.ServiceKey` not `com.gwtplatform.crawler.server.ServiceKey`.)
 
-##Crawler service dependencies
+###Crawler service dependencies
 Even though creating your own service is simple, a number of things go on behind the scenes, so you need a few dependencies. If you're using Maven it's really simple, just use this in your POM:
 ```
     <dependencies>
@@ -79,17 +79,17 @@ Maven's transitive dependencies will do the rest. If you don't have Maven here's
 
 Some of these are likely included in other jars so you'll likely be able to get away with less than this entire set... But needless to say, we highly recommend using Maven, even if you're not using it for your main project. After all, the crawler service is totally independent from your main application.
 
-##Testing the crawler service
+###Testing the crawler service
 Once you've deployed your crawler service, simply test it with that request:
 ```
   http://crawlservice.appspot.com/?key=123456&url=http://myapp.myself.com
 ```
 Using you own service key and your main application's URL. You should get as a result a text version of your page's HTML. If it doesn't work after a few tries, use `http://google.com` instead, then see _Maximizing efficiency_ below.
 
-#Crawl filter
+##Crawl filter
 The crawl service is able to render any webpage, but you're interested in using it to render the pages of one (or more) of your GWTP applications. For that purpose, GWTP includes a simple filter that will automatically make use of the crawler service. The filter works on any servlet container, including !AppEngine.
 
-##Setting up the filter
+###Setting up the filter
 
 A sample use of the crawl filter is available in [gwtp-hplace-sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-hplace). To use the filter, you simply need to bind a couple of things using Guice:
 ```
@@ -99,7 +99,7 @@ A sample use of the crawl filter is available in [gwtp-hplace-sample](https://gi
 ```
 Naturally, use your own service key and url. (Careful here, you need to bind `com.gwtplatform.crawler.server.ServiceKey` not `com.gwtplatform.crawlerservice.server.ServiceKey`.)
 
-##Ensuring HTML pages are not served as static
+###Ensuring HTML pages are not served as static
 Since you're running every page through a filter that identifies those `escaped_fragment`, you will need to make sure your HTML pages are not served statically. If you application runs on !AppEngine this is done by adding this to your `appengine-web.xml`, at the end of the `<static-files>` section:
 
 ```
@@ -109,14 +109,14 @@ Since you're running every page through a filter that identifies those `escaped_
   </static-files>
 ```
 
-##Testing the crawl filter
+###Testing the crawl filter
 To test your crawl filter, simply deploy your application and access:
 ```
    http://myapp.myself.com?_escaped_fragment_=home
 ```
 Using your real application URL and replacing `home` with the name token of a page you want to render, *without* the bang. You should see a version of the page similar to your real dynamic page. Don't worry if some images are missing, the crawler is only interested in the text. If you run into problems, see _Maximizing efficiency_ below.
 
-#Maximizing efficiency
+##Maximizing efficiency
 You may notice that your `escaped_fragment` pages don't always render correctly, something even giving completely blank pages. This is often due to !AppEngine's stringent constraints on maximal request durations and timeouts for external url fetches. GWTP filter's retry mechanism combined to caching on the crawler service usually get ride of the problem, but for complex pages it might not be enough. In this case you have a number of options:
   * Ensure !AppEngine's _always on_ feature is enabled on your crawler service and on your app (if it's using !AppEngine). *Highly recommended!*
   * Pages on the crawler service are cached for 15 minutes by default, you can increase this via `bindConstant().annotatedWith(CachedPageTimeoutSec.class).to(3600)` or more if your content changes infrequently.
