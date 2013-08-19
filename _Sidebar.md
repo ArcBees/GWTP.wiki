@@ -1,5 +1,3 @@
-[![Donate](https://www.paypal.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=SDCQSKDTWZYCQ)
-
 Search<br/>
 [GWTP Custom Docs Search](http://www.google.com/cse/home?cx=011138278718949652927:5yuja8xc600)
 
@@ -14,7 +12,7 @@ Resources<br/>
 
 Basic features<br/>
 [[Project Creation]]<br/>
-[[Bootstrapping]]<br/>
+[[Bootrapping-or-Application-Initialization]]<br/>
 [[Getting started]]
 
 Features<br/>
