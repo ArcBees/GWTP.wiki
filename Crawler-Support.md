@@ -2,7 +2,11 @@
 Since version 0.6, GWTP makes it easy for your website to be crawlable by search engines that follow Google's [AJAX crawling](http://code.google.com/web/ajaxcrawling/) specification, so they can be well-indexed by search engines. This page details how you can do this.
 
 #Before you begin...
-Before you begin, make sure you read [Google's specification](http://code.google.com/web/ajaxcrawling/). In particular, your page's name tokens should all start with a bang (i.e. `http://myapp.myself.com#!homePage` rather than `http://myapp.myself.com#homePage`). Also, you will probably need to add a `<meta name="fragment" content="!">` to your HTML page.
+Before you begin, make sure you read [Google's specification](http://code.google.com/web/ajaxcrawling/). In particular, your page's name tokens should all start with a bang (i.e. `http://myapp.myself.com#!homePage` rather than `http://myapp.myself.com#homePage`). Also, you will probably need to add fragment tag to your HTML page.
+
+```html
+<meta name="fragment" content="!">
+```
 
 Once you've read the documentation, take a look at http://hplacedemo.appspot.com/ and try using `_escaped_fragment_` URLs (they may not work all the time since the application is not using !AppEngine "always on"). This application is the deployed version of [gwtp-hplace-sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-hplace).
 
