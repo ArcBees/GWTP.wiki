@@ -24,7 +24,7 @@ To enable GWTP in your pom.xml, add the dependencies below. For more information
 * Properties:
 ```xml
 <properties>
-    <gwtp.version>1.0-RC-3</gwtp.version>
+    <gwtp.version>1.0.1</gwtp.version>
 </properties>
 ```
 
