@@ -1,5 +1,10 @@
 This describes the Presenter's lifecycle. Five lifecycle events occur during the lifecycle of the presenter onBind(), onUnbind(), onReveal(), onHide() and onReset().
 
+##Diagram
+![Presenter lifecycle diagram](http://i.imgur.com/kwjjGuv.png)
+
+[Visio Diagram](https://dl.dropboxusercontent.com/u/49948294/wiki/presenter_lifecycle/Presenter-LifeCycle.vsd) 62KB
+
 ##onBind
 When the presenter is bound the onBind() is called. This is a great place to register handlers and initialize anything expensive in this lifecycle.  
 
