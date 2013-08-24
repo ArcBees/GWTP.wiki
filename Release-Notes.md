@@ -1,5 +1,22 @@
 #Release Notes
 
+#Version 1.0.1 (8/14/2013)
+ * Extended PlaceRequest builder to be able to build a PlaceRequest from an already existing place request - https://github.com/ArcBees/GWTP/issues/300
+ * Fixed doCenter method that wasn't centering correctly the popup when the popup is hidden - https://github.com/ArcBees/GWTP/pull/302
+ * Fixed a NPE in Objectify for the crawler - https://github.com/ArcBees/GWTP/pull/299
+ * Enhanced the crawler to use latest HTMLUnit version as well as a more recent browser as default - https://github.com/ArcBees/GWTP/pull/290
+ * Fixed a problem with unlockScreen that was throwing a javascript exception - https://github.com/ArcBees/GWTP/pull/294
+ * Added extension points to RootPresenter and getters - https://github.com/ArcBees/GWTP/pull/287
+ * Fixed a bug with GWTP-Dispatch where CPU usage could go up to 100% - https://github.com/ArcBees/GWTP/pull/281
+ * Fixed issue while using lists with GenProxyProcessor - https://github.com/ArcBees/GWTP/issues/201
+ * Extracted crawler service from the core - https://github.com/ArcBees/GWTP/pull/277
+
+Here's a list of changes for GWTP Spring:
+
+ * We're now giving a default value for cookie name while using secure action - https://github.com/ArcBees/GWTP/pull/303
+ * Updated to Spring 3.2.3 - https://github.com/ArcBees/GWTP/pull/298
+ * GWTP-Dispatch handlers can now be registered using @RegisterActionHandler- https://github.com/ArcBees/GWTP/pull/292
+
 #Version 1.0 (6/11/2013)
  * Added new [visibility handler](https://github.com/ArcBees/GWTP/wiki/Events#registerhandler-in-presenters)
  * Added an experimental API [[Rest-Dispatch]] 
