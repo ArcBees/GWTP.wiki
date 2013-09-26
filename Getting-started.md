@@ -77,16 +77,16 @@ See more on [[Layout Presenter]]
 See more on [[Presenter-Proxy]]
 
 ## Default page
-See more on [[Place Manager]]
+See more on [place manager](PlaceManager)
 
 ## Binding everything together
 See more on [[GIN Binding]]
 
 ## Setting the entry point
-See more on [[bootstrapping]]
+See more on [bootstrapping](Boostrapping-or-Application-Initialization)
 
 ## Configuring your GWT module
-See more on [[bootstrapping]]
+See more on [bootstrapping](Boostrapping-or-Application-Initialization)
 
 [Back to top](#top)
 
