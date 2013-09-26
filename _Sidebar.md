@@ -12,7 +12,7 @@ Resources<br/>
 
 Basic features<br/>
 [[Project Creation]]<br/>
-[[Bootrapping-or-Application-Initialization]]<br/>
+[[Boostrapping-or-Application-Initialization]]<br/>
 [[Getting started]]
 
 Features<br/>
