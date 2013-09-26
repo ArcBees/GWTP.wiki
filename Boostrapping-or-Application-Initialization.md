@@ -15,7 +15,7 @@ The provided options below have been available since `0.8-beta-1` release.
 * [GWTP Basic Archetype](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-basic)
 * [GWTP Basic Sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-basic)
 
-#Bootrapping Configuration Options
+#Boostrapping Configuration Options
 
 ##Extending the generated Ginjector
 The generated ginjector can extends already existing ginjector interface by adding .extensions property. 
