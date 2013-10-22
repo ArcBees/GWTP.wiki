@@ -1,5 +1,9 @@
 #Release Notes
 
+#Version 1.0.2 (10/21/2013)
+ * Fixed various issues in Crawler Service - https://github.com/ArcBees/GWTP/issues/326
+ * Removed illegal call to Throwable#initCause - https://github.com/ArcBees/GWTP/issues/312
+
 #Version 1.0.1 (8/14/2013)
  * Extended PlaceRequest builder to be able to build a PlaceRequest from an already existing place request - https://github.com/ArcBees/GWTP/issues/300
  * Fixed doCenter method that wasn't centering correctly the popup when the popup is hidden - https://github.com/ArcBees/GWTP/pull/302
