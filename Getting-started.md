@@ -83,10 +83,10 @@ See more on [place manager](PlaceManager)
 See more on [[GIN Binding]]
 
 ## Setting the entry point
-See more on [bootstrapping](Boostrapping-or-Application-Initialization)
+See more on [bootstrapping](Bootstrapping-or-Application-Initialization)
 
 ## Configuring your GWT module
-See more on [bootstrapping](Boostrapping-or-Application-Initialization)
+See more on [bootstrapping](Bootstrapping-or-Application-Initialization)
 
 [Back to top](#top)
 
