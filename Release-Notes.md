@@ -1,5 +1,8 @@
 #Release Notes
 
+#Version 1.0.3 (11/15/2013)
+ * Fixed regression caused by https://github.com/ArcBees/GWTP/issues/312 - https://github.com/ArcBees/GWTP/issues/340
+
 #Version 1.0.2 (10/21/2013)
  * Fixed various issues in Crawler Service - https://github.com/ArcBees/GWTP/issues/326
  * Removed illegal call to Throwable#initCause - https://github.com/ArcBees/GWTP/issues/312
