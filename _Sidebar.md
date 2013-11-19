@@ -55,7 +55,8 @@ Other useful information<br/>
 [[Events]]<br/>
 [[Website Embedding]]<br/>
 [[Layout Panels]]<br/>
-[[Boilerplate Generation]]
+[[Boilerplate Generation]]<br/>
+[[Unit Testing Cookbook]]
 
 Sample tutorial<br/>
 [[Simple Nested Sample]]<br/>
