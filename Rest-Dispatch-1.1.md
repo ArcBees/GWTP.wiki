@@ -76,7 +76,7 @@ You can create REST Services by following the steps below:
 * You can annotate your service with `@Path`. All actions under this service will be prepended with this path. If you don't provide a path, the application path provided in your Gin module will be used as the root for this service.
 
 ####Actions
-In [[RPC Dispatch]], you needed to create custom implementations for every single action. In REST Dispatch, your service must directly return the `RestAction<?>` interface, and your action will be generated at compile-time. The generated result will be customized through annotations and parameters.
+In [[RPC Dispatch]], you needed to create custom implementations for every single action. In REST Dispatch, your service must directly return the `RestAction<R>` interface and your action will be generated at compile-time. `R` is your result type and can be of any type, as long as it can be serialized. If your API call does not return any result, you can use `Void`.
 
 Following the steps below, you can create and customize your actions:
 * All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your service's path. You can optionally specify path parameters by enclosing them between `{`*curly braces*`}`.
