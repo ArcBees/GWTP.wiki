@@ -158,3 +158,6 @@ Using your services is probably the most straight-forward step:
             }
         });
         ```
+
+## Extension Points
+**Coming Soon**
