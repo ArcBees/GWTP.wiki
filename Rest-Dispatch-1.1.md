@@ -57,7 +57,7 @@ public class DispatchModule extends AbstractGinModule {
 ```
 
 The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
-* `xcsrfTokenHeaderName`: *Coming soon*
+* `xcsrfTokenHeaderName`: The header name used for X-CSRF protection. See [[XSRF Protection]]
 * `sessionAccessor`: See [[Session Accessor]]
 * `clientActionHandlerRegistry`: See [[Client Action Handlers]]
 * `exceptionHandler`: See [[Exception Handler]]
