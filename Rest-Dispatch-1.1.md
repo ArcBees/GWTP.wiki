@@ -79,7 +79,7 @@ You can create REST Services by following the steps below:
 In [[RPC Dispatch]], you needed to create custom implementations for every single action. In REST Dispatch, your service must directly return the `RestAction<?>` interface, and your action will be generated at compile-time. The generated result will be customized through annotations and parameters.
 
 Following the steps below, you can create and customize your actions:
-* All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your service's path. You can optionally specify path parameters by enclosing them between `{`**curly braces**`}`.
+* All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your service's path. You can optionally specify path parameters by enclosing them between `{`*curly braces*`}`.
 
 * The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. REST Dispatch currently supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`.
 
