@@ -8,6 +8,8 @@ We worked on the seamless integration of your presenter-based application with G
   bind(GoogleAnalyticsNavigationTracker.class).asEagerSingleton();
 ```
 
+IMPORTANT NOTE, If you install the default module, GoogleAnalytics.class will already be bound.
+
 The first line let's you bind the various google Analytics function to our implementation, this line can be avoided by installing the new [PortingV1#Added_a_DefaultModule default module] that we introduce with GWTP 0.6. The second line is where you bind your Google Analytics account to this application and the last line is where the tracker is actually instanciated alongside your application. As you can see, these three little lines will take care of everything and you'll even be able to go further by injecting the GoogleAnalytics interface wherever you need it, so you can easily track custom events right from your GWT code.
 
 ##Tracking events
