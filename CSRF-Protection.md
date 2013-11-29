@@ -1,5 +1,5 @@
 # Introduction
-GWTP comes with built-in protection against [XSRF attacks](http://goo.gl/TJFBw). To protect your application against XSRF attacks, as described in [Security for GWT Applications](http://www.gwtproject.org/articles/security_for_gwt_applications.html) you need only follow these simple steps
+GWTP comes with built-in protection against [CSRF attacks](http://goo.gl/TJFBw). To protect your application against CSRF attacks, as described in [Security for GWT Applications](http://www.gwtproject.org/articles/security_for_gwt_applications.html) you need only follow these simple steps
 
 # Setup
 You have to specify the name of the security cookie you want to use. Do this by binding a string constant annotated with @SecurityCookie both on the client and on the server and make sure the cookie is sent across your app.
@@ -16,7 +16,7 @@ Setup Guice to bind the same security cookie name in your `DispatchServletModule
 bindConstant().annotatedWith( SecurityCookie.class ).to("MYCOOKIE");
 ```
 ## Configuring your RPC Actions
-To protect an Action against XSRF attacks, extend the `ActionImpl` class like so:
+To protect an Action against CSRF attacks, extend the `ActionImpl` class like so:
 ```java
 public class MyAction extends ActionImpl<MyResult> {
     public MyAction() {
@@ -45,5 +45,5 @@ Note that you will have to make sure your application html file is not served as
 </static-files>
 ```
 
-## Not securing against XSRF attacks
-Some public actions do not have to be secured against XSRF attacks. For example, an action to establish a session, or to obtain the welcome message of your site. To indicate that such actions do not have to be secured against XSRF attacks your action isSecured method should return false. Alternatively you can extend UnsecuredActionImpl.
+## Not securing against CSRF attacks
+Some public actions do not have to be secured against CSRF attacks. For example, an action to establish a session, or to obtain the welcome message of your site. To indicate that such actions do not have to be secured against CSRF attacks your action isSecured method should return false. Alternatively you can extend UnsecuredActionImpl.
