@@ -36,7 +36,7 @@ Communication<br/>
 [[Client Action Handlers]]<br/>
 [[RPC-Dispatch]]<br/>
 [[CSRF Protection]]<br/>
-[[Exception Handler]]<sup><small>(coming soon)</small></sup><br/>
+[[Exception Handler]] <sup><small>(coming soon)</small></sup><br/>
 [[Rest-Dispatch]] <sup><small>(experimental)</small></sup>
 
 Advanced Features<br/>
