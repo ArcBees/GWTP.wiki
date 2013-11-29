@@ -1,3 +1,6 @@
+**This version of the REST dispatch is not yet released. There are a couple things that may change before the release.**
+***
+
 REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows your client code to send REST requests to any server through a syntax similar to the one being used by [[RPC Dispatch]].
 
 *Currently, only JSON serialization is supported!*
