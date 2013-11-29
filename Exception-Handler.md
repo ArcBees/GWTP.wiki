@@ -1,3 +1,3 @@
 Coming soon. See javadoc for more details until then.
 
-<sup><small>(experimental)</small></sup>
+http://arcbees.github.io/GWTP/javadoc/apidocs/com/gwtplatform/dispatch/client/ExceptionHandler.html
