@@ -45,7 +45,7 @@ The inherits for DispatchRest **needs** to be **before** the MvpWith* inherits
 You need to change `set-configuration-property` to `extend-configuration-property`
 
 ###Install the REST Dispatch module
-To ensure the REST Dispatch can work properly, you need to install the `RestDispatchAsyncModule` in your Gin module.
+To ensure the REST Dispatch can work properly, you need to install the `RestDispatchAsyncModule` in your Gin module as well as bind `RestApplicationPath` to your server API end-point.
 ```java
 public class DispatchModule extends AbstractGinModule {
     @Override
