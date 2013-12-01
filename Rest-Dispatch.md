@@ -16,7 +16,7 @@ To access the REST Dispatch classes, you need to add the following dependency to
 <dependency>
     <groupId>com.gwtplatform</groupId>
     <artifactId>gwtp-dispatch-rest</artifactId>
-    <version>1.0-RC-4</version>
+    <version>1.0.3</version>
     <scope>provided</scope>
 </dependency>
 ```
