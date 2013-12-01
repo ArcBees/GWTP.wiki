@@ -8,7 +8,7 @@ REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows y
 ##Reference
 The example snippets are taken from the [Car Store](https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore), a sample project used for integration tests within GWTP.
 
-The serialization depends on the [Errai Marshalling](https://docs.jboss.org/author/display/ERRAI/Marshalling) project. Whenever you create a DTO, you can use the Errai annotations to configure the serialization process!
+The serialization depends on the [gwt-jackson](https://github.com/nmorel/gwt-jackson) project. Whenever you create a DTO, you can use the [Jackson 2.0+ annotations](https://github.com/FasterXML/jackson-annotations) to configure the serialization process!
 
 ##Setup
 Setting up your application to use REST Dispatch requires a few steps:
