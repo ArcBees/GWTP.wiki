@@ -147,7 +147,7 @@ Registering handlers can be tightly integrated into the presenter. The handler t
 
 * Add `implements GlobalDataHandler` to the class.
 * Add the unimplemented methods from GlobalDataHandler.
-* Add `registerHandler(GlobalDataEvent.getType(), this);` to onBind.
+* Add `addRegisteredHandler(GlobalDataEvent.getType(), this);` to onBind.
 
 * Example of registering a `GlobalDataEvent`:
 ```java
