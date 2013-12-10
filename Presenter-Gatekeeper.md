@@ -42,3 +42,28 @@ Check the gatekeeper for access.
 
 ##@NoGatekeeper
 Anonymous access.
+
+##Gatekeeper on Method Level
+You can also use Gatekeeper on presenter method level. Here is an example for that: 
+```java
+public class ManufacturerPresenter extends Presenter<MyView, MyProxy>
+        implements ManufacturerUiHandlers, ActionBarEvent.ActionBarHandler {
+    @ProxyCodeSplit
+    @NameToken(NameTokens.manufacturer)
+    public interface MyProxy extends ProxyPlace<ManufacturerPresenter> {
+    }
+
+   private final MyGatekeeper gatekeeper;
+
+   @Inject
+   ManufacturerPresenter(MyGatekeeper gatekeeper) {
+      this.gatekeeper = gatekeeper;
+   }
+
+   // should be restricted
+   @Override
+   public void setRating(int value) { 
+      if(gatekeeper.canReveal()) { /* ... */ }
+   }
+}
+```
