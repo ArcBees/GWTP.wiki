@@ -80,7 +80,7 @@ public class ParentWidget extends ViewImpl implements HeaderPresenter.MyView {
     }
 }
 ```
-With UiBinder, we'll get rid of the reference to TwitterShareButton that is shared between the UiBinder and the view. This will allow us to remove the `ui:field` tag in the UiBinder:
+With GinUiBinder, we'll get rid of the reference to TwitterShareButton that is shared between the UiBinder and the view. This will allow us to remove the `ui:field` tag in the UiBinder:
 ```html
 <ui:UiBinder xmlns:ui='urn:ui:com.google.gwt.uibinder'
              xmlns:g='urn:import:com.google.gwt.user.client.ui'
