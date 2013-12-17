@@ -5,7 +5,7 @@ REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows y
 ##Reference
 The example snippets are taken from the [Car Store](https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore), a sample project used for integration tests within GWTP.
 
-The serialization depends on the [piriti](https://github.com/hpehl/piriti) project. Whenever you create a `Result` implementation, you can use the piriti annotations to configure the serialization process!
+The serialization depends on the [gwt-jackson](https://github.com/nmorel/gwt-jackson) project. Whenever you create a DTO, you can use the [Jackson 2 annotations](https://github.com/FasterXML/jackson-annotations) to configure the serialization process!
 
 ##Setup
 Setting up your application to use REST Dispatch requires a few steps:
@@ -16,13 +16,13 @@ To access the REST Dispatch classes, you need to add the following dependency to
 <dependency>
     <groupId>com.gwtplatform</groupId>
     <artifactId>gwtp-dispatch-rest</artifactId>
-    <version>1.0.3</version>
+    <version>1.1-SNAPSHOT</version>
     <scope>provided</scope>
 </dependency>
 ```
 
-###Add REST Dispatch to your .gwt.xml
-You need to add an inherits clause to your project's gwt.xml file
+###Add REST Dispatch to your GWT module
+You need to add an inherits clause to your project's **gwt.xml** file
 ```xml
 <inherits name="com.gwtplatform.dispatch.DispatchRest"/>
 ```
@@ -42,22 +42,22 @@ The inherits for DispatchRest **needs** to be **before** the MvpWith* inherits
 You need to change `set-configuration-property` to `extend-configuration-property`
 
 ###Install the REST Dispatch module
-To ensure the REST Dispatch can work properly, you need to install the `RestDispatchAsyncModule` in your Gin module.
+To ensure the REST Dispatch can work properly, you need to install the `RestDispatchAsyncModule` in your Gin module as well as bind `RestApplicationPath` to your server API end-point.
 ```java
 public class DispatchModule extends AbstractGinModule {
     @Override
     protected void configure() {
-        RestDispatchAsyncModule.Builder dispatchBuilder =
-                new RestDispatchAsyncModule.Builder().applicationPath("rest");
-        install(dispatchBuilder.build());    
+        RestDispatchAsyncModule.Builder dispatchBuilder = 
+                new RestDispatchAsyncModule.Builder();
+        install(dispatchBuilder.build());
+
+        bindConstant().annotatedWith(RestApplicationPath.class).to("/api/v1");   
     }
 }
 ```
 
 The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
-* `applicationPath`: The REST Dispatcher will prepend all your requests with this path before sending it to your server. *TODO update*
-* `xcsrfTokenHeaderName`: *Coming soon*
-* `sessionAccessor`: *Coming soon*
+* `xcsrfTokenHeaderName`: If CSRF protection is enabled, the header name used to transport your security token. Defaults to `X-CSRF-Token`. See [[CSRF Protection]]
 * `clientActionHandlerRegistry`: See [[Client Action Handlers]]
 * `exceptionHandler`: See [[Exception Handler]]
 
@@ -75,33 +75,33 @@ You can create REST Services by following the steps below:
 * You can annotate your service with `@Path`. All actions under this service will be prepended with this path. If you don't provide a path, the application path provided in your Gin module will be used as the root for this service.
 
 ####Actions
-In [[RPC Dispatch]], you needed to create custom implementations for every single action. In REST Dispatch, your service must directly return the `Action<? extends Result>` interface, and your action will be generated at compile-time. The generated result will be customized through annotations, parameters and the `Result` type.
+In [[RPC Dispatch]], you needed to create custom implementations for every single action. In REST Dispatch, your service must directly return the `RestAction<R>` interface and your action will be generated at compile-time. `R` is your result type and can be of any type, as long as it can be serialized. If your API call does not return any result, you can use `Void`.
 
 Following the steps below, you can create and customize your actions:
-* All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your service's path. You can optionally specify path parameters by enclosing them between `{`curly braces`}`.
+* All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your service's path. You can optionally specify path parameters by enclosing them between `{`*curly braces*`}`.
 
 * The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. REST Dispatch currently supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`.
 
 * For all the supported HTTP methods, you can use one or many of the following annotations:
     * The result is specified in the `Action`'s generic.
         ```java
-        Action<CarsResult> getCars();
+        Action<List<Car>> getCars();
         ```
-        This will deserialize the response and give you a `CarsResult` instance.
+        This will deserialize the response and give you a `List<Car>` instance.
     * You can specify specific header parameters via the `@HeaderParam` annotation.
         ```java
-        Action<CarsResult> getCars(@HeaderParam("Pragma") String pragma);
+        Action<List<Car>> getCars(@HeaderParam("Pragma") String pragma);
         ```
         This will send the Pragma header along with any value you specify at runtime.
     * You can add query parameters to your request URI via the `@QueryParam` annotation.
         ```java
-        Action<CarsResult> getCars(@QueryParam("start") int start,
+        Action<List<Car>> getCars(@QueryParam("start") int start,
                 @QueryParam("length") int length);
         ```
         This will create and send the request to a URI with the start and length parameters (`?start=3&length=25`).
     * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`.
         ```java
-        Action<CarResult> getCar(@PathParam("id") int id);
+        Action<Car> getCar(@PathParam("id") int id);
         ```
         This will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
 
@@ -114,7 +114,7 @@ Following the steps below, you can create and customize your actions:
         This will output the following request body: `username=admin&amp;password=s3cr3t`.
     * Or you can provide a single object without any annotation and it will be serialized and sent as your request body.
         ```java
-        Action<CarResult> saveCar(@PathParam("id") int id, Car car);
+        Action<Car> saveCar(@PathParam("id") int id, Car car);
         ```
         It must match the following rules to be considered your request body:
         + This parameter can be at any position.
@@ -135,25 +135,25 @@ Using your services is probably the most straight-forward step:
 
 2. Call the dispatcher `execute()` method by providing an action instance from your service and a custom callback. ie:
         ```java
-        dispatcher.execute(carId, carService.save(car), new AsyncCallback<CarResult>() {
+        dispatcher.execute(carId, carService.save(car), new AsyncCallback<Car>() {
             @Override
-            public void onSuccess(CarResult carResult) {
-                onCarSaved(carResult);
+            public void onSuccess(Car car) {
+                onCarSaved(car);
             }
         });
         ```
 
-    Additionally <sup>(1.1-SNAPSHOT)</sup>, you can retrieve the raw [Response](http://www.gwtproject.org/javadoc/latest/com/google/gwt/http/client/Response.html) object received from the server. To do so, use the `RestCallback` interface. It will force the `setResponse` method to be implemented. This method will be called before `onSuccess` and `onFailure`. Your service call would then look like:
+    Additionally, you can retrieve the raw [Response](http://www.gwtproject.org/javadoc/latest/com/google/gwt/http/client/Response.html) object received from the server. To do so, use `RestCallback` instead of `AsyncCallback`. It will force the `setResponse` method to be implemented. This method will be called before `onSuccess` and `onFailure`. Your service call would then look like:
         ```java
-        dispatcher.execute(carId, carService.save(car), new RestCallback<CarResult>() {
+        dispatcher.execute(carId, carService.save(car), new RestCallback<Car>() {
             @Override
             public void setResponse(Response response) {
                 logger.debug("Response received > "+ response.getStatusCode() + ": "+ response.getStatusText());
             }
 
             @Override
-            public void onSuccess(CarResult carResult) {
-                onCarSaved(carResult);
+            public void onSuccess(Car car) {
+                onCarSaved(car);
             }
         });
         ```
