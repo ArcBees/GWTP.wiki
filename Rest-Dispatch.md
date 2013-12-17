@@ -157,3 +157,6 @@ Using your services is probably the most straight-forward step:
             }
         });
         ```
+
+## Extension Points
+There are some extension points available through the dispatch code. You should not need them unless you have a very specific use case. If you do, feel free to browse the code: many classes are extendable and have protected methods that you can override to extend their functionality.
