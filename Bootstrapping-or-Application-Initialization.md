@@ -155,7 +155,7 @@ public class PreBootstrapperImpl implements PreBootstrapper {
 ##@ProxyCodeSplitBundle
 `ProviderBundle`'s are an advanced way to optimize [code splitting](http://code.google.com/webtoolkit/doc/latest/DevGuideCodeSplitting.html) in your application by bundling multiple presenters together. This can reduce round-trips with the server when using asynchronous presenters and may improve application performance.
 
-For instance, if your application has an admin section, a normal user won't have access to it. There's no reason to load this admin page it is needed. By using code splitting, we allow initial javascript payload reduction and decrease application load time making for a more enjoyable user experience. All you need to do is supply a string parameter to the `@ProxyCodeSplitBundle` annotation that identifies the bundle.
+For instance, if your application has an admin section, a normal user won't have access to it. There's no reason to load this admin page until it is needed. By using code splitting, we allow initial javascript payload reduction and decrease application load time making for a more enjoyable user experience. All you need to do is supply a string parameter to the `@ProxyCodeSplitBundle` annotation that identifies the bundle.
 
 * Example use of the @ProxyCodeSplitBundle annotation. Setup the bundle. 
 ```java
