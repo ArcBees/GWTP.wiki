@@ -85,36 +85,36 @@ Following the steps below, you can create and customize your actions:
 * For all the supported HTTP methods, you can use one or many of the following annotations:
     * The result is specified in the `Action`'s generic.
         ```java
-        Action<List<Car>> getCars();
+        RestAction<List<Car>> getCars();
         ```
         This will deserialize the response and give you a `List<Car>` instance.
     * You can specify specific header parameters via the `@HeaderParam` annotation.
         ```java
-        Action<List<Car>> getCars(@HeaderParam("Pragma") String pragma);
+        RestAction<List<Car>> getCars(@HeaderParam("Pragma") String pragma);
         ```
         This will send the Pragma header along with any value you specify at runtime.
     * You can add query parameters to your request URI via the `@QueryParam` annotation.
         ```java
-        Action<List<Car>> getCars(@QueryParam("start") int start,
+        RestAction<List<Car>> getCars(@QueryParam("start") int start,
                 @QueryParam("length") int length);
         ```
         This will create and send the request to a URI with the start and length parameters (`?start=3&length=25`).
     * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`.
         ```java
-        Action<Car> getCar(@PathParam("id") int id);
+        RestAction<Car> getCar(@PathParam("id") int id);
         ```
         This will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
 
 * Additionally, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
     * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be.
         ```java
-        Action<LoginResult> login(@FormParam("username") String username,
+        RestAction<LoginResult> login(@FormParam("username") String username,
                 @FormParam("password") String password);
         ```
         This will output the following request body: `username=admin&amp;password=s3cr3t`.
     * Or you can provide a single object without any annotation and it will be serialized and sent as your request body.
         ```java
-        Action<Car> saveCar(@PathParam("id") int id, Car car);
+        RestAction<Car> saveCar(@PathParam("id") int id, Car car);
         ```
         It must match the following rules to be considered your request body:
         + This parameter can be at any position.
