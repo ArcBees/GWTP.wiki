@@ -24,14 +24,14 @@ To access the REST Dispatch classes, you need to add the following dependency to
 ###Add REST Dispatch to your GWT module
 You need to add an inherits clause to your project's **gwt.xml** file
 ```xml
-<inherits name="com.gwtplatform.dispatch.DispatchRest"/>
+<inherits name="com.gwtplatform.dispatch.rest.DispatchRest"/>
 ```
 
 **Important Notes**
 * If you use `<inherits name="com.gwtplatform.mvp.MvpWithFormFactor" />` or `<inherits name="com.gwtplatform.mvp.MvpWithEntryPoint" />`
 The inherits for DispatchRest **needs** to be **before** the MvpWith* inherits
 ```xml
-<inherits name="com.gwtplatform.dispatch.DispatchRest"/>
+<inherits name="com.gwtplatform.dispatch.rest.DispatchRest"/>
 <inherits name="com.gwtplatform.mvp.MvpWithFormFactor" />
 ```
 * If you are using a generated GInjector using something like
