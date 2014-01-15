@@ -18,7 +18,7 @@ The provided options below have been available since `0.8-beta-1` release.
 #Boostrapping Configuration Options
 
 ##Extending the generated Ginjector
-The generated ginjector can extends already existing ginjector interface by adding .extensions property. 
+The generated ginjector can extend already existing ginjector interface by adding .extensions property. 
 ```xml
 <extend-configuration-property name="gin.ginjector.extensions" 
      value="com.gwtplatform.mvp.client.gin.MyGinjector"/>
