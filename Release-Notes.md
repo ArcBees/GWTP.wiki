@@ -1,5 +1,11 @@
 #Release Notes
 
+#Version 1.1.1 (01/21/2014)
+## REST Dispatcher
+- Fix mapper provider imports when there are no mappers (https://github.com/ArcBees/GWTP/pull/393)
+- Added support for @Consumes and absolute REST url (https://github.com/ArcBees/GWTP/pull/396)
+- Updated [gwt-jackson](https://github.com/nmorel/gwt-jackson) to 0.4.0
+
 #Version 1.1 (12/17/2013)
 ## REST Dispatcher
 **gwtp-dispatch-rest**
