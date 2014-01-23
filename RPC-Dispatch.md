@@ -141,15 +141,15 @@ public class ServerModule extends HandlerModule {
 ```
 
 ##Configuring the Dispatch Module on the Client
-Before you can start using the RPC Dispatcher you have to install an implementation of the Dispatcher in your client gin configuration. In most cases, the default DispatchAsyncModule (included in GWTP) will be sufficient to install in the ClientModule 
+Before you can start using the RPC Dispatcher you have to install an implementation of the Dispatcher in your client gin configuration. In most cases, the default RpcDispatchAsyncModule (included in GWTP) will be sufficient to install in the ClientModule 
 ```java
 public class ClientModule extends AbstractPresenterModule {
     @Override
     protected void configure() {
         install(new DefaultModule());
         install(new ApplicationModule());
-        install(new DispatchAsyncModule()); // Default DispatchAsyncModule
-
+        install(new RpcDispatchAsyncModule()); // Default DispatchAsyncModule
+        
         // DefaultPlaceManager Places
         bindConstant().annotatedWith(DefaultPlace.class).to(NameTokens.home);
         bindConstant().annotatedWith(ErrorPlace.class).to(NameTokens.home);
