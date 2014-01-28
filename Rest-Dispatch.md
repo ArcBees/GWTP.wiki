@@ -139,29 +139,29 @@ Using your services is probably the most straight-forward step:
     ```
 
 2. Call the dispatcher `execute()` method by providing an action instance from your service and a custom callback. ie:
-        ```java
-        dispatcher.execute(carId, carService.save(car), new AsyncCallback<Car>() {
-            @Override
-            public void onSuccess(Car car) {
-                onCarSaved(car);
-            }
-        });
-        ```
+    ```java
+    dispatcher.execute(carId, carService.save(car), new AsyncCallback<Car>() {
+        @Override
+        public void onSuccess(Car car) {
+               onCarSaved(car);
+        }
+    });
+    ```
 
     Additionally, you can retrieve the raw [Response](http://www.gwtproject.org/javadoc/latest/com/google/gwt/http/client/Response.html) object received from the server. To do so, use `RestCallback` instead of `AsyncCallback`. It will force the `setResponse` method to be implemented. This method will be called before `onSuccess` and `onFailure`. Your service call would then look like:
-        ```java
-        dispatcher.execute(carId, carService.save(car), new RestCallback<Car>() {
-            @Override
-            public void setResponse(Response response) {
-                logger.debug("Response received > "+ response.getStatusCode() + ": "+ response.getStatusText());
-            }
+    ```java
+    dispatcher.execute(carId, carService.save(car), new RestCallback<Car>() {
+        @Override
+        public void setResponse(Response response) {
+            logger.debug("Response received > "+ response.getStatusCode() + ": "+ response.getStatusText());
+        }
 
-            @Override
-            public void onSuccess(Car car) {
-                onCarSaved(car);
-            }
-        });
-        ```
+        @Override
+        public void onSuccess(Car car) {
+            onCarSaved(car);
+        }
+    });
+    ```
 
 ## Extension Points
 There are some extension points available through the dispatch code. You should not need them unless you have a very specific use case. If you do, feel free to browse the code: many classes are extendable and have protected methods that you can override to extend their functionality.
