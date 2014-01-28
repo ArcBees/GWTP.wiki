@@ -74,6 +74,7 @@ Within REST Dispatch, services are considered to be like *action factories*. The
 You can create REST Services by following the steps below:
 * All REST services must be interfaces and implement `RestService`.
 * You can annotate your service with `@Path`. All actions under this service will be prepended with this path. If you don't provide a path, the application path provided in your Gin module will be used as the root for this service.
+* All methods must return either `RestService` or `RestAction<R>` implementations.
 
 ####Actions
 In [[RPC Dispatch]], you needed to create custom implementations for every single action. In REST Dispatch, your service must directly return the `RestAction<R>` interface and your action will be generated at compile-time. `R` is your result type and can be of any type, as long as it can be serialized. If your API call does not return any result, you can use `Void`.
@@ -122,6 +123,9 @@ Following the steps below, you can create and customize your actions:
         + There must be only one request body (so *only one* parameter without annotations).
         + It must not be annotated by any of the previous annotations.
         + It must not be combined with any `@FormParam`.
+
+####Sub-Services
+If a service returns a `RestService` implementation, then this service will be generated as a sub-resource. Methods returning a service accept the same annotations than methods returning actions: they will be carried to the grand-(*grand-...*)child actions.
 
 ###Use your REST services
 Using your services is probably the most straight-forward step:
