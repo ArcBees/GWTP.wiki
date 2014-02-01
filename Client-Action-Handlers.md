@@ -68,7 +68,7 @@ public class FooRetrieveClientActionHandler extends AbstractClientActionHandler<
 
 ### Registering client action handlers
 
-To register a client action handler, extend the !DefaultClientActionHandlerRegistry and call register in the constructor.   Your handlers should be injected into the constructor of your registry.
+To register a client action handler, extend the `DefaultClientActionHandlerRegistry` and call register in the constructor.   Your handlers should be injected into the constructor of your registry.
   * Pass a handler object.  The code for the client action handler will be part of the initial download, and handler construction overhead will occur at application startup. 
   * Pass a handler Provider.  The code for the client action handler will be part of the initial download, and but the object constructor overhead will be delayed until the first time the client action handler is used.  
   * pass a handler !AsyncProvider. The code for this client action handler will be in a separate split point. This code wont be retrieved and the handler wont be constructed until the first time the client action handler is used.  
