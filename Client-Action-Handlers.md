@@ -71,7 +71,7 @@ public class FooRetrieveClientActionHandler extends AbstractClientActionHandler<
 To register a client action handler, extend the `DefaultClientActionHandlerRegistry` and call register in the constructor.   Your handlers should be injected into the constructor of your registry.
   * Pass a handler object.  The code for the client action handler will be part of the initial download, and handler construction overhead will occur at application startup. 
   * Pass a handler Provider.  The code for the client action handler will be part of the initial download, and but the object constructor overhead will be delayed until the first time the client action handler is used.  
-  * pass a handler !AsyncProvider. The code for this client action handler will be in a separate split point. This code wont be retrieved and the handler wont be constructed until the first time the client action handler is used.  
+  * Pass a handler `AsyncProvider`. The code for this client action handler will be in a separate split point. This code wont be retrieved and the handler wont be constructed until the first time the client action handler is used.  
 
 Below is an example of how to extend the ``DefaultClientActionHandlerRegistry``
 ```java
@@ -117,9 +117,9 @@ Note that you can supply as many ClientActionHandlers as needed to the construct
 
 
 ### Wiring up Gin to use your ClientActionHandlers
-Now we have everything we need. All that is left is to wire up Gin to use your ClientActionHandlerRegistry
+Now we have everything we need. All that is left is to wire up Gin to use your `ClientActionHandlerRegistry`
 
-To do this, you need to create a custom DispatchModule that uses your ClientActionHandlerRegistry. This is how you create such a module
+To do this, you create a custom DispatchModule that uses your ClientActionHandlerRegistry. This is how you create such a module:
 ```java
 public class ClientDispatchModule extends AbstractGinModule {
     @Override
@@ -149,9 +149,9 @@ public class ClientModule extends AbstractPresenterModule {
     }
 }
 ```
-Note that since our example is all about caching the result from the server, we must bind GWTP's cache interface to an implementation. We must also take great care to bind the cache in a Singleton, otherwise the Cache will be re-instantiated everytime the ClientActionHandler is executed and will thus not contain any cached results and the ClientActionHandler will always contact the server, making the caching completely useless.
+Note that since our example is all about caching the result from the server, we must bind GWTP's cache interface to an implementation. We must also take great care to bind the cache in a `Singleton`, otherwise the Cache will be re-instantiated every time the ClientActionHandler is executed and will thus not contain any cached results and the ClientActionHandler will always contact the server, making the caching completely useless.
 
-Congratulations, now, when you call the FooRetrieveAction, the ClientActionHandler will be called instead
+Congratulations! Now calling the `FooRetrieveAction` will call `ClientActionHandler` instead.
 
 
 ##Testing Presenters that use client action handlers
