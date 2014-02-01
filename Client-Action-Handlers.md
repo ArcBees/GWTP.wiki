@@ -5,14 +5,14 @@ Introduced in GWTP 0.5, client action handlers are a powerful way to extend the 
 
 Unlike "normal" action handlers which are run on the server, and receive requests over gwt-rpc, client action handlers are run on the client before the request is sent over the wire, and can provide a number of benefits :
   * The action can be modified before sending the action over gwt-rpc to the server.
-  * A result can be returned without contacting the server.
+  * A result can be returned without contacting the server (i.e. client cache).
   * The result can be modified or processed after it is returned from the server.
-  * The client action handler can take over and communicate directly with the server, possibly using a different mechanism than gwt-rpc.
+  * The client action handler can take over and communicate directly with the server, possibly using a different mechanism than GWT-RPC.
 
 #Client Action Handlers HOWTO
-Before you begin, make sure you have read and understood the [RPC-Dispatch](https://github.com/ArcBees/GWTP/wiki/RPC-Dispatch)
+Before you begin, make sure you have read and understand the [RPC-Dispatch](https://github.com/ArcBees/GWTP/wiki/RPC-Dispatch)
 
-In the following example we will implement a ClientActionHandler that caches the result on the client so that subsequent calls doesn't have to contact the server as long as the fetched object is in the cache. Note that once the ClientActionHandler is implemented, you use the dispatcher normally. The code below will automatically 'inject' your ClientActionHandler into the dispatch call.
+In the following example we will implement a ClientActionHandler that caches the result on the client so that subsequent calls don't have to contact the server as long as the fetched object is in the cache. Note that once the ClientActionHandler is implemented, you use the dispatcher normally. The code below will automatically 'inject' your ClientActionHandler into the dispatch call.
 
 ###Creating the ClientActionHandler
 The first thing we need to do is to create the actual ClientActionHandler. Think of this as a client-side version of a normal server-side ActionHandler. Once this ClientActionHandler is installed, this class will be called instead of the ActionHandler on the server.
