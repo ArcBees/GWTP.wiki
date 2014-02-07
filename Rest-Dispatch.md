@@ -57,14 +57,14 @@ public class DispatchModule extends AbstractGinModule {
 ```
 
 The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
-* `xsrfTokenHeaderName`: See [[XSRF Protection|Rest-Dispatch#wiki-xsrf-protection]].
-* `sessionAccessorType`: The class used to retrieve the value of your security cookie. Defaults to `DefaultSecurityCookieAccessor`.
-* `serialization`: The serialization implementation to use. Defaults to `JsonSerialization`.
-* `requestTimeout`: The number of milliseconds to wait for a request to complete before throwing an exception. Defaults to no timeout.
-* `clientActionHandlerRegistry`: See [[Client Action Handlers]]
-* `exceptionHandler`: See [[Exception Handler]]
 * `addGlobalHeaderParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]]
 * `addGlobalQueryParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]]
+* `clientActionHandlerRegistry`: See [[Client Action Handlers]]
+* `exceptionHandler`: See [[Exception Handler]]
+* `requestTimeout`: The number of milliseconds to wait for a request to complete before throwing an exception. Defaults to *no timeout (0)*.
+* `serialization`: The serialization implementation to use. Defaults to *JsonSerialization*.
+* `sessionAccessorType`: The class used to retrieve the value of your security cookie. Defaults to *DefaultSecurityCookieAccessor*.
+* `xsrfTokenHeaderName`: See [[XSRF Protection|Rest-Dispatch#wiki-xsrf-protection]].
 
 ## Use REST Dispatch
 REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is possible. When it comes to write services and actions, the REST Dispatch tries to reduce the amount of boilerplate required by doing code generation. The customization is done through interfaces and annotations. The REST specifics are configured by using [JSR 311 annotations](https://jsr311.java.net/nonav/releases/1.0/javax/ws/rs/package-summary.html).
@@ -162,8 +162,8 @@ Using your services is probably the most straight-forward step:
     });
     ```
 
-## XSRF Protection
-Rest-Dispatch offers a built-in way to secure your server calls from X-CSRF attacks through a security cookie. To enable XSRF protection, you must bind `@SecurityCookie` to the cookie name used to transport your security token.
+## CSRF Protection
+Rest-Dispatch offers a built-in way to secure your server calls from CSRF attacks through a security cookie. To enable CSRF protection, you must bind `@SecurityCookie` to the cookie name used to transport your security token.
 
 The second configurable option is *xsrfTokenHeaderName*. It allows you to change the header used to transport your security token. The default value is **X-CSRF-Token**.
 
@@ -189,7 +189,7 @@ public interface MyService extends RestService {
 ```
 will send add this header for every `getMe()` request sent to the server: `Protection-Token: value_stored_in_jsessionid`.
 
-You can also disable XSRF protection for specific actions or services by using `@NoXsrfHeader`. In the example above, all requests sent after calling `details()` will not include the XSRF protection header. This interface can be applied to services, sub-service methods and action methods.
+You can also disable CSRF protection for specific actions or services by using `@NoXsrfHeader`. In the example above, all requests sent after calling `details()` will not include the CSRF protection header. This interface can be applied to services, sub-service methods and action methods.
 
 You can read [[CSRF Protection]] for more details.
 
