@@ -172,7 +172,9 @@ For example
 protected GinModule extends AbstractGinModule {
     @Override
     protected void configure() {
-        install(new RestDispatchAsyncModuleBuilder().xsrfTokenHeaderName("Protection-Token").build());
+        install(new RestDispatchAsyncModuleBuilder()
+                .xsrfTokenHeaderName("Protection-Token")
+                .build());
         bindConstant().annotatedWith(SecurityCookie.class).to("JSESSIONID");
     }
 }
