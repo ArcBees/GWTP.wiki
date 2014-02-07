@@ -2,13 +2,16 @@
 
 #Version 1.2.0 (TBD)
 ## MVP
-* `PlaceRequest`, `TokenFormatter`, `ParameterTokenFormatter` and `RouteTokenFormatter` have moved from `com.gwtplatform.mvp.client.proxy` to `com.gwtplatform.mvp.shared.proxy` 
+* `PlaceRequest`, `TokenFormatter`, `ParameterTokenFormatter` and `RouteTokenFormatter` have moved from `com.gwtplatform.mvp.client.proxy` to `com.gwtplatform.mvp.shared.proxy`
 * Display a warning at compilation if there is a newer version of GWTP available
 * Allow "#!" as delimiter for crawlable route-like place tokens
 * Fixed a bug in encoding of query parameters in route-like place tokens
 * Fixed Analytics' logged URL when using
 * Enabled Analytics in Dev Mode
 * PresenterWidget methods are no longer final, making it easier to test
+- Added a `@NoXsrfHeader` annotation to disable CSRF protection on specific calls
+- Added a configuration property to change the request timeout to Rest-Dispatch
+- Added customization methods for global Query and Header parameters
 
 #Version 1.1.1 (01/21/2014)
 ## REST Dispatcher
