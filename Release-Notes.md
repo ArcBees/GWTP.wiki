@@ -2,7 +2,7 @@
 
 #Version 1.2.0 (TBD)
 ## MVP
-* `PlaceRequest` has moved from `com.gwtplatform.mvp.client.proxy` to `com.gwtplatform.mvp.shared.proxy` 
+* `PlaceRequest` and `TokenFormatter` have moved from `com.gwtplatform.mvp.client.proxy` to `com.gwtplatform.mvp.shared.proxy` 
 * Display a warning at compilation if there is a newer version of GWTP available
 * Allow "#!" as delimiter for crawlable route-like place tokens
 * Fixed a bug in encoding of query parameters in route-like place tokens
