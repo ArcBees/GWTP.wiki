@@ -34,7 +34,7 @@ The inherits for DispatchRest **needs** to be **before** the MvpWith* inherits
 <inherits name="com.gwtplatform.dispatch.rest.DispatchRest"/>
 <inherits name="com.gwtplatform.mvp.MvpWithFormFactor" />
 ```
-* If you are using a generated GInjector using something like
+* If you are using a generated GINjector and have something similar to
 ```xml
 <set-configuration-property name="gin.ginjector.modules"
                             value="com.gwtplatform.carstore.client.gin.SharedModule"/>
