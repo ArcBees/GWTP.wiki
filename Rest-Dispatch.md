@@ -214,7 +214,7 @@ public class SharedModule extends AbstractPresenterModule {
     }
 }
 ```
-would add the header `Pragma: Nocache` to all DELETE, POST and PUT requests and the query string `format=xml` to all GET requests.
+would configure the header `Pragma: Nocache` for all DELETE, POST and PUT requests and the query string `format=xml` for all GET requests.
 
 ## Extension Points
 There are some extension points available through the dispatch code. You should not need them unless you have a very specific use case. If you do, feel free to browse the code: many classes are extendable and have protected methods that you can override to extend their functionality.
