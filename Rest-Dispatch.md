@@ -85,27 +85,23 @@ Following the steps below, you can create and customize your actions:
 * The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. REST Dispatch currently supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`.
 
 * For all the supported HTTP methods, you can use one or many of the following annotations:
-    * The result is specified in the `Action`'s generic.
-        ```java
-        RestAction<List<Car>> getCars();
-        ```
-        This will deserialize the response and give you a `List<Car>` instance.
-    * You can specify specific header parameters via the `@HeaderParam` annotation.
-        ```java
-        RestAction<List<Car>> getCars(@HeaderParam("Pragma") String pragma);
-        ```
-        This will send the Pragma header along with any value you specify at runtime.
-    * You can add query parameters to your request URI via the `@QueryParam` annotation.
-        ```java
-        RestAction<List<Car>> getCars(@QueryParam("start") int start,
-                @QueryParam("length") int length);
-        ```
-        This will create and send the request to a URI with the start and length parameters (`?start=3&length=25`).
-    * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`.
-        ```java
-        RestAction<Car> getCar(@PathParam("id") int id);
-        ```
-        This will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
+    * The result is specified in the `Action`'s generic. The following example will deserialize the response and give you a `List<Car>` instance.
+    ```java
+    RestAction<List<Car>> getCars();
+    ```
+    * You can specify specific header parameters via the `@HeaderParam` annotation. The following example will send the Pragma header along with any value you specify at runtime.
+    ```java
+    RestAction<List<Car>> getCars(@HeaderParam("Pragma") String pragma);
+    ```
+    * You can add query parameters to your request URI via the `@QueryParam` annotation. The following example will create and send the request to a URI with the start and length parameters (`?start=3&length=25`).
+    ```java
+    RestAction<List<Car>> getCars(@QueryParam("start") int start,
+            @QueryParam("length") int length);
+    ```
+    * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`. The following example will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
+    ```java
+    RestAction<Car> getCar(@PathParam("id") int id);
+    ```
 
 * Additionally, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
     * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be.
