@@ -1,5 +1,9 @@
 #Release Notes
 
+#Version 1.2.0 (TBD)
+## MVP
+* `PlaceRequest` has moved from `com.gwtplatform.mvp.client.proxy` to `com.gwtplatform.mvp.shared.proxy` 
+
 #Version 1.1.1 (01/21/2014)
 ## REST Dispatcher
 - Fix mapper provider imports when there are no mappers (https://github.com/ArcBees/GWTP/pull/393)
