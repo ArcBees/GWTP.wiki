@@ -64,7 +64,7 @@ The `RestDispatchAsyncModule.Builder` can accept the following configuration pro
 * `requestTimeout`: The number of milliseconds to wait for a request to complete before throwing an exception. Defaults to *no timeout (0)*.
 * `serialization`: The serialization implementation to use. Defaults to *JsonSerialization*.
 * `sessionAccessorType`: The class used to retrieve the value of your security cookie. Defaults to *DefaultSecurityCookieAccessor*.
-* `xsrfTokenHeaderName`: See [[XSRF Protection|Rest-Dispatch#wiki-xsrf-protection]].
+* `xsrfTokenHeaderName`: See [[CSRF Protection|Rest-Dispatch#wiki-csrf-protection]].
 
 ## Use REST Dispatch
 REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is possible. When it comes to write services and actions, the REST Dispatch tries to reduce the amount of boilerplate required by doing code generation. The customization is done through interfaces and annotations. The REST specifics are configured by using [JSR 311 annotations](https://jsr311.java.net/nonav/releases/1.0/javax/ws/rs/package-summary.html).
