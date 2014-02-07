@@ -104,21 +104,20 @@ Following the steps below, you can create and customize your actions:
     ```
 
 * Additionally, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
-    * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be.
-        ```java
-        RestAction<LoginResult> login(@FormParam("username") String username,
-                @FormParam("password") String password);
-        ```
-        This will output the following request body: `username=admin&amp;password=s3cr3t`.
+    * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be. The following example will output this request body: `username=admin&amp;password=s3cr3t`.
+    ```java
+    RestAction<LoginResult> login(@FormParam("username") String username,
+            @FormParam("password") String password);
+    ```
     * Or you can provide a single object without any annotation and it will be serialized and sent as your request body.
-        ```java
-        RestAction<Car> saveCar(@PathParam("id") int id, Car car);
-        ```
         It must match the following rules to be considered your request body:
         + This parameter can be at any position.
         + There must be only one request body (so *only one* parameter without annotations).
         + It must not be annotated by any of the previous annotations.
         + It must not be combined with any `@FormParam`.
+    ```java
+    RestAction<Car> saveCar(@PathParam("id") int id, Car car);
+    ```
 
 ####Sub-Services
 If a service returns a `RestService` implementation, then this service will be generated as a sub-resource. Methods returning a service accept the same annotations than methods returning actions: they will be carried to the grand-(*grand-...*)child actions.
