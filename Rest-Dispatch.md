@@ -186,7 +186,7 @@ public interface MyService extends RestService {
     RestAction<Void> deleteMe();
 }
 ```
-will send add this header to every `getMe()` request sent to the server: `Protection-Token: value_stored_in_jsessionid`.
+will send add this header for every `getMe()` request sent to the server: `Protection-Token: value_stored_in_jsessionid`.
 
 You can also disable XSRF protection for specific actions or services by using `@NoXsrfHeader` (see `deleteMe()`). This interface can be applied to services, sub-service methods and action methods.
 
