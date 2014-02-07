@@ -181,18 +181,38 @@ public interface MyService extends RestService {
     @GET
     RestAction<MyPojo> getMe();
 
-    @DELETE
     @NoXsrfHeader
-    RestAction<Void> deleteMe();
+    DetailsService details();
 }
 ```
 will send add this header for every `getMe()` request sent to the server: `Protection-Token: value_stored_in_jsessionid`.
 
-You can also disable XSRF protection for specific actions or services by using `@NoXsrfHeader` (see `deleteMe()`). This interface can be applied to services, sub-service methods and action methods.
+You can also disable XSRF protection for specific actions or services by using `@NoXsrfHeader`. In the example above, all requests sent after calling `details()` will not include the XSRF protection header. This interface can be applied to services, sub-service methods and action methods.
 
 You can read [[CSRF Protection]] for more details.
 
 ## Global Parameters
+If you have header or query parameters you wish to add to every requests, you can save up on the boilerplate by configuring them through `RestDispatchAsyncModuleBuilder.addGlobalHeaderParam(String key)` and `RestDispatchAsyncModuleBuilder.addGlobalQueryParam(String key)`.
+
+The builder also makes it possible to specify to which HTTP methods the configured parameter should be attached.
+
+For example
+```java
+public class SharedModule extends AbstractPresenterModule {
+    @Override
+    protected void configure() {
+        install(new RestDispatchAsyncModuleBuilder()
+                .addGlobalHeaderParam("Pragma")
+                    .toHttpMethods(DELETE, POST, PUT)
+                    .withValue("NoCache")
+                .addGlobalQueryParam("format")
+                    .toHttpMethods(GET)
+                    .withValue("xml")
+                .build());
+    }
+}
+```
+would add the header `Pragma: Nocache` to all DELETE, POST and PUT requests and the query string `format=xml` to all GET requests.
 
 ## Extension Points
 There are some extension points available through the dispatch code. You should not need them unless you have a very specific use case. If you do, feel free to browse the code: many classes are extendable and have protected methods that you can override to extend their functionality.
