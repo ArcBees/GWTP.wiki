@@ -57,10 +57,14 @@ public class DispatchModule extends AbstractGinModule {
 ```
 
 The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
-* `xcsrfTokenHeaderName`: If CSRF protection is enabled, the header name used to transport your security token. Defaults to `X-CSRF-Token`. In order to be used, you also need to bind `@SecurityCookie`. See [[CSRF Protection]] for more details about CSRF protection.
-* `serialization`: The serialization implementation to use. Defaults to JsonSerialization.
+* `xsrfTokenHeaderName`: See [[XSRF Protection|Rest-Dispatch#wiki-xsrf-protection]].
+* `sessionAccessorType`: The class used to retrieve the value of your security cookie. Defaults to `DefaultSecurityCookieAccessor`.
+* `serialization`: The serialization implementation to use. Defaults to `JsonSerialization`.
+* `requestTimeout`: The number of milliseconds to wait for a request to complete before throwing an exception. Defaults to no timeout.
 * `clientActionHandlerRegistry`: See [[Client Action Handlers]]
 * `exceptionHandler`: See [[Exception Handler]]
+* `addGlobalHeaderParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]]
+* `addGlobalQueryParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]]
 
 ## Use REST Dispatch
 REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is possible. When it comes to write services and actions, the REST Dispatch tries to reduce the amount of boilerplate required by doing code generation. The customization is done through interfaces and annotations. The REST specifics are configured by using [JSR 311 annotations](https://jsr311.java.net/nonav/releases/1.0/javax/ws/rs/package-summary.html).
@@ -157,6 +161,38 @@ Using your services is probably the most straight-forward step:
         }
     });
     ```
+
+## XSRF Protection
+Rest-Dispatch offers a built-in way to secure your server calls from X-CSRF attacks through a security cookie. To enable XSRF protection, you must bind `@SecurityCookie` to the cookie name used to transport your security token.
+
+The second configurable option is *xsrfTokenHeaderName*. It allows you to change the header used to transport your security token. The default value is **X-CSRF-Token**.
+
+For example
+```java
+protected GinModule extends AbstractGinModule {
+    @Override
+    protected void configure() {
+        install(new RestDispatchAsyncModuleBuilder().xsrfTokenHeaderName("Protection-Token").build());
+        bindConstant().annotatedWith(SecurityCookie.class).to("JSESSIONID");
+    }
+}
+
+public interface MyService extends RestService {
+    @GET
+    RestAction<MyPojo> getMe();
+
+    @DELETE
+    @NoXsrfHeader
+    RestAction<Void> deleteMe();
+}
+```
+will send add this header to every `getMe()` request sent to the server: `Protection-Token: value_stored_in_jsessionid`.
+
+You can also disable XSRF protection for specific actions or services by using `@NoXsrfHeader` (see `deleteMe()`). This interface can be applied to services, sub-service methods and action methods.
+
+You can read [[CSRF Protection]] for more details.
+
+## Global Parameters
 
 ## Extension Points
 There are some extension points available through the dispatch code. You should not need them unless you have a very specific use case. If you do, feel free to browse the code: many classes are extendable and have protected methods that you can override to extend their functionality.
