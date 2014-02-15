@@ -56,6 +56,18 @@ public class DispatchModule extends AbstractGinModule {
 }
 ```
 
+### Installing with your own Ginjector
+When you are using your own Ginjector (not generated with GWTP), you need to have
+```
+@GinModules(value = {MyModule1.class, MyModule2.class}, properties = {"gin.ginjector.modules"})
+public interface MyGinjector extends Ginjector {
+    RestDispatch getRestDispatch();
+
+    /* Add your services extending RestService here */
+}
+```
+This will ensure that the GWTP gin modules are installed
+
 The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
 * `addGlobalHeaderParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]]
 * `addGlobalQueryParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]]
