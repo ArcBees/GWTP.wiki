@@ -41,6 +41,18 @@ The inherits for DispatchRest **needs** to be **before** the MvpWith* inherits
 ```
 You need to change `set-configuration-property` to `extend-configuration-property`
 
+### Installing with your own Ginjector
+When you are using your own Ginjector (not generated with GWTP), you need to have
+```
+@GinModules(value = {MyModule1.class, MyModule2.class}, properties = {"gin.ginjector.modules"})
+public interface MyGinjector extends Ginjector {
+    RestDispatch getRestDispatch();
+
+    /* Add your services extending RestService here */
+}
+```
+This will ensure that the GWTP gin modules are installed
+
 ###Install the REST Dispatch module
 To ensure the REST Dispatch can work properly, you need to install the `RestDispatchAsyncModule` in your Gin module as well as bind `RestApplicationPath` to your server API end-point.
 ```java
@@ -55,18 +67,6 @@ public class DispatchModule extends AbstractGinModule {
     }
 }
 ```
-
-### Installing with your own Ginjector
-When you are using your own Ginjector (not generated with GWTP), you need to have
-```
-@GinModules(value = {MyModule1.class, MyModule2.class}, properties = {"gin.ginjector.modules"})
-public interface MyGinjector extends Ginjector {
-    RestDispatch getRestDispatch();
-
-    /* Add your services extending RestService here */
-}
-```
-This will ensure that the GWTP gin modules are installed
 
 The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
 * `addGlobalHeaderParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]]
