@@ -11,6 +11,9 @@ A complete Model-View-Presenter framework to simplify your next GWT project.
 * [Join the GWT-Platform G+ Community](https://plus.google.com/communities/113139554133824081251) - See whats happening in the community.
 * [GWTP Google Group](https://groups.google.com/forum/?fromgroups#!forum/gwt-platform) - Ask for help here.
 
+##External contributions related to GWTP
+https://github.com/growbit
+
 ##News
 * 01/21/2014 - GWTP 1.1.1 was released
 * 12/17/2013 - GWTP 1.1 was released
@@ -18,10 +21,6 @@ A complete Model-View-Presenter framework to simplify your next GWT project.
 * 10/21/2013 - GWTP 1.0.2 was released
 * 08/12/2013 - GWTP 1.0.1 was released
 * 06/11/2013 - GWTP 1.0 was released
-* 04/13/2013 - GWTP 1.0-RC-3 was released
-* 02/22/2013 - GWTP 1.0-RC-2 was released
-* 01/30/2013 - GWTP 1.0-RC-1 was released
-* 02/01/2012 - GWTP 0.7 released with support for fancier tab with user-controlled data. 
 Get it from the download section or Maven central. See the Release Notes and the migration details.
 
 ##Downloads
