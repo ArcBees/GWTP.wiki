@@ -1,4 +1,4 @@
-#Version 1.2.0 (TBD)
+#Version 1.2.0 (03/05/2014)
 ## GWTP
 * Display a warning at compilation if there is a newer version of GWTP available
 
