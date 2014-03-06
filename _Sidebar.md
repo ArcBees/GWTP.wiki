@@ -9,7 +9,7 @@ Resources<br/>
 [[Maven Configuration]]<br/>
 [Javadocs](http://arcbees.github.com/GWTP/javadoc/apidocs/index.html)<br/>
 [[Migrating from v. 0.7 to 1.0]]<br/>
-
+[[Migrating from 1.1 to 1.2]]<br/>
 Basic features<br/>
 [[Project Creation]]<br/>
 [[Bootstrapping or Application Initialization]]<br/>
