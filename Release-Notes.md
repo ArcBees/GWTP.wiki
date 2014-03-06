@@ -4,7 +4,8 @@
 
 ## MVP
 * **This is not backward compatible.**. `PlaceRequest`, `TokenFormatter`, `ParameterTokenFormatter` and `RouteTokenFormatter` have moved from `com.gwtplatform.mvp.client.proxy` to `com.gwtplatform.mvp.shared.proxy`.
-* PresenterWidget methods are no longer final, making it easier to test* Allow "#!" as delimiter for crawlable route-like place tokens.
+* PresenterWidget methods are no longer final, making it easier to test
+* Allow "#!" as delimiter for crawlable route-like place tokens.
 * Fixed a bug in encoding of query parameters in route-like place tokens.
 * Fixed Analytics' logged URL when using.
 * Enabled Analytics in Dev Mode.
