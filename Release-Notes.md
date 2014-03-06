@@ -15,7 +15,6 @@
 * Added customization methods to the Gin Module Builder automatically add parameters on Query and Header fields.
 * Added a configuration method to the Gin Module Builder to set a date format for Query, Form and Header parameters.
 * Added a `@DateFormat` annotation to set the date format of specific fields in your service interface.
-* Added a configuration method to the Gin Module Builder to set the request timeout.
 * Fixed an issue with composition of service interface.
 
 #Version 1.1.1 (01/21/2014)
