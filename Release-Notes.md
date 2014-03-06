@@ -3,16 +3,20 @@
 * Display a warning at compilation if there is a newer version of GWTP available
 
 ## MVP
-* `PlaceRequest`, `TokenFormatter`, `ParameterTokenFormatter` and `RouteTokenFormatter` have moved from `com.gwtplatform.mvp.client.proxy` to `com.gwtplatform.mvp.shared.proxy`
-* PresenterWidget methods are no longer final, making it easier to test* Allow "#!" as delimiter for crawlable route-like place tokens
-* Fixed a bug in encoding of query parameters in route-like place tokens
-* Fixed Analytics' logged URL when using
-* Enabled Analytics in Dev Mode
+* **This is not backward compatible.**. `PlaceRequest`, `TokenFormatter`, `ParameterTokenFormatter` and `RouteTokenFormatter` have moved from `com.gwtplatform.mvp.client.proxy` to `com.gwtplatform.mvp.shared.proxy`.
+* PresenterWidget methods are no longer final, making it easier to test* Allow "#!" as delimiter for crawlable route-like place tokens.
+* Fixed a bug in encoding of query parameters in route-like place tokens.
+* Fixed Analytics' logged URL when using.
+* Enabled Analytics in Dev Mode.
 
 ## Rest Dispatcher
-- Added a `@NoXsrfHeader` annotation to disable CSRF protection on specific calls
-- Added a configuration property to change the request timeout to Rest-Dispatch
-- Added customization methods for global Query and Header parameters
+* Added a `@NoXsrfHeader` annotation to disable CSRF protection on specific calls.
+* Added a configuration property to change the request timeout to Rest-Dispatch.
+* Added customization methods to the Gin Module Builder automatically add parameters on Query and Header fields.
+* Added a configuration method to the Gin Module Builder to set a date format for Query, Form and Header parameters.
+* Added a `@DateFormat` annotation to set the date format of specific fields in your service interface.
+* Added a configuration method to the Gin Module Builder to set the request timeout.
+* Fixed an issue with composition of service interface.
 
 #Version 1.1.1 (01/21/2014)
 ## REST Dispatcher
