@@ -11,9 +11,10 @@
 
 ## Rest Dispatcher
 * Added a `@NoXsrfHeader` annotation to disable CSRF protection on specific calls.
-* Added a configuration property to change the request timeout to Rest-Dispatch.
-* Added customization methods to the Gin Module Builder automatically add parameters on Query and Header fields.
+* Added a configuration method to the Gin Module Builder to change the requests timeout.
+* Added a configuration methods to the Gin Module Builder to automatically add parameters.
 * Added a configuration method to the Gin Module Builder to set a date format for Query, Form and Header parameters.
+    * Parameters can be configured for specific HTTP calls (POST, GET, etc.)
 * Added a `@DateFormat` annotation to set the date format of specific fields in your service interface.
 * Fixed an issue with composition of service interface.
 
