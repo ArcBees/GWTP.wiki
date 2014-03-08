@@ -15,7 +15,7 @@ A complete Model-View-Presenter framework to simplify your next GWT project.
 https://github.com/growbit
 
 ##News
-* 03/06/2014 - GWTP 1.2 was released
+* 03/06/2014 - GWTP 1.2.1 was released
 * 01/21/2014 - GWTP 1.1.1 was released
 * 12/17/2013 - GWTP 1.1 was released
 * 11/16/2013 - GWTP 1.0.3 was released
