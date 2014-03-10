@@ -8,7 +8,7 @@ Before you begin, make sure you read [Google's specification](http://code.google
 <meta name="fragment" content="!">
 ```
 
-Once you've read the documentation, take a look at http://hplacedemo.appspot.com/ and try using `_escaped_fragment_` URLs (they may not work all the time since the application is not using !AppEngine "always on"). This application is the deployed version of [gwtp-hplace-sample](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-hplace).
+Once you've read the documentation, take a look at http://gwtp-sample-tab.appspot.com/ and try using `_escaped_fragment_` URLs (they may not work all the time since the application is not using a resident AppEngine instance). This application is the deployed version of [gwtp-sample-tab](https://github.com/ArcBees/GWTP-Samples/tree/master/gwtp-samples/gwtp-sample-tab).
 
 ##Crawl service
 In order to make your app crawlable by a search engine you will first need a service that is able to render your page, running any javascript it contains. GWTP makes it trivial to setup such a service on !AppEngine using the `gwtp-crawler-service` project. Once the service is setup it should respond to requests of that form:
