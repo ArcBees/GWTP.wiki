@@ -77,7 +77,7 @@ public class HeaderView extends ViewWithUiHandlers<HeaderUiHandlers> implements 
 ```
 
 ##UiBinder
-```java
+```xml
 <ui:UiBinder xmlns:ui='urn:ui:com.google.gwt.uibinder'
              xmlns:g='urn:import:com.google.gwt.user.client.ui'>
     <ui:style>
