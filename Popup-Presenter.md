@@ -33,7 +33,8 @@ public class InfoPopupPresenterWidget extends PresenterWidget<InfoPopupPresenter
     }
 
     @Inject
-    public InfoPopupPresenterWidget(final EventBus eventBus, final MyView view) {
+    InfoPopupPresenterWidget(EventBus eventBus, 
+                             MyView view) {
         super(eventBus, view);
     }
 }
@@ -48,7 +49,7 @@ public class InfoPopupView extends PopupViewImpl implements InfoPopupPresenterWi
     }
 
     @Inject
-    public InfoPopupView(Binder uiBinder, EventBus eventBus) {
+    InfoPopupView(Binder uiBinder, EventBus eventBus) {
         super(eventBus);
         
         initWidget(uiBinder.createAndBindUi(this));
@@ -58,7 +59,6 @@ public class InfoPopupView extends PopupViewImpl implements InfoPopupPresenterWi
 
 ##UiBinder
 ```xml
-<!DOCTYPE ui:UiBinder SYSTEM "http://dl.google.com/gwt/DTD/xhtml.ent">
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" xmlns:g="urn:import:com.google.gwt.user.client.ui">
     <ui:style>
         .popup {
