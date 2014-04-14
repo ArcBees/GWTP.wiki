@@ -35,7 +35,7 @@ public class RevealDefaultLinkColumnEvent extends GwtEvent<RevealDefaultLinkColu
   }
 
   public static void fire(HasEventBus source) {
-    source.fire(new RevealDefaultLinkColumnEvent());  
+    source.fireEvent(new RevealDefaultLinkColumnEvent());  
   }  
 
   public RevealDefaultLinkColumnEvent() {
