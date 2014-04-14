@@ -58,7 +58,7 @@ public class HeaderView extends ViewWithUiHandlers<HeaderUiHandlers> implements 
     SimplePanel login;
 
     @Inject
-    public HeaderView(final Binder binder) {
+    public HeaderView(Binder binder) {
         initWidget(binder.createAndBindUi(this));
     }
     
