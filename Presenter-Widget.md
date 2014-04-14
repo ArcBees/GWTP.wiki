@@ -24,7 +24,7 @@ public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> imp
     private final LoginPresenter loginPresenter;
     
     @Inject
-    public HeaderPresenter(EventBus eventBus, 
+    HeaderPresenter(EventBus eventBus, 
                            MyView view, 
                            LoginPresenter loginPresenter) {
         super(eventBus, view);
@@ -58,7 +58,7 @@ public class HeaderView extends ViewWithUiHandlers<HeaderUiHandlers> implements 
     SimplePanel login;
 
     @Inject
-    public HeaderView(Binder binder) {
+    HeaderView(Binder binder) {
         initWidget(binder.createAndBindUi(this));
     }
     
