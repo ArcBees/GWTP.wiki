@@ -9,7 +9,7 @@ The nested or layout presenters direct the application layout as in the header, 
 * Layout presenters initialize the slot by using the @ContentSlot annotation. 
 ```java
 @ContentSlot
-public static final Type<RevealContentHandler<?>> TYPE_SetMainContent = new Type<RevealContentHandler<?>>();
+public static final Type<RevealContentHandler<?>> SLOT_MAIN_CONTENT = new Type<RevealContentHandler<?>>();
 ```
 
 * See how it is used [here](https://github.com/ArcBees/ArcBees-tools/blob/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/client/application/ApplicationPresenter.java).
