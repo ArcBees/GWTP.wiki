@@ -24,7 +24,9 @@ public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> imp
     private final LoginPresenter loginPresenter;
     
     @Inject
-    public HeaderPresenter(final EventBus eventBus, final MyView view, final LoginPresenter loginPresenter) {
+    public HeaderPresenter(EventBus eventBus, 
+                           MyView view, 
+                           LoginPresenter loginPresenter) {
         super(eventBus, view);
         
         this.loginPresenter = loginPresenter;
