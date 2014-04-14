@@ -51,7 +51,7 @@ public class HeaderPresenter extends PresenterWidget<HeaderPresenter.MyView> imp
 ##View
 ```java
 public class HeaderView extends ViewWithUiHandlers<HeaderUiHandlers> implements HeaderPresenter.MyView {
-    public interface Binder extends UiBinder<HTMLPanel, HeaderView> {
+    interface Binder extends UiBinder<HTMLPanel, HeaderView> {
     }
     
     @UiField
