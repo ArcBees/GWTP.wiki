@@ -24,10 +24,12 @@ A view is considered to be a place or page in which a user can go in the applica
 ```java
 // HomePageView.java
 package com.arcbees.project.client.application.home;
-import com.arcbees.core.client.mvp.ViewImpl;
+
+import javax.inject.Inject;
+
 import com.google.gwt.uibinder.client.UiBinder;
 import com.google.gwt.user.client.ui.Widget;
-import com.google.inject.Inject;
+import com.gwtplatform.mvp.client.ViewImpl;
 
 public class HomePageView extends ViewImpl implements HomePagePresenter.MyView {
     interface Binder extends UiBinder<Widget, HomePageView> {
