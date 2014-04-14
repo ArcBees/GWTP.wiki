@@ -63,9 +63,12 @@ This describes how to setup a PlaceRequest with URL Parameters and then navigate
 private final PlaceManager placeManager;
 
 @Inject
-public HomePagePresenter(final EventBus eventBus, final MyView view, final MyProxy proxy,
-        final DispatchAsync dispatcher, final PlaceManager placeManager) {
+HomePagePresenter(EventBus eventBus, 
+                  MyView view, MyProxy proxy,
+                  RestDispatchAsync dispatcher, 
+                  PlaceManager placeManager) {
     super(eventBus, view, proxy, ApplicationPresenter.TYPE_SetMainContent);
+
     this.dispatcher = dispatcher;
     this.placeManager = placeManager;
 }
