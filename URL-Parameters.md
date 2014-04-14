@@ -65,7 +65,7 @@ private final PlaceManager placeManager;
 @Inject
 HomePagePresenter(EventBus eventBus, 
                   MyView view, MyProxy proxy,
-                  RestDispatchAsync dispatcher, 
+                  RestDispatch dispatcher, 
                   PlaceManager placeManager) {
     super(eventBus, view, proxy, ApplicationPresenter.TYPE_SetMainContent);
 
