@@ -38,7 +38,9 @@ public class UserProfilePresenter extends Presenter<UserProfilePresenter.MyView,
   }
 
   @Inject
-  ExamplePresenter(final EventBus eventBus, final MyView view, final MyProxy proxy) {
+  ExamplePresenter(EventBus eventBus, 
+                   MyView view, 
+                   MyProxy proxy) {
     super(eventBus, view, proxy);
     getView().setUiHandlers(this);
   }
