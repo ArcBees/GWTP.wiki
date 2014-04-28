@@ -58,25 +58,6 @@ import com.google.gwt.event.shared.HasHandlers;
 import com.google.web.bindery.event.shared.HandlerRegistration;
 
 public class GlobalDataEvent extends GwtEvent<GlobalDataEvent.GlobalDataHandler> {
-    private String data;
-    
-    protected GlobalDataEvent() {
-        // Possibly for serialization.
-    }
-    
-    public GlobalDataEvent(String data) {
-        this.data = data;
-    }
-
-    public static void fire(HasHandlers source, String data) {
-        GlobalDataEvent eventInstance = new GlobalDataEvent(data);
-        source.fireEvent(eventInstance);
-    }
-
-    public static void fire(HasHandlers source, GlobalDataEvent eventInstance) {
-        source.fireEvent(eventInstance);
-    }
-
     public interface HasGlobalDataHandlers extends HasHandlers {
         HandlerRegistration addGlobalHandler(GlobalDataHandler handler);
     }
@@ -84,8 +65,21 @@ public class GlobalDataEvent extends GwtEvent<GlobalDataEvent.GlobalDataHandler>
     public interface GlobalDataHandler extends EventHandler {
         public void onGlobalEvent(GlobalDataEvent event);
     }
+    public static void fire(HasHandlers source, String data) {
+        source.fireEvent(new GlobalDataEvent(data));
+    }
+
+    public static void fire(HasHandlers source, GlobalDataEvent eventInstance) {
+        source.fireEvent(eventInstance);
+    }
 
     private static final Type<GlobalDataHandler> TYPE = new Type<GlobalDataHandler>();
+    
+    private String data;
+    
+    public GlobalDataEvent(String data) {
+        this.data = data;
+    }
 
     public static Type<GlobalDataHandler> getType() {
         return TYPE;
@@ -96,13 +90,13 @@ public class GlobalDataEvent extends GwtEvent<GlobalDataEvent.GlobalDataHandler>
         return TYPE;
     }
 
+    public String getData() {
+        return this.data;
+    }
+
     @Override
     protected void dispatch(GlobalDataHandler handler) {
         handler.onGlobalEvent(this);
-    }
-    
-    public String getData() {
-        return this.data;
     }
 }
 ```
@@ -117,13 +111,13 @@ Setting the source on fireEvent with your own objects.
 
 * Example of sending the source of the event with the event:
 ```java
-public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventBus {
+public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasHandlers {
   @Inject
   private static EventBus eventBus;
 
   @Override
   public void onFailure(Throwable caught) {
-    ShowMessageEvent.fire(this, "Oops! Something went wrong!");
+      ShowMessageEvent.fire(this, "Oops! Something went wrong!");
   }
 
   @Override
@@ -133,7 +127,7 @@ public abstract class MyCustomCallback<T> implements AsyncCallback<T>, HasEventB
 }
 ```
 
-`HasEventBus` here is important and also the static injection of the eventBus on your custom object.
+`HasHandlers` here is important and also the static injection of the eventBus on your custom object.
 
 ##RegisterHandler in Presenters
 
@@ -151,9 +145,8 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
     }
 
     @ContentSlot
-    public static final Type<RevealContentHandler<?>> TYPE_SetMainContent = new Type<RevealContentHandler<?>>();
-
-    public static final Object TYPE_HeaderPresenter = new Object();
+    static final Type<RevealContentHandler<?>> TYPE_SetMainContent = new Type<RevealContentHandler<?>>();
+    static final Object TYPE_HeaderPresenter = new Object();
 
     private final HeaderPresenter headerPresenter;
 
@@ -162,10 +155,15 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
     }
 
     @Inject
-    public ApplicationPresenter(EventBus eventBus, MyView view, MyProxy proxy, HeaderPresenter headerPresenter) {
+    ApplicationPresenter(EventBus eventBus, MyView view, MyProxy proxy, HeaderPresenter headerPresenter) {
         super(eventBus, view, proxy, RevealType.Root);
 
         this.headerPresenter = headerPresenter;
+    }
+
+    @Override
+    public void onGlobalEvent(GlobalDataEvent event) {
+        Window.alert("Global Event fired");
     }
 
     @Override
@@ -175,11 +173,6 @@ public class ApplicationPresenter extends Presenter<ApplicationPresenter.MyView,
         setInSlot(TYPE_HeaderPresenter, headerPresenter);
         
         addRegisteredHandler(GlobalDataEvent.getType(), this);
-    }
-
-    @Override
-    public void onGlobalEvent(GlobalDataEvent event) {
-        Window.alert("Global Event fired");
     }
 }
 ```
@@ -219,7 +212,7 @@ public class ArchetypeObserver {
   private final EventBus eventBus;
 
   @Inject
-  public ArchetypeObserver(@Named("ArchetypeEventBus") final EventBus eventBus) {
+  ArchetypeObserver(@Named("ArchetypeEventBus") EventBus eventBus) {
     this.eventBus = eventBus;
   }
 
@@ -247,7 +240,7 @@ public class EventsModule extends AbstractPresenterModule {
   @Override
   protected void configure() {
     bind(ArchetypeObserver.class).in(Singleton.class);
-    bind(EventBus.class).annotatedWith(Names.named("ArchetypeEventBus")).to(SimpleEventBus.class).in(Singleton.class);
+   bind(EventBus.class).annotatedWith(Names.named("ArchetypeEventBus")).to(SimpleEventBus.class).in(Singleton.class);
   }
 }
 ```
@@ -256,7 +249,7 @@ public class EventsModule extends AbstractPresenterModule {
 ```java
 public class ArchetypeDisplayEvent extends GwtEvent<ArchetypeDisplayEvent.DisplayArchetypeHandler> {
   public interface DisplayArchetypeHandler extends EventHandler {
-    void onDisplay(ArchetypeDisplayEvent event);
+      void onDisplay(ArchetypeDisplayEvent event);
   }
 
   private static final Type<DisplayArchetypeHandler> TYPE = new Type<DisplayArchetypeHandler>();
@@ -295,7 +288,7 @@ public class ArchetypeListPresenter extends PresenterWidget<ArchetypeListPresent
 
   // Inject the Observer
   @Inject
-  public ArchetypeListPresenter(EventBus eventBus, MyView view, ArchetypeObserver archetypeObserver,
+  ArchetypeListPresenter(EventBus eventBus, MyView view, ArchetypeObserver archetypeObserver,
       LoginPresenter loginPresenter, ArchetypeJsoDao archetypeJsoDao) {
     super(eventBus, view);
     
@@ -328,7 +321,7 @@ public class ArchetypeDisplayPresenter extends PresenterWidget<ArchetypeDisplayP
 
   // Inject the Observer
   @Inject
-  public ArchetypeDisplayPresenter(EventBus eventBus, MyView view, ArchetypeObserver archetypeObserver,
+  ArchetypeDisplayPresenter(EventBus eventBus, MyView view, ArchetypeObserver archetypeObserver,
       LoginPresenter loginPresenter, final ArchetypeJsoDao archetypeJsoDao) {
     super(eventBus, view);
 
