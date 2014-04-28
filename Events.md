@@ -11,8 +11,7 @@ import com.google.web.bindery.event.shared.HandlerRegistration;
 
 public class GlobalEvent extends GwtEvent<GlobalEvent.GlobalHandler> {
     public static void fire(HasHandlers source) {
-        GlobalEvent eventInstance = new GlobalEvent();
-        source.fireEvent(eventInstance);
+        source.fireEvent(new GlobalEvent());
     }
 
     public static void fire(HasHandlers source, GlobalEvent eventInstance) {
