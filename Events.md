@@ -10,10 +10,6 @@ import com.google.gwt.event.shared.HasHandlers;
 import com.google.web.bindery.event.shared.HandlerRegistration;
 
 public class GlobalEvent extends GwtEvent<GlobalEvent.GlobalHandler> {
-    protected GlobalEvent() {
-        // Possibly for serialization.
-    }
-
     public static void fire(HasHandlers source) {
         GlobalEvent eventInstance = new GlobalEvent();
         source.fireEvent(eventInstance);
