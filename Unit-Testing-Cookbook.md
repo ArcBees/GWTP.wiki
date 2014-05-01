@@ -189,5 +189,77 @@ public void onBind_anytime_setsHeaderPresenterInSlot(HeaderPresenter headerPrese
 ##Testing that a factory-built PresenterWidget is added to a slot
 Coming Soon
 
-##Subbing RestyGWT Service response
-Coming Soon
+##Stubbing Async service response
+Asynchronous service calls (ie: REST, RPC) are common in web applications, but running your tests agains't a server is not ideal. Using Mockito, we can simulate calls and invoke the callback to test the behaviour of the `onSuccess` and `onFailure` methods. We first need to create the Stubber :
+```
+public class AsyncStubber {
+    public static <T, C extends AsyncCallback> Stubber callSuccessWith(final T data) {
+        return Mockito.doAnswer(new Answer<T>() {
+            @Override
+            @SuppressWarnings("unchecked")
+            public T answer(InvocationOnMock invocationOnMock) throws Throwable {
+                final Object[] args = invocationOnMock.getArguments();
+                ((C) args[args.length - 1]).onSuccess(data);
+                return null;
+            }
+        });
+    }
+
+    public static <C extends AsyncCallback> Stubber callFailureWith(final Throwable caught) {
+        return Mockito.doAnswer(new Answer<Throwable>() {
+            @Override
+            @SuppressWarnings("unchecked")
+            public Throwable answer(InvocationOnMock invocationOnMock) throws Throwable {
+                final Object[] args = invocationOnMock.getArguments();
+                ((C) args[args.length - 1]).onFailure(caught);
+                return null;
+            }
+        });
+    }
+}
+```
+
+Then let's say we have this service interface and this presenter :
+```
+public interface AppleServiceAsync {
+    void getApples(AsyncCallback<List<Apple>> callback);
+}
+
+public class ApplesPresenter extends PresenterWidget<ApplesPresenter.MyView> {
+    // ...
+    @Override
+    protected void onReveal() {
+        appleService.getApples(new AsyncCallback<List<Apple>>() {
+        @Override
+        public void onFailure(Throwable caught) {
+        // ...
+        }
+        
+        @Override
+        public void onSuccess(List<Apple> apples) {
+            getView().displayApples(apples);
+        }
+    }
+    // ...
+}
+```
+
+We can use our AsyncStubber like this :
+```
+@Test
+public void getApples_success_displaysApples(ApplesPresenter applesPresenter,
+                                             AppleServiceAsync appleService,
+                                             ApplesPresenter.MyView view) {
+    // given
+    List<Apple> apples = createSomeApples();
+    AsyncStubber.callSuccessWith(apples)
+                    .when(appleService)
+                    .getApples((AsyncCallback) any());
+
+    // when
+    applesPresenter.onReveal();
+
+    // then
+    verify(view).displayApples(apples);
+}
+```
