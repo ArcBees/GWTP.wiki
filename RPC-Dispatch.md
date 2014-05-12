@@ -17,6 +17,55 @@ Setting up the dispatching requires a few parts:
 ###More Action and Result Examples
 * [Action & Result Examples](https://github.com/ArcBees/ArcBees-tools/tree/master/archetypes/gwtp-appengine-objectify/src/main/java/com/arcbees/project/shared/dispatch)
 
+## Using RPC Dispatch with Guice
+First of, you can start by reading Guice's [Getting Started](https://code.google.com/p/google-guice/wiki/GettingStarted) guide if you're unfamiliar with it.
+
+Basice Guice setup with web.xml
+```
+    <listener>
+        <listener-class>some.project.server.guice.GuiceServletConfig</listener-class>
+    </listener>
+
+    <filter>
+        <filter-name>guiceFilter</filter-name>
+        <filter-class>com.google.inject.servlet.GuiceFilter</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>guiceFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+```
+
+GuiceServletConfig
+```
+package some.project.server.guice;
+
+import com.google.inject.Guice;
+import com.google.inject.Injector;
+import com.google.inject.servlet.GuiceServletContextListener;
+
+public class GuiceServletConfig extends GuiceServletContextListener {
+    @Override
+    protected Injector getInjector() {
+        return Guice.createInjector(..., new DispatchServletModule());
+    }
+}
+```
+
+Then you need to either create this class or at the *serve* call to your existing ServletModule
+```
+public class DispatchServletModule extends ServletModule {
+    @Override
+    public void configureServlets() {
+        serve("/" + ActionImpl.DEFAULT_SERVICE_NAME + "*").with(DispatchServiceImpl.class);
+    }
+}
+```
+
+## Using RPC Dispatch with Spring
+*Coming soon*
+
 ##Client Request
 * Setting up the client request requires that the `DispatchAsync` be available which is injected in the constructor. 
 * In this example `AsyncCallbackImpl<T>` implements `AsyncCallback<T>`. Both can be used. The advantage of using `AsyncCallbackImpl<T>` allows the application to globally catch onFailures. See more below.
