@@ -27,33 +27,28 @@ install(new UniversalAnalyticsModule.Builder("UA-XXXXXX-X").autoCreate(false).bu
 Then in your bootstrapper call:
 
 ```
-analytics.create().go()
+analytics.create();
 ```
 
-You can add options between create() and go() for example if you want analytics to work from your dev box try:
+You can chain options after create() for example if you want analytics to work from your dev box try:
 
 ```
-analytics.create().cookieDomain('none').go()
+analytics.create().cookieDomain('none');
 ```
 
 # Using Universal Analytics
 
-Universal Analytics uses a variation on the builder pattern
-The basic call pattern is command(), option()..., go();
-
-eg:
-
 ```
-analytics.sendPageView().go(); //sends a pageview
-analytics.sendPageView().documentPath("/foo").go(); //send a pageview with path /foo
+analytics.sendPageView(); //sends a pageview
+analytics.sendPageView().documentPath("/foo"); //send a pageview with path /foo
 ```
  
 
-If you need to know when the hit is complete you can use a hit callback in the go command.
+If you need to know when the hit is complete you can add a hit callback.
 You might want to do this if you need to track something before loading a new page.
 
 ```
-analytics.sendPageView().go(new HitCallback() {
+analytics.sendPageView().addHitCallback(new HitCallback() {
    @Override
    void onCallback() {
       //Do something after tracking is done.
@@ -66,11 +61,11 @@ analytics.sendPageView().go(new HitCallback() {
 To set options for all following analytics calls use:
 
 ```
-analytics.setGlobalSettings()...go();
+analytics.setGlobalSettings()...;
 ```
 
 eg if you want ips to be anonymized
 
 ```
-analytics.setGlobalSettings().general().anonymizeIp(true).go();
+analytics.setGlobalSettings().general().anonymizeIp(true);
 ```
