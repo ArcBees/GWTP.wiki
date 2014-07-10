@@ -21,7 +21,7 @@ This will setup universal analytics automatically with a page tracker.
 If you want to manually setup Universal Analytics use:
 
 ```
-install(new UniversalAnalyticsModule.Builder("UA-XXXXXX-X").build());
+install(new UniversalAnalyticsModule.Builder("UA-XXXXXX-X").autoCreate(false).build());
 ```
 
 Then in your bootstrapper call:
