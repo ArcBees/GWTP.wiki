@@ -13,7 +13,7 @@ install(new GoogleAnalyticsModule.Builder("UA-XXXXXX-X").build());
 ## Installing Universal Analytics
 
 ```
-install(new UniversalAnalyticsModule.Builder("UA-52657269-1").build());
+install(new UniversalAnalyticsModule.Builder("UA-XXXXXX-X").build());
 ```
 
 This will setup universal analytics automatically with a page tracker.
@@ -21,7 +21,7 @@ This will setup universal analytics automatically with a page tracker.
 If you want to manually setup Universal Analytics use:
 
 ```
-install(new UniversalAnalyticsModule.Builder("UA-52657269-1").build());
+install(new UniversalAnalyticsModule.Builder("UA-XXXXXX-X").build());
 ```
 
 Then in your bootstrapper call:
