@@ -61,4 +61,16 @@ analytics.sendPageView().go(new HitCallback() {
 });
 ```
 
+## Setting global Options
 
+To set options for all following analytics calls use:
+
+```
+analytics.setGlobalSettings()...go();
+```
+
+eg if you want ips to be anonymized
+
+```
+analytics.setGlobalSettings().general().anonymizeIp(true).go();
+```
