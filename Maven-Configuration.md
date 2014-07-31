@@ -24,7 +24,7 @@ To enable GWTP in your pom.xml, add the dependencies below. For more information
 * Properties:
 ```xml
 <properties>
-    <gwtp.version>1.0.1</gwtp.version>
+    <gwtp.version>1.2.1</gwtp.version>
 </properties>
 ```
 
@@ -84,7 +84,7 @@ Snapshots of the current version are regularly deployed. If you want to experime
 * Here's how you use the snapshot dependencies. Get the lastest snapshot version from [here](https://github.com/ArcBees/GWTP).
 ```xml
 <properties>
-    <gwtp.version>1.0-RC-4-SNAPSHOT</gwtp.version>
+    <gwtp.version>1.3-SNAPSHOT</gwtp.version>
 </properties>
 
 <repositories>
@@ -138,13 +138,13 @@ Setting up the GWT Maven plugin can be done using the configuration described be
 * GWT properties needed for configuration
 ```xml
 <properties>
-    <gwt.version>2.5.1</gwt.version>
+    <gwt.version>2.6.1</gwt.version>
     <gwt.style>OBF</gwt.style>
-    <gwt-maven-plugin.version>2.5.1</gwt-maven-plugin.version>
+    <gwt-maven-plugin.version>2.6.1</gwt-maven-plugin.version>
     <webappDirectory>${project.build.directory}/${project.build.finalName}</webappDirectory>
 
     <!-- When using Google App Engine include this -->
-    <gae.version>1.7.7</gae.version>
+    <gae.version>1.9.6</gae.version>
     <gae.home>
         ${settings.localRepository}/com/google/appengine/appengine-java-sdk/${gae.version}/appengine-java-sdk-${gae.version}
     </gae.home>
