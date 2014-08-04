@@ -1,4 +1,29 @@
-#Version 1.2.0 (03/05/2014)
+#Version 1.3 (08/04/2014)
+##GWTP
+* Improved Javadoc site
+* #14 : ActionException & ServiceException now implement IsSerializable
+* #282 : LazyActionHandlerValidatorRegistryImpl is now threadsafe
+* #467 : Allow REST and RPC dispatchers to be used at the same time
+* #517 : Updated to GWT 2.6.1 and updated DTDs (Thanks @rdwallis)
+
+## MVP
+* Improved form-factor detection (Thanks @rdwallis)
+* #184 : DefaultModule now has the Builder pattern
+* #284 : Add toString() to PlaceRequest
+* #346 : Map more than one name token to presenter
+* #489 : Added `.without()` to PlaceRequest.Builder to remove parameter from PlaceRequest
+* #492 : PlaceRequest.Builder(PlaceRequest request) now creates a deep copy
+* #499 : Decode embedded paramaters of RouteTokenFormatter (Thanks @rdwallis)
+
+## RPC
+* #484 : Deprecated HttpSessionSecurityCookieFilter (Thanks @bradcupit)
+
+## REST Dispatcher
+* Updated [gwt-jackson](https://github.com/nmorel/gwt-jackson) to 0.6.1
+* #468 : Generate REST services based on the presence of @Path. Deprecate RestService interface
+* #498 : De/Serializing null/empty should result to null
+
+#Version 1.2.1 (03/05/2014)
 ## GWTP
 * Display a warning at compilation if there is a newer version of GWTP available
 
@@ -10,7 +35,7 @@
 * Fixed Analytics' logged URL when using.
 * Enabled Analytics in Dev Mode.
 
-## Rest Dispatcher
+## REST Dispatcher
 * Added a `@NoXsrfHeader` annotation to disable CSRF protection on specific calls.
 * Added a configuration method to the Gin Module Builder to change the requests timeout.
 * Added a configuration methods to the Gin Module Builder to automatically add parameters.
