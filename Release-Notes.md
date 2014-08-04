@@ -1,27 +1,27 @@
 #Version 1.3 (08/04/2014)
 ##GWTP
 * Improved Javadoc site
-* #14 : ActionException & ServiceException now implement IsSerializable
-* #282 : LazyActionHandlerValidatorRegistryImpl is now threadsafe
-* #467 : Allow REST and RPC dispatchers to be used at the same time
-* #517 : Updated to GWT 2.6.1 and updated DTDs (Thanks [rdwallis](https://github.com/rdwallis))
+* [#14](https://github.com/ArcBees/GWTP/issues/14) : ActionException & ServiceException now implement IsSerializable
+* [#282](https://github.com/ArcBees/GWTP/issues/282) : LazyActionHandlerValidatorRegistryImpl is now threadsafe
+* [#467](https://github.com/ArcBees/GWTP/issues/467) : Allow REST and RPC dispatchers to be used at the same time
+* [#517](https://github.com/ArcBees/GWTP/issues/517) : Updated to GWT 2.6.1 and updated DTDs (Thanks [rdwallis](https://github.com/rdwallis))
 
 ## MVP
 * Improved form-factor detection (Thanks [rdwallis](https://github.com/rdwallis))
-* #184 : DefaultModule now has the Builder pattern
-* #284 : Add toString() to PlaceRequest
-* #346 : Map more than one name token to presenter
-* #489 : Added `.without()` to PlaceRequest.Builder to remove parameter from PlaceRequest
-* #492 : PlaceRequest.Builder(PlaceRequest request) now creates a deep copy
-* #499 : Decode embedded paramaters of RouteTokenFormatter (Thanks [rdwallis](https://github.com/rdwallis))
+* [#184](https://github.com/ArcBees/GWTP/issues/184) : DefaultModule now has the Builder pattern
+* [#284](https://github.com/ArcBees/GWTP/issues/284) : Add toString() to PlaceRequest
+* [#346](https://github.com/ArcBees/GWTP/issues/346) : Map more than one name token to presenter
+* [#489](https://github.com/ArcBees/GWTP/issues/489) : Added `.without()` to PlaceRequest.Builder to remove parameter from PlaceRequest
+* [#492](https://github.com/ArcBees/GWTP/issues/492) : PlaceRequest.Builder(PlaceRequest request) now creates a deep copy
+* [#499](https://github.com/ArcBees/GWTP/issues/499) : Decode embedded paramaters of RouteTokenFormatter (Thanks [rdwallis](https://github.com/rdwallis))
 
 ## RPC
-* #484 : Deprecated HttpSessionSecurityCookieFilter (Thanks [bradcupit ](https://github.com/bradcupit))
+* [#484](https://github.com/ArcBees/GWTP/issues/484) : Deprecated HttpSessionSecurityCookieFilter (Thanks [bradcupit ](https://github.com/bradcupit))
 
 ## REST Dispatcher
 * Updated [gwt-jackson](https://github.com/nmorel/gwt-jackson) to 0.6.1
-* #468 : Generate REST services based on the presence of @Path. Deprecate RestService interface
-* #498 : De/Serializing null/empty should result to null
+* [#468](https://github.com/ArcBees/GWTP/issues/468) : Generate REST services based on the presence of @Path. Deprecate RestService interface
+* [#498](https://github.com/ArcBees/GWTP/issues/498) : De/Serializing null/empty should result to null
 
 #Version 1.2.1 (03/05/2014)
 ## GWTP
