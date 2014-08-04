@@ -4,19 +4,19 @@
 * #14 : ActionException & ServiceException now implement IsSerializable
 * #282 : LazyActionHandlerValidatorRegistryImpl is now threadsafe
 * #467 : Allow REST and RPC dispatchers to be used at the same time
-* #517 : Updated to GWT 2.6.1 and updated DTDs (Thanks @rdwallis)
+* #517 : Updated to GWT 2.6.1 and updated DTDs (Thanks @rdwallis )
 
 ## MVP
-* Improved form-factor detection (Thanks @rdwallis)
+* Improved form-factor detection (Thanks @rdwallis )
 * #184 : DefaultModule now has the Builder pattern
 * #284 : Add toString() to PlaceRequest
 * #346 : Map more than one name token to presenter
 * #489 : Added `.without()` to PlaceRequest.Builder to remove parameter from PlaceRequest
 * #492 : PlaceRequest.Builder(PlaceRequest request) now creates a deep copy
-* #499 : Decode embedded paramaters of RouteTokenFormatter (Thanks @rdwallis)
+* #499 : Decode embedded paramaters of RouteTokenFormatter (Thanks @rdwallis )
 
 ## RPC
-* #484 : Deprecated HttpSessionSecurityCookieFilter (Thanks @bradcupit)
+* #484 : Deprecated HttpSessionSecurityCookieFilter (Thanks @bradcupit )
 
 ## REST Dispatcher
 * Updated [gwt-jackson](https://github.com/nmorel/gwt-jackson) to 0.6.1
