@@ -184,11 +184,6 @@ public void onBind_anytime_setsHeaderPresenterInSlot(HeaderPresenter headerPrese
 }
 ```
 
-
-
-##Testing that a factory-built PresenterWidget is added to a slot
-Coming Soon
-
 ##Stubbing Async service response
 Asynchronous service calls (ie: REST, RPC) are common in web applications, but running your tests agains't a server is not ideal. Using Mockito, we can simulate calls and invoke the callback to test the behaviour of the `onSuccess` and `onFailure` methods. We first need to create the Stubber
 ```
