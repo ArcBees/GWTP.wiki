@@ -2,7 +2,8 @@
 
 #Introduction
 We worked on the seamless integration of your presenter-based application with Google Analytics. This new feature will automatically track any navigation event and presenter change provided you add the following bindings to your gin module:
-```
+
+```java
   bind(GoogleAnalytics.class).to(GoogleAnalyticsImpl.class).in(Singleton.class);
   bindConstant().annotatedWith(GaAccount.class).to("UA-XXXXXXX-X");
   bind(GoogleAnalyticsNavigationTracker.class).asEagerSingleton();
