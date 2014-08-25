@@ -1,3 +1,14 @@
+#Version 1.3.1 (08/25/2014)
+## GWTP
+* Optimized version checking
+
+## MVP
+* [#497](https://github.com/ArcBees/GWTP/issues/497) Fixed PopupPresenter setCloseHandler
+* [#542](https://github.com/ArcBees/GWTP/issues/542) Added IE 11 mobile user agent to formfactor tests
+
+## REST Dispatcher
+* [#545](https://github.com/ArcBees/GWTP/issues/545) Null parameters are now removed from the payload
+
 #Version 1.3 (08/04/2014)
 ##GWTP
 * Improved Javadoc site
