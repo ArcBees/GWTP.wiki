@@ -58,7 +58,7 @@ public interface RevealDefaultLinkColumnHandler extends EventHandler {
   void onRevealDefaultLinkColumn( RevealDefaultLinkColumnEvent event );
 }
 ```
-Make sure that this interface has a single method and that the method accepts only one parameter: the event. Armed with these classes, you can have your presenter handle the event simply by having it implement the `RevealDefaultLinkColumnEvent` interface and by defining the handler method in this way:
+Make sure that this interface has a single method and that the method accepts only one parameter: the event. Armed with these classes, you can have your presenter handle the event simply by having it implement the `RevealDefaultLinkColumnHandler` interface and by defining the handler method in this way:
 ```java
   @ProxyEvent
   @Override
