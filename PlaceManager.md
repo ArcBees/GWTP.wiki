@@ -58,7 +58,7 @@ public class ClientModule extends AbstractPresenterModule {
     @Override
     protected void configure() {
         // Sets up DefaultPlaceManger in the DefaultModule
-        install(new DefaultModule();
+        install(new DefaultModule());
         install(new DispatchAsyncModule.Builder().build());
         install(new ApplicationModule());
 
