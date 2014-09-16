@@ -86,7 +86,7 @@ There are 3 provided Popup Presenters
 
 * **RelativeToWidgetPopupPositioner** - Will position the popup relative to a widget.
 
-To create your own PopupPositioner extend PopupPositioner.
+To create your own PopupPositioner extend the PopupPositioner class.
 
 You can set the popupPositioner by calling the super constructor:
 ```
