@@ -15,7 +15,7 @@ As always we try to focus to give a clear and easy MVP pattern while removing as
 * ~~Move to version 1.0~~
 * ~~New rest-like dispatcher~~
 
-##In future releases
+##Slated Features for 2.0+
 * A more deep proxy generator that will remove the need to write and bind the interfaces
 * Improvement to presenters so that there's even less code to write.
 * Java 7
