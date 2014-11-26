@@ -36,14 +36,9 @@ The cookie should contain a session-dependent random number that cannot be easil
 
 If you don't want to use the "JSESSIONID" cookie, say because you don't want to enable it on AppEngine, then you can add either HttpSessionSecurityCookieFilter or RandomSessionSecurityCookieFilter to your list of filters. To do so, add the following line at the top of your configureServlets method:
 ```java
- filter("*.html").through( HttpSessionSecurityCookieFilter.class );
+ filter("/*").through( HttpSessionSecurityCookieFilter.class );
 ```
-Note that you will have to make sure your application html file is not served as a static page. To do this, add this to your appengine-web.xml:
-```
-<static-files>
-    <exclude path="/**.html" />
-</static-files>
-```
+Note if you are using appengine all your host pages must be .jsp for the filter to work because appengine serves .html files statically.
 
 ## Not securing against CSRF attacks
 Some public actions do not have to be secured against CSRF attacks. For example, an action to establish a session, or to obtain the welcome message of your site. To indicate that such actions do not have to be secured against CSRF attacks your action isSecured method should return false. Alternatively you can extend UnsecuredActionImpl.
