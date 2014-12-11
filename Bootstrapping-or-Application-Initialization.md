@@ -25,18 +25,10 @@ The generated ginjector can extend already existing ginjector interface by addin
 ```
 
 ##Client Gin Modules
-Two methods exist for initializing the client gin modules.
-
-* Defining one module add this to the `Project.gwt.xml` module.
+Extend the `gin.ginjector.modules` property in your `*.gwt.xml` module to tell GWTP where your gin modules are:
 ```xml
 <extend-configuration-property name="gin.ginjector.modules"
      value="com.gwtplatform.samples.basic.client.gin.ClientModule"/>
-```
-
-* Defining more than one module add this the `Project.gwt.xml` module.
-```xml
-<extend-configuration-property name="gin.ginjector.modules" 
-     value="com.gwtplatform.dispatch.client.gin.DispatchAsyncModule"/>
 ```
 
 ##EntryPoint
