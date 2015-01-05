@@ -1,23 +1,29 @@
-REST Dispatch is an **experimental feature** introduced in GWTP 1.0. It allows your client code to send HTTP requests in a REST fashion to any server through a syntax similar to the one being used by [[RPC Dispatch]].
+REST Dispatch is a GWT client library introduced in GWTP 1.0. It allows your client code to send HTTP requests in a REST fashion to any server. It aims to support JSR-311 (or JAX-RS) annotations.
 
-*Currently, only JSON serialization is supported!*
+*Only JSON serialization is supported!*
 
 ##Reference
-Many example snippets are taken from the [Car Store](https://github.com/ArcBees/GWTP/tree/master/gwtp-carstore), a sample project used for integration tests within GWTP.
+Many example snippets are taken from the [Car Store](https://github.com/ArcBees/GWTP-Samples/tree/master/carstore), a sample project used for integration tests within GWTP.
 
-The serialization depends on the [gwt-jackson](https://github.com/nmorel/gwt-jackson) project. Whenever you create a DTO, you can use the [Jackson 2 annotations](https://github.com/FasterXML/jackson-annotations) to configure the serialization process!
+The serialization depends on the [gwt-jackson](https://github.com/nmorel/gwt-jackson) project. Whenever you create a pojo, you can use the [Jackson 2 annotations](https://github.com/FasterXML/jackson-annotations) to configure the serialization process!
 
 ##Setup
 Setting up your application to use REST Dispatch requires a few steps:
 
-###Add REST Dispatch to your maven configuration
+###1. Add REST Dispatch to your maven configuration
 To access the REST Dispatch classes, you need to add the following dependency to your pom file.
 ```xml
 <dependency>
     <groupId>com.gwtplatform</groupId>
     <artifactId>gwtp-dispatch-rest</artifactId>
-    <version>1.2</version>
+    <version>1.4</version>
     <scope>provided</scope>
+</dependency>
+<dependency>
+    <groupId>com.gwtplatform</groupId>
+    <artifactId>gwtp-dispatch-rest-shared</artifactId>
+    <version>1.4</version>
+    <scope>compile</scope>
 </dependency>
 ```
 
@@ -27,31 +33,26 @@ You need to add an inherits clause to your project's **gwt.xml** file
 <inherits name="com.gwtplatform.dispatch.rest.DispatchRest"/>
 ```
 
-**Important Notes**
-* If you use `<inherits name="com.gwtplatform.mvp.MvpWithFormFactor" />` or `<inherits name="com.gwtplatform.mvp.MvpWithEntryPoint" />`
-The inherits for DispatchRest **needs** to be **before** the MvpWith* inherits
+**Very Important**
+* If you use `MvpWithFormFactor` or `MvpWithEntryPoint`, the previous line _**needs**_ to be _**before**_ the `MvpWith*` inherits tag. ie:
 ```xml
 <inherits name="com.gwtplatform.dispatch.rest.DispatchRest"/>
-<inherits name="com.gwtplatform.mvp.MvpWithFormFactor" />
+<inherits name="com.gwtplatform.mvp.MvpWithEntryPoint" />
 ```
 * If you are using a generated GINjector and have something similar to
 ```xml
 <set-configuration-property name="gin.ginjector.modules"
-                            value="com.gwtplatform.carstore.client.gin.SharedModule"/>
+        value="com.gwtplatform.carstore.client.gin.SharedModule"/>
 ```
 You need to change `set-configuration-property` to `extend-configuration-property`
 
 ### Installing with your own Ginjector
-When you are using your own Ginjector (not generated with GWTP), you need to have
-```
-@GinModules(value = {MyModule1.class, MyModule2.class}, properties = {"gin.ginjector.modules"})
+When you are using your own Ginjector -- that is if you are _not_ using GWTP's generated ginjector -- you need to add `gin.ginjector.modules` to `GinModules`'s properties attribute. This will ensure that generated GIN modules are installed.
+```java
+@GinModules(properties = {"gin.ginjector.modules"})
 public interface MyGinjector extends Ginjector {
-    RestDispatch getRestDispatch();
-
-    /* Add your services extending RestService here */
 }
 ```
-This will ensure that the GWTP gin modules are installed
 
 ###Install the REST Dispatch module
 To ensure the REST Dispatch can work properly, you need to install the `RestDispatchAsyncModule` in your Gin module as well as bind `RestApplicationPath` to your server API end-point.
@@ -68,110 +69,117 @@ public class DispatchModule extends AbstractGinModule {
 }
 ```
 
-The `RestDispatchAsyncModule.Builder` can accept the following configuration properties:
-* `addGlobalHeaderParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]]
-* `addGlobalQueryParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]]
-* `clientActionHandlerRegistry`: See [[Client Action Handlers]]
-* `exceptionHandler`: See [[Exception Handler]]
-* `requestTimeout`: The number of milliseconds to wait for a request to complete before throwing an exception. Defaults to *no timeout (0)*.
-* `serialization`: The serialization implementation to use. Defaults to *JsonSerialization*.
-* `sessionAccessorType`: The class used to retrieve the value of your security cookie. Defaults to *DefaultSecurityCookieAccessor*.
+The `RestDispatchAsyncModuleBuilder` has the following configuration methods:
+* `addGlobalHeaderParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]];
+* `addGlobalQueryParam`: See [[Global Parameters|Rest-Dispatch#wiki-global-parameters]];
+* `interceptorRegistry`: Needs some documentation, see [[Client Action Handlers]] in the meanwhile;
+* `exceptionHandler`: See [[Exception Handler]];
+* `requestTimeout`: The number of milliseconds to wait for a request to complete before throwing an exception. Defaults to _0 (no timeout)_;
+* `serialization`: The serialization implementation to use. Defaults to _JsonSerialization_;
+* `sessionAccessorType`: The class used to retrieve the value of your security cookie. Defaults to _DefaultSecurityCookieAccessor_;
 * `xsrfTokenHeaderName`: See [[CSRF Protection|Rest-Dispatch#wiki-csrf-protection]].
 
 ## Use REST Dispatch
-REST Dispatch uses the same interfaces than [[RPC Dispatch]] whenever it is possible. When it comes to write services and actions, the REST Dispatch tries to reduce the amount of boilerplate required by doing code generation. The customization is done through interfaces and annotations. The REST specifics are configured by using [JSR 311 annotations](https://jsr311.java.net/nonav/releases/1.0/javax/ws/rs/package-summary.html).
+REST Dispatch tries to reduce the amount of boilerplate required by doing code generation. The customization is done through interfaces and annotations. Most annotations come from [JSR 311 (Jax RS)](https://jsr311.java.net/nonav/releases/1.0/javax/ws/rs/package-summary.html)'s packages.
 
-###Write services and actions
-*See files under [com.gwtplatform.carstore.client.rest](https://github.com/ArcBees/GWTP/blob/master/gwtp-carstore/src/main/java/com/gwtplatform/carstore/client/rest/) for REST service examples.*
+###Write resources
+*See files under [com.gwtplatform.carstore.shared.api](https://github.com/ArcBees/GWTP-Samples/tree/master/carstore/src/main/java/com/gwtplatform/carstore/shared/api/) for resource examples.*
 
-####Services
-Within REST Dispatch, services are considered to be like *action factories*. They also are bound as singletons through Gin.
+####Resources
+You can create resources by following the steps below:
+* All resources must be interfaces;
+* You _must_ annotate your resource with `@Path`. All methods under this resource will be prepended with this path.
+* Methods must have one of the following return type:
+    * If the return type is an interface (excluding collections and maps), the method will return a sub-resource;
+    * If the return type is a `RestAction<R>`, the method will return and end-point. You will be able to pass the returned instance to [[RestDispatch|RestDispatch#Use your REST resources]]. The expected result is represented by the generic `R`.
 
-You can create REST Services by following the steps below:
-* All REST services must be interfaces and implement `RestService`.
-* You can annotate your service with `@Path`. All actions under this service will be prepended with this path. If you don't provide a path, the application path provided in your Gin module will be used as the root for this service.
-* All methods must return either `RestService` implementations or `RestAction<R>`.
+####Endpoints
+In [[RPC Dispatch]], you needed to create custom implementations for every single action. In REST Dispatch, you return a parameterized interface and the implementation will be generated at compile-time.
 
-####Actions
-In [[RPC Dispatch]], you needed to create custom implementations for every single action. In REST Dispatch, your service must directly return the `RestAction<R>` interface and your action will be generated at compile-time. `R` is your result type and can be of any type, as long as it can be serialized. If your API call does not return any result, you can use `Void`.
+Following the steps below, you can create and customize your endpoints:
+* All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your resource's path. As demonstrated, you can optionally specify path parameters by enclosing them between `{`curly braces`}`. If a method is not annotated with `@Path`, the resource's path will be used directly.
 
-Following the steps below, you can create and customize your actions:
-* All methods can be annotated by `@Path("/anypath/{pathparam}")`. The string parameter will be appended to your service's path. You can optionally specify path parameters by enclosing them between `{`*curly braces*`}`.
+* The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. As of 1.4, REST Dispatch only supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`. One and only one of these annotation must be set on end-point methods.
 
-* The HTTP Method is specified by annotating your method with the annotations provided by JSR 311. REST Dispatch currently supports `@GET`, `@PUT`, `@POST`, `@DELETE` and `@HEAD`.
-
-* For all the supported HTTP methods, you can use one or many of the following annotations:
-    * The result is specified in the `Action`'s generic. The following example will deserialize the response and give you a `List<Car>` instance.
+* For all the supported HTTP methods, you can use one or many of the following declarations:
+    * The result is specified in the `RestAction<R>`'s generic. The following example will deserialize the response and give you a `List<Car>` instance.
     ```java
     RestAction<List<Car>> getCars();
     ```
-    * You can specify specific header parameters via the `@HeaderParam` annotation. The following example will send the Pragma header along with any value you specify at runtime.
+    * You can specify header parameters via the `@HeaderParam` annotation. The following example will send the "Pragma" header along with any value you specify at runtime.
     ```java
-    RestAction<List<Car>> getCars(@HeaderParam("Pragma") String pragma);
+    RestAction<Car> getCars(@HeaderParam("Pragma") String pragma);
     ```
-    * You can add query parameters to your request URI via the `@QueryParam` annotation. The following example will create and send the request to a URI with the start and length parameters (`?start=3&length=25`).
+    * You can add query parameters to your request URI via the `@QueryParam` annotation. The following example will create and send the request to a URI with the start and length parameters (ie.: `/cars?start=3&length=25`).
     ```java
     RestAction<List<Car>> getCars(@QueryParam("start") int start,
             @QueryParam("length") int length);
     ```
-    * You can add path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one parameterizing `@PathParam`. The following example will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
+    * You can specify path parameters to your request URI via the `@PathParam` annotation. Your path must contain a parameter identical (case-sensitive) to the one given to `@PathParam`. The following example will replace the `{id}` parameter in your path by the specified id (`/cars/5`).
     ```java
+    @Path("/{id}")
     RestAction<Car> getCar(@PathParam("id") int id);
     ```
 
 * Additionally, for `@PUT` or `@POST`, you can use either of these parameters, but **not both**:
-    * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be. The following example will output this request body: `username=admin&amp;password=s3cr3t`.
+    * You can add multiple parameters annotated with `@FormParam`. The request body will then be formatted like a query string would be. The following example will generate this request body: `username=admin&password=s3cr3t`.
     ```java
-    RestAction<LoginResult> login(@FormParam("username") String username,
+    RestAction<Void> login(@FormParam("username") String username,
             @FormParam("password") String password);
     ```
     * Or you can provide a single object without any annotation and it will be serialized and sent as your request body.
-        It must match the following rules to be considered your request body:
-        + This parameter can be at any position.
-        + There must be only one request body (so *only one* parameter without annotations).
-        + It must not be annotated by any of the previous annotations.
-        + It must not be combined with any `@FormParam`.
+        It must match the following rules to be a valid request body:
+        + This parameter can be at any position in the signature;
+        + There must be one and only one such parameter;
+        + It must not be annotated by any of the previous annotations;
+        + It must not be combined with any other `@FormParam` parameters.
     ```java
+    @Path("/{id}")
     RestAction<Car> saveCar(@PathParam("id") int id, Car car);
     ```
 
-####Sub-Services
-If a service returns a `RestService` implementation, then this service will be generated as a sub-resource. Methods returning a service accept the same annotations than methods returning actions: they will be carried to the grand-(*grand-...*)child actions.
+####Sub-resources
+If a resource returns another resource interface, then the returned resource will be a sub-resource. Methods returning a resource accept the same annotations and parameters then end-points. They will be carried all the way down to your endpoints.
 
-###Use your REST services
-Using your services is probably the most straight-forward step:
+###Use your REST resources
+Using your resources is probably the most straight-forward step:
 
-1. You need to inject both `RestDispatch` and your service.
+1. You need to inject `RestDispatch` and your resource.
     ```java
     @Inject
-    CarPresenter(RestDispatch dispatcher, CarService carService) {
-        /*  Assign to fields */
+    CarPresenter(
+            RestDispatch dispatcher,
+            CarsResource carsResource) {
+        this.dispatcher = dispatcher;
+        this.carsResource = carsResource;
     }
     ```
 
-2. Call the dispatcher `execute()` method by providing an action instance from your service and a custom callback. ie:
+2. Then you will pass the instance returned by your delegate to RestDispatch, with a callback. ie:
     ```java
-    dispatcher.execute(carId, carService.save(car), new AsyncCallback<Car>() {
-        @Override
-        public void onSuccess(Car car) {
-               onCarSaved(car);
-        }
-    });
+    dispatcher.execute(carsResource.car(mycarId).delete()
+            new AsyncCallback<Car>() {
+                @Override
+                public void onSuccess(Void nothing) { /* snip */ }
+
+                @Override
+                public void onFailure(Throwable caught) { /* snip */ }
+            });
     ```
 
-    Additionally, you can retrieve the raw [Response](http://www.gwtproject.org/javadoc/latest/com/google/gwt/http/client/Response.html) object received from the server. To do so, use `RestCallback` instead of `AsyncCallback`. It will force the `setResponse` method to be implemented. This method will be called before `onSuccess` and `onFailure`. Your service call would then look like:
+    Additionally, you can retrieve the raw [Response](http://www.gwtproject.org/javadoc/latest/com/google/gwt/http/client/Response.html) object received from the server. To do so, pass a `RestCallback` instead of an `AsyncCallback`. You will have to implement an additional `setResponse()` method. This method will be called before `onSuccess` or `onFailure`. Your endpoint call would then look like:
     ```java
-    dispatcher.execute(carId, carService.save(car), new RestCallback<Car>() {
-        @Override
-        public void setResponse(Response response) {
-            logger.debug("Response received > "+ response.getStatusCode() + ": "+ response.getStatusText());
-        }
+    dispatcher.execute(carsResource.car(mycarId).delete()
+            new RestCallback<Car>() {
+                @Override
+                public void setResponse(Response response) { /* snip */ }
 
-        @Override
-        public void onSuccess(Car car) {
-            onCarSaved(car);
-        }
-    });
+                @Override
+                public void onSuccess(Void nothing) { /* snip */ }
+
+                @Override
+                public void onFailure(Throwable caught) { /* snip */ }
+            });
     ```
 
 ## CSRF Protection
@@ -191,28 +199,29 @@ protected GinModule extends AbstractGinModule {
     }
 }
 
-public interface MyService extends RestService {
+@Path("/myresource")
+public interface MyResource {
     @GET
     RestAction<MyPojo> getMe();
 
     @NoXsrfHeader
-    DetailsService details();
+    DetailsResource details();
 }
 ```
-will send add this header for every `getMe()` request sent to the server: `Protection-Token: value_stored_in_jsessionid`.
+will add this header for every `getMe()` request sent to the server: `Protection-Token: value_stored_in_jsessionid`.
 
-You can also disable CSRF protection for specific actions or services by using `@NoXsrfHeader`. In the example above, all requests sent after calling `details()` will not include the CSRF protection header. This interface can be applied to services, sub-service methods and action methods.
+You can also disable CSRF protection for specific endpoints or resources by using `@NoXsrfHeader`. In the example above, all requests sent after calling `details()` will not include the CSRF protection header. This annotation can be applied to resources, sub-resource methods and endpoint methods.
 
 You can read [[CSRF Protection]] for more details.
 
 ## Global Parameters
 If you have header or query parameters you wish to add to every requests, you can save up on the boilerplate by configuring them through `RestDispatchAsyncModuleBuilder.addGlobalHeaderParam(String key)` and `RestDispatchAsyncModuleBuilder.addGlobalQueryParam(String key)`.
 
-The builder also makes it possible to specify to which HTTP methods the configured parameter should be attached.
+The builder also makes it possible to specify to which HTTP methods the configured parameters should be attached.
 
 For example
 ```java
-public class SharedModule extends AbstractPresenterModule {
+public class MyModule extends AbstractPresenterModule {
     @Override
     protected void configure() {
         install(new RestDispatchAsyncModuleBuilder()
@@ -226,7 +235,9 @@ public class SharedModule extends AbstractPresenterModule {
     }
 }
 ```
-would configure the header `Pragma: Nocache` for all DELETE, POST and PUT requests and the query string `format=xml` for all GET requests.
+would configure the header `Pragma: NoCache` for all DELETE, POST and PUT requests and the query parameter `format=xml` for all GET requests.
 
-## Extension Points
-There are some extension points available through the dispatch code. You should not need them unless you have a very specific use case. If you do, feel free to browse the code: many classes are extendable and have protected methods that you can override to extend their functionality.
+## Extensions
+[https://github.com/ArcBees/gwtp-extensions/tree/master/dispatch-rest-delegates](Resource Delegates) will allow your end-point methods to return the result type directly. This is very useful when you want to reuse your interfaces and the annotations on server implementations of those resources. The downside is that you will lose type safety from your callbacks.
+
+There are some extension points available through the dispatch code. You should not need them unless you have a very specific use case. If you do, feel free to browse the code: many classes are extendable and have protected methods that you can override to extend their functionality. The generators also support extensions.
