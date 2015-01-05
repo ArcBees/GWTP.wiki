@@ -47,8 +47,7 @@ Advanced Features<br/>
 [[Custom Proxy Class]]<br/>
 [[Google Analytics]]<br/>
 [[Merge Locale]]<br/>
-[[Client Side Caching]]<br/>
-[[GinUiBinder]] <sup><small>(experimental)</small></sup>
+[[Client Side Caching]]
 
 Other useful information<br/>
 [[Best Practices]]<br/>
