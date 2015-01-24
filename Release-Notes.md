@@ -1,75 +1,6 @@
 Newest Release Notes are available here: https://github.com/ArcBees/GWTP/releases
 
-Oldest Release Notes:
-#Version 0.8-beta-1,2
- * Started beta line as we're near an official release
- * Enhancements to the Ginjector generation
- * Annotated Bootstrapper
- * Annotated PreBootstrapper added
- * GWTP entry point added
- * Annotated Ginjector enhancements
- * Moved documentation from Google code repository
- * Remove Uber Jar. Dependency links have been made to Maven Central in ReadMe
-
-#Version 0.8 Alpha 1,2,3 (01/08/2013)
- * Upgraded and compiled with GWT 2.5.0
- * You can now set your content slot in your presenter constructor and remove revealInParent method.
- * Annotated ginjector generation
- * Separated GWTP-Samples from core
- * Dispatch handler discovery
- * Moved source to Github
- * Release to sonatype for maven dependency integration
- * Removed UiBinder Ginjector injection to a further release
- * Created G+ GWTP Community
- * Favicon created
-
-#Version 0.7 Beta (02/01/2012)
- * Support for dynamic tabbed presenters with user data
- * More robust token formatter, tokens now survive in email
- * Support for GWT 2.4
- * Migrated the event system to com.google.web.bindery
- * Improved error reporting during code generation and for dispatcher
- * Improved documentation
- * Many bug fixes to the eclipse plugin
- * Numerous bug fixes and enhancements. See the [http://code.google.com/p/gwt-platform/issues/list?can=1&q=label:milestone-V1.0-7 complete list of closed issues], and the [PortingV1#V0.7 migration details].
-
-#Version 0.6 Beta (06/06/2011)
- * Introduction of the [EclipsePlugin GWTP Eclipse Plugin].
- * Support for [CrawlerSupport search engine crawling].
- * Integration with [GoogleAnalytics Google Analytics].
- * Major refactoring of GWT generators, resulting in better error messages and more robustness. (See [http://code.google.com/p/gwt-platform/issues/detail?id=6 Issue 6].)
- * Fixed a bug with the !TokenFormatter. (See [http://code.google.com/p/gwt-platform/issues/detail?id=286 Issue 286].)
- * Fixed a bug with navigation confirmation mechanism. (See [http://code.google.com/p/gwt-platform/issues/detail?id=291 Issue 291].)
- * Made it possible to reveal a place without changing the URL token, so the browser _back_ button works when revealing an error place. (See [http://code.google.com/p/gwt-platform/issues/detail?id=273 Issue 274].)
- * More powerful notification system for internal asynchronous calls. (See [http://code.google.com/p/gwt-platform/issues/detail?id=308 Issue 308].)
- * Cleaned-up projects and Maven dependencies, resulting in a cleaner dependency graph and total separation of Guice and Spring dependent code.
- * Increased the quality of errors reported by annotation processors. (See [http://code.google.com/p/gwt-platform/issues/detail?id=318 Issue 318].)
- * Numerous bug fixes and enhancements. See the [http://code.google.com/p/gwt-platform/issues/list?can=1&q=label:milestone-V1.0-6 complete list of closed issues], and the [PortingV1#V0.6 migration details].
-
-#Version 0.5.1 Beta (03/11/2011)
- * Compatible with GWT 2.2, no longer compatible with GWT 2.1
- * Uses official GIN release 1.5.
- * See the [PortingV1#V0.5.1 migration details].
-
-#Version 0.5 Beta (01/31/2011)
- * Full support for Spring on the backend for the dispatcher.
- * Dispatcher now supports client-side queuing, caching and handling of actions.
- * More flexible tabs with support for user-defined properties.
- * Various improvements to the annotation processors for automatic generation of events, actions and DTOs.
- * The project is now entirely built with Maven.
- * Separate jars for the different components of GWTP.
- * Numerous bug fixes and enhancements. See the [http://code.google.com/p/gwt-platform/issues/list?can=1&q=label:milestone-V1.0-5 complete list of closed issues], and the [PortingV1#V0.5 migration details].
-
-#Version 0.4 Beta (09/10/2010)
- * Automatic generation of boilerplate code via annotation processors. See the [http://code.google.com/p/gwt-platform/wiki/BoilerplateGeneration documentation] or the `hplacesample` for more information.
- * New manual reveal makes it possible to reveal pages only when the data they need has been fetched.
- * Dispatched actions can now be interrupted.
- * Major overhaul of the `Presenter` class hierarchy that gets rid of many problems when UnitTesting, improved naming convention.
- * The coding style is now clearly documented and the project uses checkstyle to enforce it.
- * The `HasEventBus` interface makes it possible to track the source of events when calling `fireEvent`.
- * Setup of a ContinuousIntegration server, and improved build process for releasing key versions and snapshots.
- * Other bug fixes and enhancements. See the [http://code.google.com/p/gwt-platform/issues/list?can=1&q=label:milestone-V1.0-4 complete list of closed issues], and the [PortingV1#V0.4 migration details].
-
+Release Notes from untagged versions:
 #Version 0.3 Beta (07/21/2010)
   * Renamed package from `com.philbeaudoin.gwtp` to `com.gwtplatform`
   * Support for hierarchical places and breadcrumbs (including a small sample app)
@@ -78,28 +9,6 @@ Oldest Release Notes:
   * Replaced `@PlaceInstance` by `@UseGatekeeper` with a type-safe syntax.
   * Support for individually removing `PresenterWidget` from their parent.
   * Other bug fixes and enhancements. See the [http://code.google.com/p/gwt-platform/issues/list?can=1&q=label:milestone-V1.0-3 complete list of closed issues], and the [PortingV1#V0.3 migration details].
-
-#Version 0.2 Beta (05/28/2010)
-  * Major overhaul of the command pattern
-    * Renamed packages and classes and simplified the hierarchy, see PortingV1 for migration details
-    * Support for simple server-side action validation, see IntroductionActionValidator
-    * Support for per-action dispatch URLs
-    * Integrated and simple protection against XSRF attacks
-    * Support for undo operations
-  * Support for nested tab presenters
-  * Support for MVP dialog boxes and popup panels
-  * Sample applications for nested presenters, tab presenters, dialog boxes and popups
-  * Support for binding the same View class to multiple presenters
-  * GWTP is now published on a [http://code.google.com/p/gwt-platform/source/browse?repo=maven Maven repository]
-  * Other bug fixes and enhancements. See the [http://code.google.com/p/gwt-platform/issues/list?can=1&q=label:milestone-V1.0-2 complete list of closed issues] and the [PortingV1#V0.2 migration details].
-
-#Version 0.1 Beta (04/16/2010)
-  * ~~Stable interfaces, these shouldn't change for V1.0.~~ Changes will be documented in PortingV1.
-  * Now using the standard Gin library (r137 with !AsyncProvider).
-  * Supports lifecycle hook `PresenterWidgetImpl#onReset()`.
-  * Presenter lifecycle hooks (`onReveal`, `onHide`, etc.) no longer exposed in the interface.
-  * Released sample application available on `https://samples.gwt-platform.googlecode.com/hg/`.
-  * Other bug fixes, see the [http://code.google.com/p/gwt-platform/issues/list?can=1&q=label:Milestone-V1.0-1 complete list of closed issues].
 
 #Version 0.0.1 Alpha (04/01/2010)
   * First library available outside !PuzzleBazar.
