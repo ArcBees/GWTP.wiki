@@ -1,4 +1,4 @@
-Newest Release Notes are available here: https://github.com/ArcBees/GWTP/releases
+Release Notes are available here: https://github.com/ArcBees/GWTP/releases
 
 Release Notes from untagged versions:
 #Version 0.3 Beta (07/21/2010)
