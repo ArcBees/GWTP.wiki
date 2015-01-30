@@ -1,3 +1,6 @@
+# From now on, official documentation for GWTP will be [here](http://dev.arcbees.com/gwtp/)
+
+
 ![GWTP] (http://i.imgur.com/LHvTZ.png "GWTP goo-teepee") (Pronounced *goo-teepee*) - 
 A complete Model-View-Presenter framework to simplify your next GWT project.
 
