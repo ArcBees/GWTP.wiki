@@ -1,4 +1,4 @@
-From now on, official documentation for GWTP will be [here](http://dev.arcbees.com/gwtp/)
+# From now on, official documentation for GWTP will be [here](http://dev.arcbees.com/gwtp/)
 
 ***
 
