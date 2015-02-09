@@ -8,8 +8,9 @@ About<br/>
 Resources<br/>
 [[Maven Configuration]]<br/>
 [Javadocs](http://arcbees.github.io/GWTP/apidocs/)<br/>
-[[Migrating from v. 0.7 to 1.0]]<br/>
+[[Migrating from 0.7 to 1.0]]<br/>
 [[Migrating from 1.1 to 1.2]]<br/>
+[[Migrating from 1.3 to 1.4]]<br/>
 
 Basic features<br/>
 [[Project Creation]]<br/>
